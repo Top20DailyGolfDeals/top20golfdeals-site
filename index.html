@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Top 20 Daily Golf Deals</title>
-<meta name="claude:search" content="A daily list of the 20 best sales on golf clubs, balls, apparel, shoes and gear from major online golf stores, refreshed every morning at 8 AM Eastern. Each deal shows the store, sale price, original price and percent off with a link to buy. Fairway-green golf deals site with a flagstick illustration, store list and affiliate disclosure.">
+<meta name="claude:search" content="A daily list of the 20 best sales on golf clubs, balls, apparel, shoes and gear from major online golf stores, refreshed every morning at 8 AM Eastern. Each deal shows the store, sale price, original price and percent off with a link to buy. Dark green golf deals site with a fairway photo, round Top 20 logo, store list and affiliate disclosure.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a12);--ink:light-dark(#13201a,#eef3ee);--mute:light-dark(#4d5e55,#a9bcb0);--green:#0f5132;--deep:#0a3a24;--flag:#ffd23f;--red:#d7263d;--card:light-dark(#f3f7f2,#132519);--line:light-dark(#dbe6dd,#22392b)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a12);--ink:light-dark(#13201a,#eef3ee);--mute:light-dark(#4d5e55,#a9bcb0);--green:#254d33;--deep:#1b3a27;--flag:#ffd23f;--red:#db5538;--card:light-dark(#f3f7f2,#132519);--line:light-dark(#dbe6dd,#22392b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -27,21 +29,22 @@ a{color:inherit}
 nav{background:var(--deep);color:#fff;padding:12px max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 nav b{font:800 18px Archivo,sans-serif;margin-right:auto;display:flex;align-items:center;gap:8px}
-nav b span{background:var(--flag);color:var(--deep);border-radius:6px;padding:2px 7px}
+nav b img{width:40px;height:40px;display:block}
 nav a{text-decoration:none;opacity:.9;font-size:15px;padding:8px 0}
 nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 </style>
-<nav><div class="wrap"><b><span>20</span> Top 20 Daily Golf Deals</b><a href="#deals">Today's deals</a><a href="#how">How it works</a><a href="#stores">Stores</a><a href="#about">About</a></div></nav>
+<nav><div class="wrap"><b><img src="img/top20-logo.png" alt="" width="40" height="40"> Top 20 Daily Golf Deals</b><a href="#deals">Today's deals</a><a href="#how">How it works</a><a href="#stores">Stores</a><a href="#about">About</a></div></nav>
 
 <style>
-.hero{background:var(--green);color:#fff;position:relative;overflow:hidden}
+.hero{background:linear-gradient(90deg,rgba(20,45,30,.94) 0%,rgba(20,45,30,.8) 42%,rgba(20,45,30,.2) 100%),url(img/top20-background.jpg) center/cover no-repeat,var(--deep);color:#fff;position:relative;overflow:hidden;min-height:min(78vh,620px);display:flex;align-items:center}
+.hero .wrap{width:100%}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
 .hero h1{font-size:clamp(36px,6vw,58px);font-weight:800}
 .hero p{font-size:18px;max-width:34em;color:#e3efe6}
 .when{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.12);border-radius:999px;padding:8px 16px;font-weight:600;margin-top:8px}
-.when i{width:10px;height:10px;border-radius:50%;background:var(--flag);display:block}
-.hero svg{width:100%;height:auto;display:block}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:240px}}
+.when i{width:10px;height:10px;border-radius:50%;background:var(--red);display:block}
+.hero .logo{width:min(100%,340px);height:auto;justify-self:center;display:block;filter:drop-shadow(0 12px 28px rgba(0,0,0,.45))}
+@media(max-width:760px){.hero{background:linear-gradient(180deg,rgba(20,45,30,.55) 0%,rgba(20,45,30,.92) 55%),url(img/top20-background.jpg) center/cover no-repeat,var(--deep)}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .logo{width:180px;order:-1}}
 </style>
 <header class="band hero"><div class="wrap">
   <div>
@@ -49,28 +52,7 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
     <p>Clubs, balls, apparel, shoes and gear on sale at the big golf stores, sorted and ranked so you see the real markdowns first. A deal that sits on the list for more than a week is swapped out for a fresh one.</p>
     <div class="when"><i></i><span id="stamp">New list every day at 8:00 AM Eastern</span></div>
   </div>
-  <svg viewBox="0 0 520 380" role="img" aria-label="A golf green with a yellow flag on the pin and a ball near the cup">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c7a52"/><stop offset="1" stop-color="#145c3a"/></linearGradient>
-      <linearGradient id="grn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fbf6e"/><stop offset="1" stop-color="#2f9149"/></linearGradient>
-      <radialGradient id="ball" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd8d2"/></radialGradient>
-    </defs>
-    <rect width="520" height="380" fill="url(#sky)"/>
-    <path d="M0 210 C120 170 260 190 520 160 L520 380 L0 380Z" fill="#1d6b42"/>
-    <path d="M0 250 C140 215 330 230 520 205 L520 380 L0 380Z" fill="#247a4a"/>
-    <ellipse cx="270" cy="300" rx="230" ry="62" fill="url(#grn)"/>
-    <ellipse cx="270" cy="296" rx="200" ry="48" fill="none" stroke="#7fd08a" stroke-opacity=".35" stroke-width="10"/>
-    <ellipse cx="300" cy="300" rx="20" ry="7" fill="#0d2b1b"/>
-    <ellipse cx="300" cy="298" rx="20" ry="5" fill="#1a4a2f"/>
-    <rect x="297" y="88" width="6" height="212" rx="3" fill="#f4f4f0"/>
-    <rect x="300" y="88" width="3" height="212" fill="#c9cbc4"/>
-    <path d="M303 92 C350 100 380 92 430 104 C390 118 360 124 303 140Z" fill="var(--flag)"/>
-    <path d="M303 120 C350 128 390 118 430 104 C390 120 360 130 303 140Z" fill="#e8b416"/>
-    <text x="350" y="124" font-family="Archivo,sans-serif" font-weight="800" font-size="26" fill="#0a3a24">20</text>
-    <ellipse cx="208" cy="318" rx="16" ry="5" fill="#1d6b42" opacity=".6"/>
-    <circle cx="204" cy="304" r="13" fill="url(#ball)"/>
-    <circle cx="200" cy="300" r="1.6" fill="#b9c3bc"/><circle cx="207" cy="299" r="1.6" fill="#b9c3bc"/><circle cx="203" cy="306" r="1.6" fill="#b9c3bc"/><circle cx="210" cy="305" r="1.6" fill="#b9c3bc"/>
-  </svg>
+  <img class="logo" src="img/top20-logo.png" alt="Top 20 Daily Golf Deals logo" width="340" height="340">
 </div></header>
 
 <style>
