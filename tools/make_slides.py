@@ -17,6 +17,14 @@ def b64(p):
     return base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 
 
+SMALL = {"a", "an", "the", "of", "and", "or", "but", "by", "on", "in", "to", "for", "at", "with", "as", "nor"}
+
+
+def tc(t):
+    ws = str(t).split(" ")
+    return " ".join(w.lower() if i and w.lower() in SMALL else w[:1].upper() + w[1:] for i, w in enumerate(ws))
+
+
 def money(n):
     return f"${n:,.2f}" if isinstance(n, (int, float)) else html.escape(str(n))
 
@@ -70,8 +78,8 @@ def render(deals_path, out_dir):
             off = round((1 - d["now"] / d["was"]) * 100) if d.get("was") else 0
             rows += (f'<div class="row"><div class="rk">{r}</div><div class="nm">{html.escape(d["name"])}</div>'
                      f'<div class="pr"><b>{money(d["now"])}</b>' + (f'<s>{money(d["was"])}</s>' if d.get("was") else "") +
-                     (f'<span class="off">{off}% off</span>' if off > 0 else "") +
-                     f'</div><div class="st">{html.escape(d["store"])}' + (f' · {html.escape(d["type"])}' if d.get("type") else "") + '</div></div>')
+                     (f'<span class="off">{off}% Off</span>' if off > 0 else "") +
+                     f'</div><div class="st">{html.escape(d["store"])}' + (f' · {html.escape(tc(d["type"]))}' if d.get("type") else "") + '</div></div>')
         body = (f'<div class="top"><img src="{logo}" alt=""><div><small>Top 5 of Today\'s Top 20</small><h1>{html.escape(title)}</h1></div></div>'
                 f'<div class="rows">{rows}</div><div class="foot"><span>Full list: link in bio · {SITE}</span><span>#ad · {html.escape(date)}</span></div>')
         slides.append((f"{i:02d}-{key}.png", body))
@@ -89,7 +97,7 @@ def render(deals_path, out_dir):
         if top:
             d = top[0]
             off = round((1 - d["now"] / d["was"]) * 100) if d.get("was") else 0
-            cap.append(f"\u2022 {title}: {d['name']}, {money(d['now'])}" + (f" ({off}% off)" if off > 0 else "") + f" at {d['store']}")
+            cap.append(f"\u2022 {title}: {d['name']}, {money(d['now'])}" + (f" ({off}% Off)" if off > 0 else "") + f" at {d['store']}")
     cap += ["", f"All 120 deals, updated every morning: link in bio ({SITE})",
             "Prices change fast; check the store before you buy.", "",
             "#ad We may earn a commission from links, at no cost to you.", "",

@@ -158,8 +158,8 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 footer p{max-width:70em;margin:0 auto 8px}
 </style>
 <footer>
-  <p><strong>Affiliate disclosure:</strong> Top 20 Daily Golf Deals earns a commission when you buy through links on this site, at no extra cost to you. Prices and availability change quickly and are accurate as of the time each list is posted; always confirm the price on the store's site before you buy.</p>
-  <p><a href="disclosure.html">Affiliate disclosure</a> · <a href="privacy.html">Privacy policy</a> · <a href="mailto:deals@top20dailygolfdeals.com">deals@top20dailygolfdeals.com</a></p>
+  <p><strong>Affiliate Disclosure:</strong> Top 20 Daily Golf Deals earns a commission when you buy through links on this site, at no extra cost to you. Prices and availability change quickly and are accurate as of the time each list is posted; always confirm the price on the store's site before you buy.</p>
+  <p><a href="disclosure.html">Affiliate Disclosure</a> · <a href="privacy.html">Privacy Policy</a> · <a href="mailto:deals@top20dailygolfdeals.com">deals@top20dailygolfdeals.com</a></p>
   <p>© <span id="yr">2026</span> Wedge-IQ, LLC. All rights reserved.</p>
 </footer>
 
@@ -173,10 +173,12 @@ const $=id=>document.getElementById(id);
 $('storelist').innerHTML=stores.map(s=>`<li>${esc(s)}</li>`).join('');
 $('yr').textContent=new Date().getFullYear();
 const LISTS=[['clubs','Clubs','Top 20 Golf Clubs'],['apparel','Clothing','Top 20 Golf Clothing & Accessories'],['shoes','Shoes','Top 20 Golf Shoes'],['accessories','Accessories','Top 20 Golf Accessories'],['bags','Bags','Top 20 Golf Bags'],['carts','Carts','Top 20 Golf Carts']];
+const SMALL=new Set(['a','an','the','of','and','or','but','by','on','in','to','for','at','with','as','nor']);
+const tc=t=>String(t).split(' ').map((w,i)=>i&&SMALL.has(w.toLowerCase())?w.toLowerCase():w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
 const money=n=>typeof n==='number'?'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):esc(n);
 let lists={},cur='clubs',type='All';
 const card=(d,i)=>{const off=d.was&&d.now?Math.round((1-d.now/d.was)*100):null;const url=/^https:\/\//.test(d.url||'')?d.url:'#';
-  return `<li class="deal"><div class="rank">${i}</div><div class="store">${esc(d.store)}${d.type?' · '+esc(d.type):''}</div><div class="name">${esc(d.name)}</div><div class="price"><b>${money(d.now)}</b>${d.was?`<s>${money(d.was)}</s>`:''}${off>0?`<span class="off">${off}% off</span>`:''}</div><a class="go" href="${esc(url)}" rel="sponsored noopener" target="_blank">See deal</a></li>`};
+  return `<li class="deal"><div class="rank">${i}</div><div class="store">${esc(d.store)}${d.type?' · '+esc(tc(d.type)):''}</div><div class="name">${esc(d.name)}</div><div class="price"><b>${money(d.now)}</b>${d.was?`<s>${money(d.was)}</s>`:''}${off>0?`<span class="off">${off}% Off</span>`:''}</div><a class="go" href="${esc(url)}" rel="sponsored noopener" target="_blank">See Deal</a></li>`};
 const draw=()=>{
   const all=(lists[cur]||[]).slice(0,20);const L=LISTS.find(x=>x[0]===cur);
   $('listtitle').textContent=L[2];
@@ -184,9 +186,9 @@ const draw=()=>{
   if(!all.length){$('empty').hidden=false;$('list').hidden=true;$('filters').hidden=true;$('listnote').textContent='';return}
   $('empty').hidden=true;$('list').hidden=false;$('filters').hidden=false;
   $('listnote').textContent=all.length<20?`${all.length} deals found today`:'';
-  const types=['All',...new Set(all.map(d=>d.type).filter(Boolean))];if(!types.includes(type))type='All';
+  const types=['All',...new Set(all.map(d=>d.type&&tc(d.type)).filter(Boolean))];if(!types.includes(type))type='All';
   $('filters').innerHTML=types.length>2?types.map(c=>`<button type="button" aria-pressed="${c===type}">${esc(c)}</button>`).join(''):'';
-  $('list').innerHTML=all.map((d,i)=>({d,i:i+1})).filter(x=>type==='All'||x.d.type===type).map(x=>card(x.d,x.i)).join('');
+  $('list').innerHTML=all.map((d,i)=>({d,i:i+1})).filter(x=>type==='All'||tc(x.d.type||'')===type).map(x=>card(x.d,x.i)).join('');
 };
 $('tabs').innerHTML=LISTS.map(([k,l])=>`<button type="button" role="tab" id="tab-${k}" data-k="${k}" aria-selected="false">${l}</button>`).join('');
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;type='All';history.replaceState(null,'','#'+cur);draw()});
