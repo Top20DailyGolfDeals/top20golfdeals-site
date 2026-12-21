@@ -104,7 +104,7 @@ def render(deals_path, out_dir):
             pg.wait_for_timeout(150)
             pg.screenshot(path=str(out / name))
         b.close()
-    cap = [f"Today's Top Golf Deals \u2013 {date}", "", "The #1 deal in each list (swipe for the top 5):"]
+    cap = [f"Today's Top Golf Deals \u2013 {date}", "", "The No. 1 deal in each list (swipe for the top 5):"]
     for key, title in LISTS:
         top = lists.get(key, [])[:1]
         if top:
