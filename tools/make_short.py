@@ -16,7 +16,8 @@ W, H, FPS = 1080, 1920, 30
 LISTS = [("clubs", "Golf Clubs"), ("apparel", "Clothing & Accessories"), ("shoes", "Golf Shoes"),
          ("accessories", "Golf Accessories"), ("bags", "Golf Bags"), ("carts", "Golf Carts")]
 SMALL = {"a", "an", "the", "of", "and", "or", "but", "by", "on", "in", "to", "for", "at", "with", "as", "nor"}
-INTRO, ITEM, OUTRO, ENTER, FADE = 2.2, 3.6, 3.0, 0.55, 0.5
+BPM = 400 / 3  # 133.3 BPM: one bar = 1.8 s, each slide = 2 bars, so every club strike lands on a downbeat
+INTRO, ITEM, OUTRO, ENTER, FADE = 1.8, 3.6, 3.6, 0.55, 0.5
 CARD_Y, BALL_C, BALL_D, BADGE_C = 560, (540, 1030), 940, (880, 650)
 
 
@@ -184,79 +185,143 @@ def shimmer(card, prog):
     return out
 
 
+def driver_impact(sr, seed=0):
+    """Modern titanium/carbon driver striking a ball, built from published measurements:
+    energy centred near 4.5 kHz with face/crown modes around 4.0-6.5 kHz, a broadband contact
+    click (ball-face contact lasts about half a millisecond) and an overall length near 120 ms."""
+    rng = np.random.default_rng(seed)
+    x = np.arange(int(sr * 0.16)) / sr
+    contact = np.zeros_like(x)
+    m = int(sr * 0.00045)
+    contact[:m] = np.sin(np.pi * np.arange(m) / m)                     # ~0.45 ms half-sine force pulse
+    click = np.convolve(contact, rng.normal(0, 1, 64), "same") * 0.6 + contact
+    modes = [(4300, 1.00, 0.030), (4520, 0.55, 0.026), (4900, 0.55, 0.020), (5500, 0.40, 0.016),
+             (5900, 0.25, 0.012), (6500, 0.22, 0.010), (3550, 0.18, 0.014)]  # last one: the ball itself
+    ring = sum(a * np.sin(2 * np.pi * f * x + rng.uniform(0, 6)) * np.exp(-x / d) for f, a, d in modes)
+    air = scipy_hp(rng.normal(0, 1, len(x)), sr, 2500) * np.exp(-x / 0.006) * 0.5
+    snd = 1.4 * click + ring + air
+    return snd / (np.max(np.abs(snd)) + 1e-9)
+
+
+def scipy_hp(sig, sr, fc, order=2):
+    from scipy.signal import butter, lfilter
+    b, a = butter(order, fc / (sr / 2), "high")
+    return lfilter(b, a, sig)
+
+
+def scipy_lp(sig, sr, fc, order=2):
+    from scipy.signal import butter, lfilter
+    b, a = butter(order, fc / (sr / 2), "low")
+    return lfilter(b, a, sig)
+
+
 def music(path, dur, hits):
+    """Original rock-n-roll backing: boogie rhythm guitar, bass, rock beat. 133 BPM so a slide = 2 bars."""
     sr = 44100
     n = int(sr * dur)
-    t = np.arange(n) / sr
-    bpm = 120
-    beat = 60 / bpm
     mix = np.zeros(n)
-    def env(length, decay):
-        x = np.arange(int(sr * length)) / sr
-        return np.exp(-x / decay)
-    def place(sig, start, gain):
+    beat = 60 / BPM
+    e8 = beat / 2
+    f = lambda m: 440 * 2 ** ((m - 69) / 12)
+    rng = np.random.default_rng(1)
+
+    def place(sig, start, gain, buf=None):
+        buf = mix if buf is None else buf
         i = int(start * sr)
-        if i >= n:
+        if i >= n or i < 0:
             return
         j = min(n, i + len(sig))
-        mix[i:j] += sig[: j - i] * gain
-    # chords Am F C G (one bar each), pads + plucks
-    roots = [57, 53, 48, 55]
-    f = lambda m: 440 * 2 ** ((m - 69) / 12)
+        buf[i:j] += sig[: j - i] * gain
+
+    def saw(freq, length):
+        x = np.arange(int(sr * length)) / sr
+        return 2 * ((x * freq) % 1) - 1
+
+    # 12-bar blues in A (A A A A D D A A E D A E), one chord per bar, after a 1-bar intro on A
+    prog = [45, 45, 45, 45, 50, 50, 45, 45, 52, 50, 45, 52]
     bar = 4 * beat
+    nbars = int(dur / bar) + 1
+    gtr = np.zeros(n)
+    for bi in range(nbars):
+        root = 45 if bi == 0 else prog[(bi - 1) % 12]
+        last = bi >= nbars - 2
+        for k in range(8):
+            st = bi * bar + k * e8
+            if last and k > 0 and bi == nbars - 1:
+                break
+            # classic rock-n-roll boogie: root+5th, root+6th alternating on 8ths
+            top = 7 if k % 4 in (0, 1) else 9
+            ln = e8 * (0.92 if not last else 3.5)
+            note = sum(saw(f(m) * dt, ln) for m in (root - 12, root - 12 + top) for dt in (1.0, 1.004))
+            env = np.minimum(1, np.arange(len(note)) / (sr * 0.004)) * np.exp(-np.arange(len(note)) / (sr * (0.11 if not last else 0.9)))
+            place(note * env, st, 1.0, gtr)
+            # bass: walking roots on 8ths
+            walk = [0, 0, 4, 4, 7, 7, 9, 7][k]
+            x = np.arange(int(sr * e8 * 0.9)) / sr
+            b = np.tanh(1.8 * (np.sin(2 * np.pi * f(root - 24 + walk) * x) + 0.3 * saw(f(root - 24 + walk), e8 * 0.9)[:len(x)]))
+            place(b * np.exp(-x / 0.18), st, 0.30 if bi > 0 else 0.15)
+    gtr = np.tanh(gtr * 3.5)                     # overdrive
+    gtr = scipy_lp(gtr, sr, 3200)                # amp/cab rolloff, leaves room for the 4-6 kHz club strike
+    mix += gtr * 0.16
+
+    # drums: kick 1 & 3 (+ the "and" of 3), snare 2 & 4, 8th-note hats, crash on each slide change
+    def kick():
+        x = np.arange(int(sr * 0.3)) / sr
+        return np.sin(2 * np.pi * (50 + 110 * np.exp(-x / 0.025)) * x) * np.exp(-x / 0.12)
+    def snare(seed):
+        x = np.arange(int(sr * 0.25)) / sr
+        nz = scipy_hp(np.random.default_rng(seed).normal(0, 1, len(x)), sr, 1200) * np.exp(-x / 0.07)
+        return nz * 0.8 + np.sin(2 * np.pi * 190 * x) * np.exp(-x / 0.05) * 0.6
+    def hat(seed, open_=False):
+        x = np.arange(int(sr * (0.25 if open_ else 0.05))) / sr
+        return scipy_hp(np.random.default_rng(seed).normal(0, 1, len(x)), sr, 7000) * np.exp(-x / (0.08 if open_ else 0.012))
+    def crash(seed):
+        x = np.arange(int(sr * 1.6)) / sr
+        return scipy_hp(np.random.default_rng(seed).normal(0, 1, len(x)), sr, 5000) * np.exp(-x / 0.55)
     nb = int(dur / beat) + 1
     for b in range(nb):
         st = b * beat
-        k = env(0.35, 0.09)
-        x = np.arange(len(k)) / sr
-        kick = np.sin(2 * np.pi * (45 + 90 * np.exp(-x / 0.03)) * x) * k
-        place(kick, st, 0.9 if st > 1.6 else 0.0)
-        noise = np.random.default_rng(b).normal(0, 1, int(sr * 0.06)) * env(0.06, 0.012)
-        place(noise, st + beat / 2, 0.18 if st > 1.6 else 0.0)
-        if b % 2 == 1 and st > 1.6:
-            clap = np.random.default_rng(100 + b).normal(0, 1, int(sr * 0.18)) * env(0.18, 0.05)
-            clap = np.convolve(clap, np.ones(6) / 6, "same")
-            place(clap, st, 0.32)
-        chord = roots[int(st / bar) % 4]
-        x = np.arange(int(sr * beat * 0.5)) / sr
-        bass = np.tanh(2.2 * np.sin(2 * np.pi * f(chord - 12) * x)) * np.exp(-x / 0.25)
-        place(bass, st, 0.28)
-        place(bass, st + beat / 2, 0.16 if st > 1.6 else 0.0)
-        triad = [chord, chord + (3 if chord in (57,) else 4), chord + 7]
-        x = np.arange(int(sr * 0.22)) / sr
-        pl = sum(np.sign(np.sin(2 * np.pi * f(m + 12) * x)) * 0.3 + np.sin(2 * np.pi * f(m + 24) * x) for m in triad)
-        pl *= np.exp(-x / 0.07)
-        place(np.convolve(pl, np.ones(8) / 8, "same"), st + beat * 0.75, 0.07)
-    # pad
-    for bi in range(int(dur / bar) + 1):
-        chord = roots[bi % 4]
-        x = np.arange(int(sr * bar)) / sr
-        pad = sum(np.sin(2 * np.pi * f(m) * x) + 0.5 * np.sin(2 * np.pi * f(m) * 1.005 * x) for m in [chord, chord + 7, chord + 12])
-        pad *= np.minimum(1, x / 0.3) * np.minimum(1, (bar - x) / 0.3)
-        place(pad, bi * bar, 0.05)
-    # intro riser
-    x = np.arange(int(sr * 1.6)) / sr
-    riser = np.random.default_rng(7).normal(0, 1, len(x)) * (x / 1.6) ** 2
-    riser = np.convolve(riser, np.ones(20) / 20, "same")
-    place(riser, 0.0, 0.35)
-    # club-on-ball impact at each slide change, plus a soft chime when the badge lands
+        if st < bar:  # intro bar: snare pickup build
+            place(snare(b), st, 0.25 + 0.1 * b)
+            place(snare(b + 50), st + e8, 0.3 + 0.1 * b)
+            continue
+        if st > dur - 0.6:
+            break
+        pos = b % 4
+        if pos in (0, 2):
+            place(kick(), st, 0.9)
+        if pos == 2:
+            place(kick(), st + e8, 0.6)
+        if pos in (1, 3):
+            place(snare(b), st, 0.55)
+        place(hat(b), st, 0.18)
+        place(hat(b + 999, open_=(pos == 3)), st + e8, 0.14)
+    for h in hits + [dur - OUTRO]:
+        place(crash(int(h * 7)), h, 0.22)
+    # end: big final hit
+    place(kick(), dur - OUTRO + 4 * bar if False else dur - 1.8, 0.9)
+    place(crash(5), dur - 1.8, 0.3)
+
+    # duck the music briefly under each club strike so the strike cuts through
+    duck = np.ones(n)
     for h in hits:
-        rng = np.random.default_rng(int(h * 10))
-        x = np.arange(int(sr * 0.45)) / sr
-        click = rng.normal(0, 1, len(x)) * np.exp(-x / 0.0025)                      # face contact
-        crack = np.convolve(rng.normal(0, 1, len(x)), [1, -0.9], "same") * np.exp(-x / 0.012)  # bright crack
-        ring = (np.sin(2 * np.pi * 3150 * x) + 0.7 * np.sin(2 * np.pi * 4720 * x + 1)
-                + 0.4 * np.sin(2 * np.pi * 2100 * x)) * np.exp(-x / 0.045)          # metal head "tink"
-        thump = np.sin(2 * np.pi * 110 * x) * np.exp(-x / 0.03)                     # body of the strike
-        hit = 0.9 * click + 0.7 * crack + 0.55 * ring + 0.6 * thump
-        place(hit / (np.max(np.abs(hit)) + 1e-9), h - 0.02, 1.0)
-        x = np.arange(int(sr * 0.6)) / sr
-        ding = (np.sin(2 * np.pi * 1318 * x) + 0.5 * np.sin(2 * np.pi * 1976 * x)) * np.exp(-x / 0.18)
-        place(ding, h + ENTER + 0.05, 0.12)
-    mix *= np.minimum(1, (dur - t) / 1.2)  # fade at the end
-    mix = np.tanh(mix * 1.3)
+        i = int((h - 0.02) * sr)
+        L = int(0.35 * sr)
+        seg = 1 - 0.55 * np.exp(-np.arange(L) / (0.12 * sr))
+        duck[i:i + L] = np.minimum(duck[i:i + L], seg[: max(0, min(L, n - i))])
+    mix *= duck
+    t = np.arange(n) / sr
+    mix *= np.minimum(1, (dur - t) / 1.0)
+    mix = np.tanh(mix * 1.1)
     mix /= np.max(np.abs(mix)) + 1e-9
-    data = (mix * 0.89 * 32767).astype(np.int16)
+    mix *= 0.72
+    # the club strike itself, on top of the mix
+    for i, h in enumerate(hits):
+        place(driver_impact(sr, i) * 0.95, h - 0.02, 1.0)
+        x = np.arange(int(sr * 0.5)) / sr
+        place((np.sin(2 * np.pi * 1318 * x) + 0.5 * np.sin(2 * np.pi * 1976 * x)) * np.exp(-x / 0.15), h + ENTER + 0.05, 0.06)
+    mix = np.clip(mix, -1, 1)
+    data = (mix * 0.95 * 32767).astype(np.int16)
     with wave.open(str(path), "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes(data.tobytes())
 
