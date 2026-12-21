@@ -216,110 +216,143 @@ def scipy_lp(sig, sr, fc, order=2):
 
 
 def music(path, dur, hits):
-    """Original rock-n-roll backing: boogie rhythm guitar, bass, rock beat. 133 BPM so a slide = 2 bars."""
+    """Original modern hip-hop / pop beat (trap-style half-time feel): 808 bass with glides, punchy kick,
+    clap on beat 3, rolling 16th hi-hats, warm pad and a bell pluck hook. 133 BPM so a slide = 2 bars."""
     sr = 44100
     n = int(sr * dur)
-    mix = np.zeros(n)
     beat = 60 / BPM
-    e8 = beat / 2
+    s16 = beat / 4
+    bar = 4 * beat
     f = lambda m: 440 * 2 ** ((m - 69) / 12)
-    rng = np.random.default_rng(1)
+    drums = np.zeros(n); bass = np.zeros(n); keys = np.zeros(n); fx = np.zeros(n)
 
-    def place(sig, start, gain, buf=None):
-        buf = mix if buf is None else buf
+    def place(buf, sig, start, gain):
         i = int(start * sr)
-        if i >= n or i < 0:
+        if i >= n or i + len(sig) <= 0:
             return
+        if i < 0:
+            sig, i = sig[-i:], 0
         j = min(n, i + len(sig))
         buf[i:j] += sig[: j - i] * gain
 
-    def saw(freq, length):
-        x = np.arange(int(sr * length)) / sr
-        return 2 * ((x * freq) % 1) - 1
+    def noise(L, seed):
+        return np.random.default_rng(seed).normal(0, 1, int(sr * L))
 
-    # 12-bar blues in A (A A A A D D A A E D A E), one chord per bar, after a 1-bar intro on A
-    prog = [45, 45, 45, 45, 50, 50, 45, 45, 52, 50, 45, 52]
-    bar = 4 * beat
-    nbars = int(dur / bar) + 1
-    gtr = np.zeros(n)
-    for bi in range(nbars):
-        root = 45 if bi == 0 else prog[(bi - 1) % 12]
-        last = bi >= nbars - 2
-        for k in range(8):
-            st = bi * bar + k * e8
-            if last and k > 0 and bi == nbars - 1:
-                break
-            # classic rock-n-roll boogie: root+5th, root+6th alternating on 8ths
-            top = 7 if k % 4 in (0, 1) else 9
-            ln = e8 * (0.92 if not last else 3.5)
-            note = sum(saw(f(m) * dt, ln) for m in (root - 12, root - 12 + top) for dt in (1.0, 1.004))
-            env = np.minimum(1, np.arange(len(note)) / (sr * 0.004)) * np.exp(-np.arange(len(note)) / (sr * (0.11 if not last else 0.9)))
-            place(note * env, st, 1.0, gtr)
-            # bass: walking roots on 8ths
-            walk = [0, 0, 4, 4, 7, 7, 9, 7][k]
-            x = np.arange(int(sr * e8 * 0.9)) / sr
-            b = np.tanh(1.8 * (np.sin(2 * np.pi * f(root - 24 + walk) * x) + 0.3 * saw(f(root - 24 + walk), e8 * 0.9)[:len(x)]))
-            place(b * np.exp(-x / 0.18), st, 0.30 if bi > 0 else 0.15)
-    gtr = np.tanh(gtr * 3.5)                     # overdrive
-    gtr = scipy_lp(gtr, sr, 3200)                # amp/cab rolloff, leaves room for the 4-6 kHz club strike
-    mix += gtr * 0.16
-
-    # drums: kick 1 & 3 (+ the "and" of 3), snare 2 & 4, 8th-note hats, crash on each slide change
     def kick():
-        x = np.arange(int(sr * 0.3)) / sr
-        return np.sin(2 * np.pi * (50 + 110 * np.exp(-x / 0.025)) * x) * np.exp(-x / 0.12)
-    def snare(seed):
-        x = np.arange(int(sr * 0.25)) / sr
-        nz = scipy_hp(np.random.default_rng(seed).normal(0, 1, len(x)), sr, 1200) * np.exp(-x / 0.07)
-        return nz * 0.8 + np.sin(2 * np.pi * 190 * x) * np.exp(-x / 0.05) * 0.6
-    def hat(seed, open_=False):
-        x = np.arange(int(sr * (0.25 if open_ else 0.05))) / sr
-        return scipy_hp(np.random.default_rng(seed).normal(0, 1, len(x)), sr, 7000) * np.exp(-x / (0.08 if open_ else 0.012))
-    def crash(seed):
-        x = np.arange(int(sr * 1.6)) / sr
-        return scipy_hp(np.random.default_rng(seed).normal(0, 1, len(x)), sr, 5000) * np.exp(-x / 0.55)
-    nb = int(dur / beat) + 1
-    for b in range(nb):
-        st = b * beat
-        if st < bar:  # intro bar: snare pickup build
-            place(snare(b), st, 0.25 + 0.1 * b)
-            place(snare(b + 50), st + e8, 0.3 + 0.1 * b)
-            continue
-        if st > dur - 0.6:
-            break
-        pos = b % 4
-        if pos in (0, 2):
-            place(kick(), st, 0.9)
-        if pos == 2:
-            place(kick(), st + e8, 0.6)
-        if pos in (1, 3):
-            place(snare(b), st, 0.55)
-        place(hat(b), st, 0.18)
-        place(hat(b + 999, open_=(pos == 3)), st + e8, 0.14)
-    for h in hits + [dur - OUTRO]:
-        place(crash(int(h * 7)), h, 0.22)
-    # end: big final hit
-    place(kick(), dur - OUTRO + 4 * bar if False else dur - 1.8, 0.9)
-    place(crash(5), dur - 1.8, 0.3)
+        x = np.arange(int(sr * 0.22)) / sr
+        ph = 2 * np.pi * np.cumsum(55 + 180 * np.exp(-x / 0.018)) / sr
+        return np.tanh(2.2 * np.sin(ph) * np.exp(-x / 0.09)) + scipy_hp(noise(0.22, 3), sr, 3000) * np.exp(-x / 0.002) * 0.4
 
+    def clap(seed):
+        x = np.arange(int(sr * 0.35)) / sr
+        nz = scipy_hp(scipy_lp(noise(0.35, seed), sr, 6000), sr, 900)
+        env = np.exp(-x / 0.09)
+        for d in (0.0, 0.011, 0.022):  # three quick slaps make the clap
+            env += (x >= d) * np.exp(-np.clip(x - d, 0, None) / 0.004) * 1.2
+        snap = np.sin(2 * np.pi * 210 * x) * np.exp(-x / 0.03) * 0.5
+        return nz * env * 0.6 + snap
+
+    def hat(seed, open_=False):
+        L = 0.22 if open_ else 0.045
+        x = np.arange(int(sr * L)) / sr
+        return scipy_hp(noise(L, seed), sr, 8000) * np.exp(-x / (0.07 if open_ else 0.01))
+
+    def b808(midi, length, glide_from=None):
+        x = np.arange(int(sr * length)) / sr
+        fr = np.full_like(x, f(midi))
+        if glide_from is not None:
+            fr = f(midi) + (f(glide_from) - f(midi)) * np.exp(-x / 0.05)
+        ph = 2 * np.pi * np.cumsum(fr) / sr
+        env = np.minimum(1, x / 0.003) * np.exp(-x / 0.9) * np.minimum(1, (length - x) / 0.03)
+        return np.tanh(1.6 * np.sin(ph)) * env
+
+    def pad(midis, length):
+        x = np.arange(int(sr * length)) / sr
+        sig = sum(2 * ((x * f(m) * d) % 1) - 1 for m in midis for d in (0.996, 1.0, 1.004))
+        env = np.minimum(1, x / 0.25) * np.minimum(1, (length - x) / 0.2)
+        return scipy_lp(sig, sr, 1400) * env / len(midis)
+
+    def bell(midi, length=0.5):
+        x = np.arange(int(sr * length)) / sr
+        return (np.sin(2 * np.pi * f(midi) * x) + 0.35 * np.sin(2 * np.pi * f(midi) * 2.0 * x) * np.exp(-x / 0.05)
+                + 0.15 * np.sin(2 * np.pi * f(midi) * 3.01 * x) * np.exp(-x / 0.03)) * np.exp(-x / 0.22)
+
+    # Am - F - C - G (vi-IV-I-V, the modern pop progression), one chord per bar
+    chords = [(57, [57, 60, 64, 67]), (53, [53, 57, 60, 64]), (48, [55, 60, 64, 67]), (55, [55, 59, 62, 67])]
+    hook = [76, 72, 69, 72, 74, 72, 69, 67]  # 8th-note bell hook, 2 bars
+    nbars = int(np.ceil(dur / bar))
+    end_t = dur - 1.0
+    for bi in range(nbars):
+        t0 = bi * bar
+        root, voic = chords[bi % 4]
+        place(keys, pad(voic, bar + 0.05), t0, 0.32 if bi else 0.22)
+        for k in range(8):  # bell hook (quieter in the intro bar)
+            if bi % 2 == 1 and k >= 6:
+                continue
+            m = hook[(bi % 2) * 4 + k // 2] if k % 2 == 0 else voic[(k // 2) % 4] + 12
+            place(keys, bell(m), t0 + k * 2 * s16, 0.16 if bi else 0.10)
+        if bi == 0 or t0 >= end_t:
+            continue  # intro bar: no drums yet
+        last_bar = t0 + bar > end_t
+        # kick + 808 pattern (16th steps)
+        steps = [0, 6, 10] if bi % 2 == 0 else [0, 3, 10, 13]
+        for si, st in enumerate(steps):
+            t = t0 + st * s16
+            if t >= end_t:
+                break
+            place(drums, kick(), t, 0.95)
+            nxt = steps[si + 1] if si + 1 < len(steps) else 16
+            note = root - 24 + (12 if (bi % 2 == 1 and st == 13) else 0)
+            glide = root - 24 + 12 if st == 10 else None
+            place(bass, b808(note, (nxt - st) * s16 + (0.6 if last_bar and si == len(steps) - 1 else 0), glide), t, 0.55)
+        # clap on beat 3 (half-time feel), extra ghost clap before the next bar every other bar
+        place(drums, clap(bi), t0 + 8 * s16, 0.55)
+        if bi % 2 == 1:
+            place(drums, clap(bi + 70), t0 + 15 * s16, 0.18)
+        # rolling hats: 16ths, with a triplet / 32nd roll leading into each slide change
+        for st in range(16):
+            t = t0 + st * s16
+            if t >= end_t:
+                break
+            if bi % 2 == 1 and st >= 12:
+                sub = 3 if st < 14 else 4
+                for r in range(sub):
+                    place(drums, hat(bi * 100 + st * 10 + r), t + r * s16 / sub, 0.10 + 0.03 * r)
+            else:
+                place(drums, hat(bi * 100 + st), t, 0.16 if st % 4 == 0 else (0.11 if st % 2 == 0 else 0.07))
+        place(drums, hat(bi + 500, open_=True), t0 + 14 * s16, 0.08)
+
+    # reverse-cymbal swell into every slide change, so each club strike feels like a drop
+    for h in hits:
+        L = 0.45
+        x = np.arange(int(sr * L)) / sr
+        sw = scipy_hp(noise(L, int(h * 10)), sr, 4000) * (x / L) ** 3
+        place(fx, sw, h - L, 0.22)
+
+    # sidechain: pad and bass pump under every kick (the modern pop "breathing" sound)
+    side = np.ones(n)
+    for bi in range(1, nbars):
+        for st in range(0, 16, 4):
+            i = int((bi * bar + st * s16) * sr)
+            L = int(0.25 * sr)
+            seg = 1 - 0.6 * np.exp(-np.arange(L) / (0.08 * sr))
+            side[i:i + L] = np.minimum(side[i:i + L], seg[: max(0, min(L, n - i))])
+    mix = drums * 0.9 + bass * 0.9 + keys * side + fx
     # duck the music briefly under each club strike so the strike cuts through
     duck = np.ones(n)
     for h in hits:
         i = int((h - 0.02) * sr)
-        L = int(0.35 * sr)
-        seg = 1 - 0.55 * np.exp(-np.arange(L) / (0.12 * sr))
+        L = int(0.3 * sr)
+        seg = 1 - 0.5 * np.exp(-np.arange(L) / (0.1 * sr))
         duck[i:i + L] = np.minimum(duck[i:i + L], seg[: max(0, min(L, n - i))])
     mix *= duck
     t = np.arange(n) / sr
-    mix *= np.minimum(1, (dur - t) / 1.0)
-    mix = np.tanh(mix * 1.1)
+    mix *= np.minimum(1, (dur - t) / 1.2) * np.minimum(1, t / 0.15)
+    mix = np.tanh(mix * 1.2)
     mix /= np.max(np.abs(mix)) + 1e-9
     mix *= 0.72
-    # the club strike itself, on top of the mix
     for i, h in enumerate(hits):
-        place(driver_impact(sr, i) * 0.95, h - 0.02, 1.0)
-        x = np.arange(int(sr * 0.5)) / sr
-        place((np.sin(2 * np.pi * 1318 * x) + 0.5 * np.sin(2 * np.pi * 1976 * x)) * np.exp(-x / 0.15), h + ENTER + 0.05, 0.06)
+        place(mix, driver_impact(sr, i) * 0.95, h - 0.02, 1.0)
     mix = np.clip(mix, -1, 1)
     data = (mix * 0.95 * 32767).astype(np.int16)
     with wave.open(str(path), "wb") as wf:
