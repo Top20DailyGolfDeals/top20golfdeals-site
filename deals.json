@@ -1,1 +1,185 @@
-{"updated":"","deals":[]}
+{
+ "updated": "Dec 20, 2026 (example list; prices may have changed, so check the store)",
+ "deals": [
+  {
+   "store": "PGA TOUR Superstore",
+   "name": "Cleveland HiBore XL Lite Driver",
+   "category": "Clubs",
+   "now": 199.98,
+   "was": 399.99,
+   "url": "https://www.pgatoursuperstore.com/hibore-xl-lite-driver/2000000049112.html",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "Worldwide Golf Shops",
+   "name": "Titleist TSR2 Driver",
+   "category": "Clubs",
+   "now": 349.99,
+   "was": 599.99,
+   "url": "https://www.worldwidegolfshops.com/titleist-tsr2-driver-320000776/p",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "PGA TOUR Superstore",
+   "name": "TravisMathew The Cloud Men's Polo",
+   "category": "Apparel",
+   "now": 58.98,
+   "was": 99.95,
+   "url": "https://www.pgatoursuperstore.com/the-cloud-mens-golf-polo-shirt/2000000055041.html",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "Worldwide Golf Shops",
+   "name": "FootJoy ThermoSeries 1/4 Zip Mid Layer",
+   "category": "Apparel",
+   "now": 68.95,
+   "was": 114.99,
+   "url": "https://www.worldwidegolfshops.com/footjoy-mens-thermoseries-1-4-zip-mid-layer-10528573/p",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "Worldwide Golf Shops",
+   "name": "FootJoy HydroLite X Rain Jacket",
+   "category": "Apparel",
+   "now": 134.95,
+   "was": 224.99,
+   "url": "https://www.worldwidegolfshops.com/footjoy-mens-hydrolite-x-rain-jacket-800009218/p",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "PGA TOUR Superstore",
+   "name": "TaylorMade SIM2 Max Driver",
+   "category": "Clubs",
+   "now": 349.98,
+   "was": 529.99,
+   "url": "https://www.pgatoursuperstore.com/sim2-max-driver/2000000018849.html",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "PGA TOUR Superstore",
+   "name": "L.A.B. Golf OZ.1 Putter",
+   "category": "Clubs",
+   "now": 299.98,
+   "was": 449.99,
+   "url": "https://www.pgatoursuperstore.com/oz.1-putter/2000000050738.html",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "PGA TOUR Superstore",
+   "name": "Callaway Paradym Ai Smoke Max Driver",
+   "category": "Clubs",
+   "now": 399.98,
+   "was": 599.99,
+   "url": "https://www.pgatoursuperstore.com/paradym-ai-smoke-max-driver/2000000040779.html",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "Worldwide Golf Shops",
+   "name": "Callaway Elyte X Fairway",
+   "category": "Clubs",
+   "now": 249.99,
+   "was": 369.99,
+   "url": "https://www.worldwidegolfshops.com/callaway-elyte-x-fairway-10526140/p",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "PGA TOUR Superstore",
+   "name": "Titleist GT2 Driver",
+   "category": "Clubs",
+   "now": 449.98,
+   "was": 649.99,
+   "url": "https://www.pgatoursuperstore.com/gt2-driver/2000000045824.html",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "PGA TOUR Superstore",
+   "name": "Vineyard Vines Saltwater 1/4 Zip",
+   "category": "Apparel",
+   "now": 89.99,
+   "was": 128.0,
+   "url": "https://www.pgatoursuperstore.com/saltwater-mens-golf-quarter-zip/2000000062360.html",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "Worldwide Golf Shops",
+   "name": "Callaway Quantum Triple Diamond Max Driver",
+   "category": "Clubs",
+   "now": 499.99,
+   "was": 699.99,
+   "url": "https://www.worldwidegolfshops.com/callaway-quantum-triple-diamond-max-driver-10545120/p",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "PGA TOUR Superstore",
+   "name": "Mizuno Pro T-1 Blue Ion Wedge",
+   "category": "Clubs",
+   "now": 129.98,
+   "was": 179.99,
+   "url": "https://www.pgatoursuperstore.com/mizuno-pro-t-1-blue-ion-wedge-w%2F-steel-shaft/2000000050594.html",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "Worldwide Golf Shops",
+   "name": "PING G440 MAX Driver",
+   "category": "Clubs",
+   "now": 449.0,
+   "was": 619.0,
+   "url": "https://www.worldwidegolfshops.com/ping-g440-max-driver-10523446/p",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "PGA TOUR Superstore",
+   "name": "TaylorMade Qi35 Driver",
+   "category": "Clubs",
+   "now": 449.98,
+   "was": 599.99,
+   "url": "https://www.pgatoursuperstore.com/qi35-driver/2000000049394.html",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "Worldwide Golf Shops",
+   "name": "Odyssey Square 2 Square Ai-DUAL Jailbird Putter",
+   "category": "Clubs",
+   "now": 299.99,
+   "was": 399.99,
+   "url": "https://www.worldwidegolfshops.com/odyssey-square-2-square-ai-dual-jailbird-putter-10543769/p",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "PGA TOUR Superstore",
+   "name": "Cleveland RTX 6 ZipCore Tour Satin Wedge",
+   "category": "Clubs",
+   "now": 129.98,
+   "was": 169.99,
+   "url": "https://www.pgatoursuperstore.com/rtx-6-zipcore-tour-satin-wedge/2000000033892.html",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "PGA TOUR Superstore",
+   "name": "Nike Infinity G Next Nature Spikeless Shoes",
+   "category": "Shoes",
+   "now": 64.0,
+   "was": 80.0,
+   "url": "https://www.pgatoursuperstore.com/infinity-g-next-nature-mens-spikeless-golf-shoes/2000000039913.html",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "PGA TOUR Superstore",
+   "name": "TaylorMade P790 2025 Irons (steel)",
+   "category": "Clubs",
+   "now": 1199.98,
+   "was": 1399.99,
+   "url": "https://www.pgatoursuperstore.com/p%E2%80%A2790-2025-irons-w%2F-steel-shafts/2000000049464.html",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "store": "PGA TOUR Superstore",
+   "name": "Callaway Chrome Soft 2026 Golf Balls",
+   "category": "Balls",
+   "now": 50.0,
+   "was": 57.99,
+   "url": "https://www.pgatoursuperstore.com/chrome-soft-white-2026-golf-balls/2000000058165.html",
+   "first_seen": "2026-12-20"
+  }
+ ]
+}
