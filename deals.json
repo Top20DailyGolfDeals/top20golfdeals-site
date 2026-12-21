@@ -1,5 +1,5 @@
 {
- "updated": "Dec 20, 2026 (example lists; prices may have changed, so check the store)",
+ "updated": "Dec 20, 2026",
  "lists": {
   "clubs": [
    {
@@ -1021,5 +1021,6 @@
     "first_seen": "2026-12-20"
    }
   ]
- }
+ },
+ "date": "Dec 20, 2026"
 }

@@ -21,6 +21,18 @@ INTRO, ITEM, OUTRO, ENTER, FADE = 1.8, 3.6, 3.6, 0.55, 0.5
 CARD_Y, BALL_C, BALL_D, BADGE_C = 560, (540, 1030), 940, (880, 650)
 
 
+def list_date(data):
+    """The list's date as MM/DD/YYYY (e.g. 12/21/2026), from deals.json "date" or "updated"."""
+    import datetime
+    raw = str(data.get("date") or data.get("updated", "")).split(" (")[0].strip()
+    for fmt in ("%Y-%m-%d", "%b %d, %Y", "%B %d, %Y", "%m/%d/%Y", "%b %d %Y"):
+        try:
+            return datetime.datetime.strptime(raw, fmt).strftime("%m/%d/%Y")
+        except ValueError:
+            pass
+    return raw
+
+
 def tc(t):
     ws = str(t).split(" ")
     return " ".join(w.lower() if i and w.lower() in SMALL else w[:1].upper() + w[1:] for i, w in enumerate(ws))
@@ -60,7 +72,7 @@ def css():
 
 def layers(deals_path, tmp):
     data = json.loads(pathlib.Path(deals_path).read_text())
-    date = data.get("date") or data.get("updated", "").split(" (")[0]
+    date = list_date(data)
     logo = "data:image/png;base64," + b64(ROOT / "img/top20-logo.png")
     items = []
     for key, title in LISTS:
@@ -71,7 +83,7 @@ def layers(deals_path, tmp):
     pages["bg_text"] = f"""<div style="position:absolute;left:0;right:0;top:70px;display:flex;justify-content:center;align-items:center;gap:22px">
 <img src="{logo}" style="width:120px;height:120px"><div style="color:#fff;font:800 44px A;line-height:1.05">Top 20 Daily<br>Golf Deals</div></div>
 <div style="position:absolute;left:0;right:0;bottom:150px;text-align:center;color:#fff;font:700 38px A">Full Lists: Link in Bio</div>
-<div style="position:absolute;left:0;right:0;bottom:100px;text-align:center;color:#d5e5da;font:500 30px I">top20dailygolfdeals.com · #ad</div>"""
+<div style="position:absolute;left:0;right:0;bottom:100px;text-align:center;color:#d5e5da;font:500 30px I">top20dailygolfdeals.com · {html.escape(date)} · #ad</div>"""
     pages["intro"] = f"""<div style="position:absolute;left:0;right:0;top:560px;text-align:center;color:#fff">
 <img src="{logo}" style="width:520px;height:520px;filter:drop-shadow(0 24px 60px rgba(0,0,0,.6))">
 <div style="font:800 96px/1.02 A;margin-top:50px">Today's #1<br>Golf Deals</div>

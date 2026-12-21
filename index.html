@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Top 20 Daily Golf Deals – Today's Best Golf Sales">
 <meta name="twitter:description" content="Today's best golf deals, updated every morning: six top-20 lists of the biggest online sales on golf clubs, clothing, shoes, accessories, bags and push carts from trusted golf stores.">
 <meta name="twitter:image" content="https://top20dailygolfdeals.com/img/share.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Top 20 Daily Golf Deals", "url": "https://top20dailygolfdeals.com/", "description": "Today's best golf deals, updated every morning: six top-20 lists of the biggest online sales on golf clubs, clothing, shoes, accessories, bags and push carts from trusted golf stores."}, {"@type": "Organization", "name": "Top 20 Daily Golf Deals", "url": "https://top20dailygolfdeals.com/", "logo": "https://top20dailygolfdeals.com/img/top20-logo.png", "email": "deals@top20dailygolfdeals.com", "sameAs": ["https://www.instagram.com/top20golfdeals/", "https://www.tiktok.com/@top_20_daily_golf_deals"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Top 20 Daily Golf Deals", "url": "https://top20dailygolfdeals.com/", "description": "Today's best golf deals, updated every morning: six top-20 lists of the biggest online sales on golf clubs, clothing, shoes, accessories, bags and push carts from trusted golf stores."}, {"@type": "Organization", "name": "Top 20 Daily Golf Deals", "url": "https://top20dailygolfdeals.com/", "logo": "https://top20dailygolfdeals.com/img/top20-logo.png", "email": "admin@top20dailygolfdeals.com", "sameAs": ["https://www.instagram.com/top20golfdeals/", "https://www.tiktok.com/@top_20_daily_golf_deals"]}]}</script>
 <meta name="claude:search" content="A golf deals website with six daily top-20 lists of the best online sales on golf clubs, golf clothing and accessories, golf shoes, golf accessories, golf bags and golf carts, refreshed every morning at 8 AM Eastern. Visitors switch between the lists with tabs, filter by type, and tap through to each store. Dark green design with a fairway photo and a round Top 20 logo.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -68,7 +68,7 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
   <div>
     <h1>The Best Golf Deals Online, Every Morning.</h1>
     <p>Six top-20 lists, refreshed daily: clubs, clothing, shoes, accessories, bags and carts, ranked so you see the real markdowns first. A deal that sits on a list for more than a week is swapped out for a fresh one.</p>
-    <div class="when"><i></i><span id="stamp">New list every day at 8:00 AM Eastern</span></div>
+    <div class="when"><i></i><span id="stamp">New lists every day at 8:00 AM Eastern</span></div>
   </div>
   <img class="logo" src="img/top20-logo.png" alt="Top 20 Daily Golf Deals logo" width="340" height="340">
 </div></header>
@@ -100,6 +100,7 @@ ol.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 .listhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:14px 0 16px}
 .listhead h3{font:800 clamp(22px,3vw,28px)/1.1 Archivo,sans-serif;margin:0}
 .listhead p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.listdate{background:var(--green);color:#fff;font:800 20px Archivo,sans-serif;border-radius:12px;padding:8px 16px;align-self:center}
 .empty{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
 .empty .num{font:800 clamp(56px,10vw,96px) Archivo,sans-serif;color:var(--green);line-height:1}
 .empty h3{font-size:24px;margin-bottom:8px}
@@ -108,6 +109,7 @@ ol.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 <section class="band" id="deals"><div class="wrap">
   <div class="head">
     <div><h2>Today's Top 20 Lists</h2><p id="sub">Six lists, ranked by real savings, from stores we track.</p></div>
+    <div class="listdate" id="listdate" hidden></div>
   </div>
   <div class="tabs" id="tabs" role="tablist" aria-label="Deal lists"></div>
   <div class="listhead"><div><h3 id="listtitle">Top 20 Golf Clubs</h3><p id="listnote"></p></div>
@@ -176,7 +178,7 @@ footer p{max-width:70em;margin:0 auto 8px}
 </style>
 <footer>
   <p><strong>Affiliate Disclosure:</strong> Top 20 Daily Golf Deals earns a commission when you buy through links on this site, at no extra cost to you. Prices and availability change quickly and are accurate as of the time each list is posted; always confirm the price on the store's site before you buy.</p>
-  <p><a href="disclosure.html">Affiliate Disclosure</a> · <a href="privacy.html">Privacy Policy</a> · <a href="mailto:deals@top20dailygolfdeals.com">deals@top20dailygolfdeals.com</a></p>
+  <p><a href="disclosure.html">Affiliate Disclosure</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
   <p>Follow: <a href="https://www.instagram.com/top20golfdeals/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@top_20_daily_golf_deals" rel="me">TikTok</a></p>
   <p>© <span id="yr">2026</span> Wedge-IQ, LLC. All rights reserved.</p>
 </footer>
@@ -193,6 +195,13 @@ $('yr').textContent=new Date().getFullYear();
 const LISTS=[['clubs','Clubs','Top 20 Golf Clubs'],['apparel','Clothing','Top 20 Golf Clothing & Accessories'],['shoes','Shoes','Top 20 Golf Shoes'],['accessories','Accessories','Top 20 Golf Accessories'],['bags','Bags','Top 20 Golf Bags'],['carts','Carts','Top 20 Golf Carts']];
 const SMALL=new Set(['a','an','the','of','and','or','but','by','on','in','to','for','at','with','as','nor']);
 const tc=t=>String(t).split(' ').map((w,i)=>i&&SMALL.has(w.toLowerCase())?w.toLowerCase():w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const p2=n=>String(n).padStart(2,'0');
+const mdy=v=>{const s=String(v??'').split(' (')[0].trim();let m;
+  if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))return p2(m[2])+'/'+p2(m[3])+'/'+m[1];
+  if(m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))return p2(m[1])+'/'+p2(m[2])+'/'+m[3];
+  if(m=s.match(/^([A-Za-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})$/)){const i=MON.indexOf(m[1].toLowerCase());if(i>=0)return p2(i+1)+'/'+p2(m[2])+'/'+m[3]}
+  return s};
 const money=n=>typeof n==='number'?'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):esc(n);
 let lists={},cur='clubs',type='All';
 const card=(d,i)=>{const off=d.was&&d.now?Math.round((1-d.now/d.was)*100):null;const url=/^https:\/\//.test(d.url||'')?d.url:'#';
@@ -215,7 +224,8 @@ const fromHash=()=>{const h=location.hash.slice(1);if(LISTS.some(x=>x[0]===h)){c
 addEventListener('hashchange',fromHash);
 const show=data=>{
   lists=data.lists||{clubs:data.deals||[]};
-  if(data.updated){$('stamp').textContent='Updated '+data.updated+' · next lists 8:00 AM ET'}
+  const d=mdy(data.date||data.updated);
+  if(d){$('stamp').textContent='List for '+d+' · New lists daily at 8:00 AM ET';$('listdate').textContent='List for '+d;$('listdate').hidden=false}
   const h=location.hash.slice(1);if(LISTS.some(x=>x[0]===h))cur=h;
   draw();
 };

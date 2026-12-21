@@ -20,6 +20,18 @@ def b64(p):
 SMALL = {"a", "an", "the", "of", "and", "or", "but", "by", "on", "in", "to", "for", "at", "with", "as", "nor"}
 
 
+def list_date(data):
+    """The list's date as MM/DD/YYYY (e.g. 12/21/2026), from deals.json "date" or "updated"."""
+    import datetime
+    raw = str(data.get("date") or data.get("updated", "")).split(" (")[0].strip()
+    for fmt in ("%Y-%m-%d", "%b %d, %Y", "%B %d, %Y", "%m/%d/%Y", "%b %d %Y"):
+        try:
+            return datetime.datetime.strptime(raw, fmt).strftime("%m/%d/%Y")
+        except ValueError:
+            pass
+    return raw
+
+
 def tc(t):
     ws = str(t).split(" ")
     return " ".join(w.lower() if i and w.lower() in SMALL else w[:1].upper() + w[1:] for i, w in enumerate(ws))
@@ -53,6 +65,7 @@ body{{width:1080px;height:1350px;font-family:I,sans-serif;color:#13201a;backgrou
 .cover{{height:1350px;background:linear-gradient(180deg,rgba(20,45,30,.35),rgba(20,45,30,.93) 55%),url(data:image/jpeg;base64,{bg}) center/cover;color:#fff;padding:90px 70px;display:flex;flex-direction:column;align-items:center;text-align:center}}
 .cover img{{width:400px;height:400px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.5))}}
 .cover h1{{font:800 86px/1.02 A;margin:46px 0 18px}}
+.cover .date{{font:800 64px A;letter-spacing:1px;background:rgba(0,0,0,.28);border:3px solid rgba(255,255,255,.7);border-radius:18px;padding:8px 30px;margin:0 0 22px}}
 .cover p{{font:500 36px/1.35 I;max-width:880px;opacity:.95}}
 .cover ul{{list-style:none;padding:0;margin:34px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:900px}}
 .cover li{{border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 22px;font:700 28px A}}
@@ -63,14 +76,14 @@ body{{width:1080px;height:1350px;font-family:I,sans-serif;color:#13201a;backgrou
 def render(deals_path, out_dir):
     data = json.loads(pathlib.Path(deals_path).read_text())
     lists = data.get("lists", {})
-    date = data.get("date") or data.get("updated", "").split(" (")[0]
+    date = list_date(data)
     logo = "data:image/png;base64," + b64(ROOT / "img/top20-logo.png")
     bg = b64(ROOT / "img/top20-background.jpg")
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     slides = []
     chips = "".join(f"<li>{html.escape(t)}</li>" for _, t in LISTS)
     slides.append(("01-cover.png", f"""<div class="cover"><img src="{logo}" alt="">
-<h1>Today's Top Golf Deals</h1><p>{html.escape(date)} · The top 5 from each of our six lists. Swipe through.</p>
+<h1>Today's Top Golf Deals</h1><div class="date">{html.escape(date)}</div><p>The top 5 from each of our six lists. Swipe through.</p>
 <ul>{chips}</ul><div class="cta">All 120 deals: link in bio · {SITE}</div><p style="font-size:24px;margin-top:18px;opacity:.8">#ad · We may earn a commission from links.</p></div>"""))
     for i, (key, title) in enumerate(LISTS, start=2):
         rows = ""
