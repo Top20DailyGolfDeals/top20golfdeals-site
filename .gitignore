@@ -1,3 +1,5 @@
 slides/
 short/
 _layers/
+__pycache__/
+*.pyc
