@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Top 20 Daily Golf Deals</title>
-<meta name="claude:search" content="A daily list of the 20 best sales on golf clubs, balls, apparel, shoes and gear from major online golf stores, refreshed every morning at 8 AM Eastern. Each deal shows the store, sale price, original price and percent off with a link to buy. Dark green golf deals site with a fairway photo, round Top 20 logo, store list and affiliate disclosure.">
+<meta name="claude:search" content="A golf deals website with six daily top-20 lists of the best online sales on golf clubs, golf clothing and accessories, golf shoes, golf accessories, golf bags and golf carts, refreshed every morning at 8 AM Eastern. Visitors switch between the lists with tabs, filter by type, and tap through to each store. Dark green design with a fairway photo and a round Top 20 logo.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@ nav b img{width:40px;height:40px;display:block}
 nav a{text-decoration:none;opacity:.9;font-size:15px;padding:8px 0}
 nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 </style>
-<nav><div class="wrap"><b><img src="img/top20-logo.png" alt="" width="40" height="40"> Top 20 Daily Golf Deals</b><a href="#deals">Today's deals</a><a href="#how">How it works</a><a href="#stores">Stores</a><a href="#about">About</a></div></nav>
+<nav><div class="wrap"><b><img src="img/top20-logo.png" alt="" width="40" height="40"> Top 20 Daily Golf Deals</b><a href="#deals">Today's lists</a><a href="#how">How it works</a><a href="#stores">Stores</a><a href="#about">About</a></div></nav>
 
 <style>
 .hero{background:linear-gradient(90deg,rgba(20,45,30,.94) 0%,rgba(20,45,30,.8) 42%,rgba(20,45,30,.2) 100%),url(img/top20-background.jpg) center/cover no-repeat,var(--deep);color:#fff;position:relative;overflow:hidden;min-height:min(78vh,620px);display:flex;align-items:center}
@@ -49,8 +49,8 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 </style>
 <header class="band hero"><div class="wrap">
   <div>
-    <h1>The 20 best golf deals online, every morning.</h1>
-    <p>Clubs, balls, apparel, shoes and gear on sale at the big golf stores, sorted and ranked so you see the real markdowns first. A deal that sits on the list for more than a week is swapped out for a fresh one.</p>
+    <h1>The best golf deals online, every morning.</h1>
+    <p>Six top-20 lists, refreshed daily: clubs, clothing, shoes, accessories, bags and carts, ranked so you see the real markdowns first. A deal that sits on a list for more than a week is swapped out for a fresh one.</p>
     <div class="when"><i></i><span id="stamp">New list every day at 8:00 AM Eastern</span></div>
   </div>
   <img class="logo" src="img/top20-logo.png" alt="Top 20 Daily Golf Deals logo" width="340" height="340">
@@ -76,6 +76,13 @@ ol.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 .off{background:var(--red);color:#fff;border-radius:6px;padding:2px 8px;font-weight:600;font-size:14px}
 .deal a.go{grid-column:2;justify-self:start;margin-top:6px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
 .deal a.go:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 6px;scrollbar-width:thin}
+.tabs button{flex:none;font:700 16px Archivo,Inter,sans-serif;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+.listhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:14px 0 16px}
+.listhead h3{font:800 clamp(22px,3vw,28px)/1.1 Archivo,sans-serif;margin:0}
+.listhead p{margin:4px 0 0;color:var(--mute);font-size:14px}
 .empty{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
 .empty .num{font:800 clamp(56px,10vw,96px) Archivo,sans-serif;color:var(--green);line-height:1}
 .empty h3{font-size:24px;margin-bottom:8px}
@@ -83,13 +90,15 @@ ol.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 </style>
 <section class="band" id="deals"><div class="wrap">
   <div class="head">
-    <div><h2>Today's top 20</h2><p id="sub">Ranked by real savings, from stores we track.</p></div>
-    <div class="filters" id="filters" role="group" aria-label="Filter deals by category"></div>
+    <div><h2>Today's top 20 lists</h2><p id="sub">Six lists, ranked by real savings, from stores we track.</p></div>
   </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Deal lists"></div>
+  <div class="listhead"><div><h3 id="listtitle">Top 20 golf clubs</h3><p id="listnote"></p></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter this list by type"></div></div>
   <ol class="list" id="list"></ol>
   <div class="empty" id="empty" hidden>
     <div class="num">20</div>
-    <div><h3>The first list is on the way.</h3><p>We're connecting with our store partners now. Once they're live, the top 20 golf deals land here every morning at 8:00 AM Eastern, and on Instagram, Facebook and TikTok at the same time.</p></div>
+    <div><h3>This list is on the way.</h3><p>Once our store partners are live, the top 20 deals in each list land here every morning at 8:00 AM Eastern, and on Instagram, Facebook and TikTok at the same time.</p></div>
   </div>
 </div></section>
 
@@ -104,7 +113,7 @@ ol.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 <section class="band" id="how"><div class="wrap">
   <h2>How the list gets made</h2>
   <div class="steps">
-    <div><h3>Scan the stores</h3><p>Every morning we check sale prices across the golf stores below, covering clubs, balls, apparel, shoes, bags and tech.</p></div>
+    <div><h3>Scan the stores</h3><p>Every morning we check sale prices across the golf stores below, covering clubs, clothing, shoes, accessories, bags and carts.</p></div>
     <div><h3>Rank by savings</h3><p>Deals are ranked on how much you actually save versus the regular price, with extra weight for gear golfers actually buy.</p></div>
     <div><h3>Keep it fresh</h3><p>Any deal that's been on the list for more than seven days comes off, and the next-best deal takes its place.</p></div>
   </div>
@@ -163,27 +172,34 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 $('storelist').innerHTML=stores.map(s=>`<li>${esc(s)}</li>`).join('');
 $('yr').textContent=new Date().getFullYear();
-const show=data=>{
-const deals=(data.deals||[]).slice(0,20);
-const money=n=>typeof n==='number'?'$'+n.toFixed(2):esc(n);
-if(data.updated){$('stamp').textContent='Updated '+data.updated+' · next list 8:00 AM ET'}
-let cat='All';
-const cats=['All',...new Set(deals.map(d=>d.category).filter(Boolean))];
+const LISTS=[['clubs','Clubs','Top 20 golf clubs'],['apparel','Clothing','Top 20 golf clothing & accessories'],['shoes','Shoes','Top 20 golf shoes'],['accessories','Accessories','Top 20 golf accessories'],['bags','Bags','Top 20 golf bags'],['carts','Carts','Top 20 golf carts']];
+const money=n=>typeof n==='number'?'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):esc(n);
+let lists={},cur='clubs',type='All';
+const card=(d,i)=>{const off=d.was&&d.now?Math.round((1-d.now/d.was)*100):null;const url=/^https:\/\//.test(d.url||'')?d.url:'#';
+  return `<li class="deal"><div class="rank">${i}</div><div class="store">${esc(d.store)}${d.type?' · '+esc(d.type):''}</div><div class="name">${esc(d.name)}</div><div class="price"><b>${money(d.now)}</b>${d.was?`<s>${money(d.was)}</s>`:''}${off>0?`<span class="off">${off}% off</span>`:''}</div><a class="go" href="${esc(url)}" rel="sponsored noopener" target="_blank">See deal</a></li>`};
 const draw=()=>{
-  const shown=deals.map((d,i)=>({...d,rank:i+1})).filter(d=>cat==='All'||d.category===cat);
-  $('list').innerHTML=shown.map(d=>{
-    const off=d.was&&d.now?Math.round((1-d.now/d.was)*100):null;
-    const url=/^https:\/\//.test(d.url||'')?d.url:'#';
-    return `<li class="deal"><div class="rank">${d.rank}</div><div class="store">${esc(d.store)}${d.category?' · '+esc(d.category):''}</div><div class="name">${esc(d.name)}</div><div class="price"><b>${money(d.now)}</b>${d.was?`<s>${money(d.was)}</s>`:''}${off>0?`<span class="off">${off}% off</span>`:''}</div><a class="go" href="${esc(url)}" rel="sponsored noopener" target="_blank">See deal</a></li>`}).join('');
+  const all=(lists[cur]||[]).slice(0,20);const L=LISTS.find(x=>x[0]===cur);
+  $('listtitle').textContent=L[2];
+  $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===cur));
+  if(!all.length){$('empty').hidden=false;$('list').hidden=true;$('filters').hidden=true;$('listnote').textContent='';return}
+  $('empty').hidden=true;$('list').hidden=false;$('filters').hidden=false;
+  $('listnote').textContent=all.length<20?`${all.length} deals found today`:'';
+  const types=['All',...new Set(all.map(d=>d.type).filter(Boolean))];if(!types.includes(type))type='All';
+  $('filters').innerHTML=types.length>2?types.map(c=>`<button type="button" aria-pressed="${c===type}">${esc(c)}</button>`).join(''):'';
+  $('list').innerHTML=all.map((d,i)=>({d,i:i+1})).filter(x=>type==='All'||x.d.type===type).map(x=>card(x.d,x.i)).join('');
 };
-if(!deals.length){$('empty').hidden=false;$('list').hidden=true;$('filters').hidden=true;$('sub').textContent='Launching soon.'}
-else{
-  $('filters').innerHTML=cats.map(c=>`<button type="button" id="f-${esc(c).replace(/\W+/g,'-')}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
-  $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;$('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('tabs').innerHTML=LISTS.map(([k,l])=>`<button type="button" role="tab" id="tab-${k}" data-k="${k}" aria-selected="false">${l}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;type='All';history.replaceState(null,'','#'+cur);draw()});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.textContent;draw()});
+const fromHash=()=>{const h=location.hash.slice(1);if(LISTS.some(x=>x[0]===h)){cur=h;type='All';draw();document.getElementById('deals').scrollIntoView()}};
+addEventListener('hashchange',fromHash);
+const show=data=>{
+  lists=data.lists||{clubs:data.deals||[]};
+  if(data.updated){$('stamp').textContent='Updated '+data.updated+' · next lists 8:00 AM ET'}
+  const h=location.hash.slice(1);if(LISTS.some(x=>x[0]===h))cur=h;
   draw();
-}
 };
-fetch('deals.json?t='+Date.now()).then(r=>r.ok?r.json():{deals:[]}).catch(()=>({deals:[]})).then(show);
+fetch('deals.json?t='+Date.now()).then(r=>r.ok?r.json():{lists:{}}).catch(()=>({lists:{}})).then(show);
 }
 </script>
 </body>
