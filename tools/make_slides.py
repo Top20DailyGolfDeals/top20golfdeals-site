@@ -72,7 +72,7 @@ def render(deals_path, out_dir):
                      f'<div class="pr"><b>{money(d["now"])}</b>' + (f'<s>{money(d["was"])}</s>' if d.get("was") else "") +
                      (f'<span class="off">{off}% off</span>' if off > 0 else "") +
                      f'</div><div class="st">{html.escape(d["store"])}' + (f' · {html.escape(d["type"])}' if d.get("type") else "") + '</div></div>')
-        body = (f'<div class="top"><img src="{logo}" alt=""><div><small>Top 5 Of Today\'s Top 20</small><h1>{html.escape(title)}</h1></div></div>'
+        body = (f'<div class="top"><img src="{logo}" alt=""><div><small>Top 5 of Today\'s Top 20</small><h1>{html.escape(title)}</h1></div></div>'
                 f'<div class="rows">{rows}</div><div class="foot"><span>Full list: link in bio · {SITE}</span><span>#ad · {html.escape(date)}</span></div>')
         slides.append((f"{i:02d}-{key}.png", body))
     with sync_playwright() as p:
