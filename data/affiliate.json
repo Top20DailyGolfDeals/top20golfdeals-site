@@ -1,0 +1,4 @@
+{
+ "_how": "Per-store affiliate link templates. Key = store name exactly as used in deals.json. Value = template with {url} (product URL, URL-encoded) or {raw_url}. Empty = plain links.",
+ "templates": {}
+}
