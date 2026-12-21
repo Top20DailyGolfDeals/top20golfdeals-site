@@ -215,6 +215,55 @@ def scipy_lp(sig, sr, fc, order=2):
     return lfilter(b, a, sig)
 
 
+def sweep_noise(sr, length, f0, f1, q=1.2, seed=0):
+    """Noise through a band-pass whose centre glides from f0 to f1 (a whoosh)."""
+    nz = np.random.default_rng(seed).normal(0, 1, int(sr * length))
+    fc = f0 * (f1 / f0) ** (np.arange(len(nz)) / len(nz))
+    out = np.zeros_like(nz); lo = bp = 0.0
+    for i, v in enumerate(nz):  # state-variable filter
+        F = 2 * np.sin(np.pi * fc[i] / sr)
+        hi = v - lo - bp / q
+        bp += F * hi
+        lo += F * bp
+        out[i] = bp
+    return out / (np.max(np.abs(out)) + 1e-9)
+
+
+def cinematic_hit(sr, seed=0):
+    """Sound-effects-library style driver hit: swing whoosh in, a fat 'thwack' (body + crack + titanium ring),
+    then the ball whistling away, with a short room tail. Returns (sound, seconds before impact)."""
+    pre = 0.30
+    rng = np.random.default_rng(seed + 11)
+    L = pre + 0.9
+    out = np.zeros(int(sr * L))
+    i0 = int(sr * pre)
+    # 1. club swing whoosh, rising in pitch and level up to impact
+    w = sweep_noise(sr, pre, 350, 2600, 1.0, seed)
+    x = np.arange(len(w)) / len(w)
+    out[:len(w)] += w * x ** 2.2 * 0.45
+    # 2. impact: thump body + crack + the measured titanium ring
+    xi = np.arange(int(sr * 0.25)) / sr
+    thump = np.sin(2 * np.pi * np.cumsum(90 + 140 * np.exp(-xi / 0.01)) / sr) * np.exp(-xi / 0.035)
+    crack = scipy_lp(scipy_hp(rng.normal(0, 1, len(xi)), sr, 1200), sr, 7000) * np.exp(-xi / 0.012)
+    ring = np.zeros_like(xi)
+    d = driver_impact(sr, seed)
+    ring[:len(d)] = d
+    imp = 0.75 * thump + 0.9 * crack + 0.8 * ring
+    imp = np.tanh(imp * 1.6)
+    out[i0:i0 + len(imp)] += imp
+    # 3. ball flying away: a high whistle-whoosh falling in pitch and fading
+    fl = sweep_noise(sr, 0.7, 5200, 1800, 3.0, seed + 5)
+    xf = np.arange(len(fl)) / sr
+    out[i0 + int(0.01 * sr):i0 + int(0.01 * sr) + len(fl)] += fl * np.minimum(1, xf / 0.02) * np.exp(-xf / 0.18) * 0.35
+    # 4. short room tail so it sounds 'produced', not dry
+    ir_x = np.arange(int(sr * 0.35)) / sr
+    ir = rng.normal(0, 1, len(ir_x)) * np.exp(-ir_x / 0.08)
+    ir[0] = 0
+    wet = np.convolve(out, ir)[:len(out)]
+    out = out + 0.25 * wet / (np.max(np.abs(wet)) + 1e-9)
+    return out / (np.max(np.abs(out)) + 1e-9), pre
+
+
 def music(path, dur, hits):
     """Original modern hip-hop / pop beat (trap-style half-time feel): 808 bass with glides, punchy kick,
     clap on beat 3, rolling 16th hi-hats, warm pad and a bell pluck hook. 133 BPM so a slide = 2 bars."""
@@ -327,7 +376,7 @@ def music(path, dur, hits):
         L = 0.45
         x = np.arange(int(sr * L)) / sr
         sw = scipy_hp(noise(L, int(h * 10)), sr, 4000) * (x / L) ** 3
-        place(fx, sw, h - L, 0.22)
+        place(fx, sw, h - L, 0.10)
 
     # sidechain: pad and bass pump under every kick (the modern pop "breathing" sound)
     side = np.ones(n)
@@ -352,7 +401,8 @@ def music(path, dur, hits):
     mix /= np.max(np.abs(mix)) + 1e-9
     mix *= 0.72
     for i, h in enumerate(hits):
-        place(mix, driver_impact(sr, i) * 0.95, h - 0.02, 1.0)
+        snd, pre = cinematic_hit(sr, i)
+        place(mix, snd * 0.95, h - 0.02 - pre, 1.0)
     mix = np.clip(mix, -1, 1)
     data = (mix * 0.95 * 32767).astype(np.int16)
     with wave.open(str(path), "wb") as wf:
