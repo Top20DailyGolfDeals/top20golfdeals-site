@@ -117,7 +117,25 @@ def render(deals_path, out_dir):
             "#ad We may earn a commission from links, at no cost to you.", "",
             "#golf #golfdeals #golfgear #golfclubs #golfsale #golfshoes #golfbag"]
     (out / "caption.txt").write_text("\n".join(cap))
-    return [str(out / n) for n, _ in slides] + [str(out / "caption.txt")]
+    # X makes caption links clickable, so its post carries the full address (counted as 23 characters by X; cap 280)
+    url = f"https://{SITE}"
+    xs = [f"Today's Top Golf Deals \u2013 {date}", ""]
+    for key, title in LISTS:
+        top = lists.get(key, [])[:1]
+        if top:
+            d = top[0]
+            off = round((1 - d["now"] / d["was"]) * 100) if d.get("was") else 0
+            if off > 0:
+                xs.append(f"{title}: {off}% off")
+    tail = ["", f"All {total} deals: {url}", "#ad #golf #golfdeals"]
+
+    def xlen(lines):
+        t = "\n".join(lines)
+        return len(t) - len(url) + 23
+    while len(xs) > 2 and xlen(xs + tail) > 280:
+        xs.pop()
+    (out / "caption-x.txt").write_text("\n".join(xs + tail))
+    return [str(out / n) for n, _ in slides] + [str(out / "caption.txt"), str(out / "caption-x.txt")]
 
 
 if __name__ == "__main__":
