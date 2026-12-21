@@ -73,6 +73,7 @@ def css():
 def layers(deals_path, tmp):
     data = json.loads(pathlib.Path(deals_path).read_text())
     date = list_date(data)
+    total = sum(len(v) for v in data.get("lists", {}).values())
     logo = "data:image/png;base64," + b64(ROOT / "img/top20-logo.png")
     items = []
     for key, title in LISTS:
@@ -90,7 +91,7 @@ def layers(deals_path, tmp):
 <div style="font:600 40px I;margin-top:26px;color:#ffd9cf">{html.escape(date)} · One from Each List</div></div>"""
     pages["outro"] = f"""<div style="position:absolute;left:0;right:0;top:520px;text-align:center;color:#fff">
 <img src="{logo}" style="width:440px;height:440px;filter:drop-shadow(0 24px 60px rgba(0,0,0,.6))">
-<div style="font:800 92px/1.02 A;margin-top:46px">All 120 Deals</div>
+<div style="font:800 92px/1.02 A;margin-top:46px">All {total} Deals</div>
 <div style="display:inline-block;margin-top:34px;background:#db5538;border-radius:22px;padding:22px 44px;font:800 58px A">Link in Bio</div>
 <div style="font:500 32px I;margin-top:30px;color:#d5e5da">#ad · We may earn a commission from links.<br>Prices change fast; check the store before you buy.</div></div>"""
     for i, (title, d) in enumerate(items):

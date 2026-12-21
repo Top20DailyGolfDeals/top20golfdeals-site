@@ -1,4 +1,7 @@
 {
  "_how": "Per-store affiliate link templates. Key = store name exactly as used in deals.json. Value = template with {url} (product URL, URL-encoded) or {raw_url}. Empty = plain links.",
- "templates": {}
+ "templates": {
+  "Amazon": "{raw_url}?tag=top20golfdeal-20"
+ },
+ "_amazon": "Amazon product URLs must be stored as https://www.amazon.com/dp/ASIN (no query) so the tag appends cleanly. Never put Amazon links in emails."
 }

@@ -77,6 +77,7 @@ def render(deals_path, out_dir):
     data = json.loads(pathlib.Path(deals_path).read_text())
     lists = data.get("lists", {})
     date = list_date(data)
+    total = sum(len(v) for v in data.get("lists", {}).values())
     logo = "data:image/png;base64," + b64(ROOT / "img/top20-logo.png")
     bg = b64(ROOT / "img/top20-background.jpg")
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
@@ -84,7 +85,7 @@ def render(deals_path, out_dir):
     chips = "".join(f"<li>{html.escape(t)}</li>" for _, t in LISTS)
     slides.append(("01-cover.png", f"""<div class="cover"><img src="{logo}" alt="">
 <h1>Today's Top Golf Deals</h1><div class="date">{html.escape(date)}</div><p>The top 5 from each of our six lists. Swipe through.</p>
-<ul>{chips}</ul><div class="cta">All 120 deals: link in bio · {SITE}</div><p style="font-size:24px;margin-top:18px;opacity:.8">#ad · We may earn a commission from links.</p></div>"""))
+<ul>{chips}</ul><div class="cta">All {total} deals: link in bio · {SITE}</div><p style="font-size:24px;margin-top:18px;opacity:.8">#ad · We may earn a commission from links.</p></div>"""))
     for i, (key, title) in enumerate(LISTS, start=2):
         rows = ""
         for r, d in enumerate(lists.get(key, [])[:5], start=1):
@@ -111,7 +112,7 @@ def render(deals_path, out_dir):
             d = top[0]
             off = round((1 - d["now"] / d["was"]) * 100) if d.get("was") else 0
             cap.append(f"\u2022 {title}: {d['name']}, {money(d['now'])}" + (f" ({off}% Off)" if off > 0 else "") + f" at {d['store']}")
-    cap += ["", f"All 120 deals, updated every morning: link in bio ({SITE})",
+    cap += ["", f"All {total} deals, updated every morning: link in bio ({SITE})",
             "Prices change fast; check the store before you buy.", "",
             "#ad We may earn a commission from links, at no cost to you.", "",
             "#golf #golfdeals #golfgear #golfclubs #golfsale #golfshoes #golfbag"]

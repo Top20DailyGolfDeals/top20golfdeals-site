@@ -101,6 +101,9 @@ ol.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 .listhead h3{font:800 clamp(22px,3vw,28px)/1.1 Archivo,sans-serif;margin:0}
 .listhead p{margin:4px 0 0;color:var(--mute);font-size:14px}
 .listdate{background:var(--green);color:#fff;font:800 20px Archivo,sans-serif;border-radius:12px;padding:8px 16px;align-self:center}
+.amz{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.amz a{background:#232f3e;color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;text-decoration:none}
+.amz span{color:var(--mute);font-size:13px}
 .empty{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
 .empty .num{font:800 clamp(56px,10vw,96px) Archivo,sans-serif;color:var(--green);line-height:1}
 .empty h3{font-size:24px;margin-bottom:8px}
@@ -115,6 +118,7 @@ ol.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
   <div class="listhead"><div><h3 id="listtitle">Top 20 Golf Clubs</h3><p id="listnote"></p></div>
     <div class="filters" id="filters" role="group" aria-label="Filter this list by type"></div></div>
   <ol class="list" id="list"></ol>
+  <p class="amz"><a href="https://www.amazon.com/s?k=golf&amp;i=sporting&amp;linkCode=ll2&amp;tag=top20golfdeal-20&amp;linkId=3d8f0cb6d40540980f24ea2ff16c5298&amp;language=en_US&amp;ref_=as_li_ss_tl" rel="sponsored noopener" target="_blank">Shop More Golf Deals on Amazon</a> <span>#ad · As an Amazon Associate I earn from qualifying purchases.</span></p>
   <div class="empty" id="empty" hidden>
     <div class="num">20</div>
     <div><h3>This List Is on the Way.</h3><p>Once our store partners are live, the top 20 deals in each list land here every morning at 8:00 AM Eastern, and on Instagram, Facebook and TikTok at the same time.</p></div>
@@ -178,6 +182,7 @@ footer p{max-width:70em;margin:0 auto 8px}
 </style>
 <footer>
   <p><strong>Affiliate Disclosure:</strong> Top 20 Daily Golf Deals earns a commission when you buy through links on this site, at no extra cost to you. Prices and availability change quickly and are accurate as of the time each list is posted; always confirm the price on the store's site before you buy.</p>
+  <p>As an Amazon Associate I earn from qualifying purchases.</p>
   <p><a href="disclosure.html">Affiliate Disclosure</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
   <p>Follow: <a href="https://www.instagram.com/top20golfdeals/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@top_20_daily_golf_deals" rel="me">TikTok</a></p>
   <p>© <span id="yr">2026</span> Wedge-IQ, LLC. All rights reserved.</p>
