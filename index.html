@@ -34,7 +34,7 @@ nav b img{width:40px;height:40px;display:block}
 nav a{text-decoration:none;opacity:.9;font-size:15px;padding:8px 0}
 nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 </style>
-<nav><div class="wrap"><b><img src="img/top20-logo.png" alt="" width="40" height="40"> Top 20 Daily Golf Deals</b><a href="#deals">Today's lists</a><a href="#how">How it works</a><a href="#stores">Stores</a><a href="#about">About</a></div></nav>
+<nav><div class="wrap"><b><img src="img/top20-logo.png" alt="" width="40" height="40"> Top 20 Daily Golf Deals</b><a href="#deals">Today's Lists</a><a href="#how">How It Works</a><a href="#stores">Stores</a><a href="#about">About</a></div></nav>
 
 <style>
 .hero{background:linear-gradient(90deg,rgba(20,45,30,.94) 0%,rgba(20,45,30,.8) 42%,rgba(20,45,30,.2) 100%),url(img/top20-background.jpg) center/cover no-repeat,var(--deep);color:#fff;position:relative;overflow:hidden;min-height:min(78vh,620px);display:flex;align-items:center}
@@ -49,7 +49,7 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 </style>
 <header class="band hero"><div class="wrap">
   <div>
-    <h1>The best golf deals online, every morning.</h1>
+    <h1>The Best Golf Deals Online, Every Morning.</h1>
     <p>Six top-20 lists, refreshed daily: clubs, clothing, shoes, accessories, bags and carts, ranked so you see the real markdowns first. A deal that sits on a list for more than a week is swapped out for a fresh one.</p>
     <div class="when"><i></i><span id="stamp">New list every day at 8:00 AM Eastern</span></div>
   </div>
@@ -90,15 +90,15 @@ ol.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 </style>
 <section class="band" id="deals"><div class="wrap">
   <div class="head">
-    <div><h2>Today's top 20 lists</h2><p id="sub">Six lists, ranked by real savings, from stores we track.</p></div>
+    <div><h2>Today's Top 20 Lists</h2><p id="sub">Six lists, ranked by real savings, from stores we track.</p></div>
   </div>
   <div class="tabs" id="tabs" role="tablist" aria-label="Deal lists"></div>
-  <div class="listhead"><div><h3 id="listtitle">Top 20 golf clubs</h3><p id="listnote"></p></div>
+  <div class="listhead"><div><h3 id="listtitle">Top 20 Golf Clubs</h3><p id="listnote"></p></div>
     <div class="filters" id="filters" role="group" aria-label="Filter this list by type"></div></div>
   <ol class="list" id="list"></ol>
   <div class="empty" id="empty" hidden>
     <div class="num">20</div>
-    <div><h3>This list is on the way.</h3><p>Once our store partners are live, the top 20 deals in each list land here every morning at 8:00 AM Eastern, and on Instagram, Facebook and TikTok at the same time.</p></div>
+    <div><h3>This List Is On The Way.</h3><p>Once our store partners are live, the top 20 deals in each list land here every morning at 8:00 AM Eastern, and on Instagram, Facebook and TikTok at the same time.</p></div>
   </div>
 </div></section>
 
@@ -111,11 +111,11 @@ ol.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="how"><div class="wrap">
-  <h2>How the list gets made</h2>
+  <h2>How The List Gets Made</h2>
   <div class="steps">
-    <div><h3>Scan the stores</h3><p>Every morning we check sale prices across the golf stores below, covering clubs, clothing, shoes, accessories, bags and carts.</p></div>
-    <div><h3>Rank by savings</h3><p>Deals are ranked on how much you actually save versus the regular price, with extra weight for gear golfers actually buy.</p></div>
-    <div><h3>Keep it fresh</h3><p>Any deal that's been on the list for more than seven days comes off, and the next-best deal takes its place.</p></div>
+    <div><h3>Scan The Stores</h3><p>Every morning we check sale prices across the golf stores below, covering clubs, clothing, shoes, accessories, bags and carts.</p></div>
+    <div><h3>Rank By Savings</h3><p>Deals are ranked on how much you actually save versus the regular price, with extra weight for gear golfers actually buy.</p></div>
+    <div><h3>Keep It Fresh</h3><p>Any deal that's been on the list for more than seven days comes off, and the next-best deal takes its place.</p></div>
   </div>
 </div></section>
 
@@ -125,7 +125,7 @@ ol.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 #stores p{color:var(--mute);margin:10px 0 0;max-width:46em}
 </style>
 <section class="band" id="stores"><div class="wrap">
-  <h2>Stores we watch</h2>
+  <h2>Stores We Watch</h2>
   <p>We only list deals from established online golf retailers and brands.</p>
   <ul class="stores" id="storelist"></ul>
 </div></section>
@@ -140,11 +140,11 @@ ol.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 </style>
 <section class="band" id="about"><div class="wrap">
   <div>
-    <h2>Picked by a golf pro, not a coupon bot.</h2>
+    <h2>Picked By A Golf Pro, Not A Coupon Bot.</h2>
     <p>Top 20 Daily Golf Deals is run by Wedge-IQ, LLC. The list is curated by a former PGA Class A golf professional with years of club fitting and repair experience, so you get deals on gear that's worth owning.</p>
   </div>
   <div>
-    <h3>Follow the daily list</h3>
+    <h3>Follow The Daily List</h3>
     <div class="follow">
       <span>Instagram: @top20golfdeals</span>
       <span>Facebook: Top 20 Golf Deals</span>
@@ -172,7 +172,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 $('storelist').innerHTML=stores.map(s=>`<li>${esc(s)}</li>`).join('');
 $('yr').textContent=new Date().getFullYear();
-const LISTS=[['clubs','Clubs','Top 20 golf clubs'],['apparel','Clothing','Top 20 golf clothing & accessories'],['shoes','Shoes','Top 20 golf shoes'],['accessories','Accessories','Top 20 golf accessories'],['bags','Bags','Top 20 golf bags'],['carts','Carts','Top 20 golf carts']];
+const LISTS=[['clubs','Clubs','Top 20 Golf Clubs'],['apparel','Clothing','Top 20 Golf Clothing & Accessories'],['shoes','Shoes','Top 20 Golf Shoes'],['accessories','Accessories','Top 20 Golf Accessories'],['bags','Bags','Top 20 Golf Bags'],['carts','Carts','Top 20 Golf Carts']];
 const money=n=>typeof n==='number'?'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):esc(n);
 let lists={},cur='clubs',type='All';
 const card=(d,i)=>{const off=d.was&&d.now?Math.round((1-d.now/d.was)*100):null;const url=/^https:\/\//.test(d.url||'')?d.url:'#';

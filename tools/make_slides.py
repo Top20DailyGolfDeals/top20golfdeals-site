@@ -8,8 +8,8 @@ import base64, html, json, pathlib, sys
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LISTS = [("clubs", "Golf clubs"), ("apparel", "Clothing & accessories"), ("shoes", "Golf shoes"),
-         ("accessories", "Golf accessories"), ("bags", "Golf bags"), ("carts", "Golf carts")]
+LISTS = [("clubs", "Golf Clubs"), ("apparel", "Clothing & Accessories"), ("shoes", "Golf Shoes"),
+         ("accessories", "Golf Accessories"), ("bags", "Golf Bags"), ("carts", "Golf Carts")]
 SITE = "top20dailygolfdeals.com"
 
 
@@ -62,7 +62,7 @@ def render(deals_path, out_dir):
     slides = []
     chips = "".join(f"<li>{html.escape(t)}</li>" for _, t in LISTS)
     slides.append(("01-cover.png", f"""<div class="cover"><img src="{logo}" alt="">
-<h1>Today's top golf deals</h1><p>{html.escape(date)} · The top 5 from each of our six lists. Swipe through.</p>
+<h1>Today's Top Golf Deals</h1><p>{html.escape(date)} · The top 5 from each of our six lists. Swipe through.</p>
 <ul>{chips}</ul><div class="cta">All 120 deals: link in bio · {SITE}</div><p style="font-size:24px;margin-top:18px;opacity:.8">#ad · We may earn a commission from links.</p></div>"""))
     for i, (key, title) in enumerate(LISTS, start=2):
         rows = ""
@@ -72,7 +72,7 @@ def render(deals_path, out_dir):
                      f'<div class="pr"><b>{money(d["now"])}</b>' + (f'<s>{money(d["was"])}</s>' if d.get("was") else "") +
                      (f'<span class="off">{off}% off</span>' if off > 0 else "") +
                      f'</div><div class="st">{html.escape(d["store"])}' + (f' · {html.escape(d["type"])}' if d.get("type") else "") + '</div></div>')
-        body = (f'<div class="top"><img src="{logo}" alt=""><div><small>Top 5 of today\'s top 20</small><h1>{html.escape(title)}</h1></div></div>'
+        body = (f'<div class="top"><img src="{logo}" alt=""><div><small>Top 5 Of Today\'s Top 20</small><h1>{html.escape(title)}</h1></div></div>'
                 f'<div class="rows">{rows}</div><div class="foot"><span>Full list: link in bio · {SITE}</span><span>#ad · {html.escape(date)}</span></div>')
         slides.append((f"{i:02d}-{key}.png", body))
     with sync_playwright() as p:
@@ -83,7 +83,7 @@ def render(deals_path, out_dir):
             pg.wait_for_timeout(150)
             pg.screenshot(path=str(out / name))
         b.close()
-    cap = [f"Today's top golf deals \u2013 {date}", "", "The #1 deal in each list (swipe for the top 5):"]
+    cap = [f"Today's Top Golf Deals \u2013 {date}", "", "The #1 deal in each list (swipe for the top 5):"]
     for key, title in LISTS:
         top = lists.get(key, [])[:1]
         if top:
