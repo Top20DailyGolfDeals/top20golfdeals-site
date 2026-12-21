@@ -26,43 +26,52 @@ FOCUS_Y = 640              # where the zoomed item sits on screen
 CARD_TOP = 1170
 
 # cartoon look: bold black outlines, big round head, big nose, googly eyes
-INK = 'stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"'
+INK = 'stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"'
 SKIN, SHIRT, PANTS, CAP, HAIR = "#f6c79c", "#e2452f", "#d8c79c", "#ffffff", "#8a5a2b"
 # where things are on the standing golfer (relative to his feet)
-GLOVE = (122, -330)
-CLUBHEAD = (212, -26)
+# short and round: stubby legs, wide round torso, full-size head
+LEGS_T = "translate(0,-23) scale(1.4,0.5)"
+BODY_SX, BODY_SY, BODY_TY = 1.5, 0.85, 85
+HEAD_DY = 160                   # head drops onto the shorter body
+GLOVE = (round(123 * BODY_SX), round(BODY_TY - 335 * BODY_SY))
+CLUBHEAD = (296, -26)
 
 
 def golfer_svg(gx):
     g = f'<g transform="translate({gx},{GROUND})">'
-    # club (behind the gloved hand): shaft, grip, big driver head
-    g += (f'<path d="M126,-352 L200,-40" stroke="#121212" stroke-width="14" stroke-linecap="round"/>'
-          f'<path d="M126,-352 L200,-40" stroke="#b8c0c4" stroke-width="7" stroke-linecap="round"/>'
+    gx_, gy_ = GLOVE
+    hx, hy = CLUBHEAD
+    g += (f'<path d="M{gx_},{gy_ - 18} L{hx - 12},{hy - 14}" stroke="#121212" stroke-width="14" stroke-linecap="round"/>'
+          f'<path d="M{gx_},{gy_ - 18} L{hx - 12},{hy - 14}" stroke="#b8c0c4" stroke-width="7" stroke-linecap="round"/>'
+          f'<g transform="translate({hx - 212},{hy + 26})">'
           f'<path d="M168,-58 C192,-84 262,-80 272,-44 C278,-16 258,0 222,2 L176,2 C158,-8 154,-40 168,-58Z" fill="#26282b" {INK}/>'
-          '<path d="M186,-52 C206,-66 246,-64 258,-46" stroke="#6b7278" stroke-width="5" fill="none" stroke-linecap="round"/>')
-    # baggy pants with creases
-    g += (f'<path d="M-74,-305 L-6,-305 L-10,-46 C-26,-40 -50,-40 -66,-46 Z" fill="{PANTS}" {INK}/>'
-          f'<path d="M6,-305 L74,-305 L66,-46 C50,-40 26,-40 10,-46 Z" fill="{PANTS}" {INK}/>'
-          '<path d="M-40,-280 L-38,-70 M40,-280 L38,-70" stroke="#b5a479" stroke-width="4"/>')
+          '<path d="M186,-52 C206,-66 246,-64 258,-46" stroke="#6b7278" stroke-width="5" fill="none" stroke-linecap="round"/></g>')
     # chunky saddle golf shoes with spikes (toes pointing out)
-    for sx, flip in ((-38, -1), (38, 1)):
-        g += (f'<g transform="translate({sx},0) scale({flip},1)">'
+    for sx, flip in ((-46, -1), (46, 1)):
+        g += (f'<g transform="translate({sx},0) scale({flip * (0.8 if flip < 0 else 1.05)},1)">'
               + ''.join(f'<path d="M{x},2 L{x+5},14 L{x+10},2Z" fill="#121212"/>' for x in (-22, 0, 22, 44)) +
               f'<path d="M-34,-48 C-30,-60 10,-62 30,-50 C58,-44 80,-30 80,-10 C80,2 70,6 58,6 L-30,6 C-42,6 -44,-30 -34,-48Z" fill="#ffffff" {INK}/>'
               f'<path d="M-6,-58 C12,-60 28,-54 34,-44 C26,-30 4,-28 -10,-34Z" fill="#121212"/>'
               '<path d="M-34,-6 L80,-6" stroke="#121212" stroke-width="5"/>'
               '<path d="M44,-38 C56,-34 66,-26 70,-16" stroke="#1b7a4a" stroke-width="7" fill="none" stroke-linecap="round"/></g>')
+    g += f'<g transform="{LEGS_T}">'
+    # baggy pants with creases
+    g += (f'<path d="M-74,-305 L-6,-305 L-10,-46 C-26,-40 -50,-40 -66,-46 Z" fill="{PANTS}" {INK}/>'
+          f'<path d="M6,-305 L74,-305 L66,-46 C50,-40 26,-40 10,-46 Z" fill="{PANTS}" {INK}/>'
+          '<path d="M-40,-280 L-38,-70 M40,-280 L38,-70" stroke="#b5a479" stroke-width="4"/>')
+    g += '</g>'
+    g += f'<g transform="translate(0,{BODY_TY}) scale({BODY_SX},{BODY_SY})">'
     # belt
     g += (f'<rect x="-80" y="-322" width="160" height="22" rx="6" fill="#2a2a2a" {INK}/>'
           f'<rect x="-14" y="-322" width="28" height="22" rx="3" fill="#e6c35c" {INK}/>')
     # polo with a bit of a belly, collar, buttons, pocket
-    g += (f'<path d="M-82,-470 C-96,-430 -100,-370 -86,-318 L86,-318 C104,-360 100,-430 82,-470 C50,-486 -50,-486 -82,-470Z" fill="{SHIRT}" {INK}/>'
-          '<path d="M0,-470 L0,-420" stroke="#121212" stroke-width="5"/>'
-          '<circle cx="0" cy="-450" r="5" fill="#fff" stroke="#121212" stroke-width="3"/><circle cx="0" cy="-428" r="5" fill="#fff" stroke="#121212" stroke-width="3"/>'
+    g += (f'<path d="M-82,-470 C-150,-440 -170,-340 -104,-304 C-50,-282 50,-282 104,-304 C170,-340 150,-440 82,-470 C50,-486 -50,-486 -82,-470Z" fill="{SHIRT}" {INK}/>'
+          '<path d="M16,-470 L16,-420" stroke="#121212" stroke-width="5"/>'
+          '<circle cx="16" cy="-450" r="5" fill="#fff" stroke="#121212" stroke-width="3"/><circle cx="16" cy="-428" r="5" fill="#fff" stroke="#121212" stroke-width="3"/>'
           f'<path d="M-36,-482 L0,-466 L-12,-436 L-46,-462Z" fill="{SHIRT}" {INK}/>'
           f'<path d="M36,-482 L0,-466 L12,-436 L46,-462Z" fill="{SHIRT}" {INK}/>'
           '<path d="M34,-412 L70,-412 L68,-378 L36,-378Z" fill="none" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>'
-          '<path d="M-60,-350 C-30,-342 30,-342 60,-350" stroke="#b8341f" stroke-width="5" fill="none"/>')
+          '<path d="M-110,-372 C-60,-352 40,-350 120,-376" stroke="#b8341f" stroke-width="5" fill="none"/>')
     # right arm (screen left) hanging, fist
     g += (f'<path d="M-80,-468 C-112,-458 -126,-430 -128,-398 L-92,-386 C-90,-414 -86,-440 -80,-468Z" fill="{SHIRT}" {INK}/>'
           f'<path d="M-124,-398 L-94,-390 L-98,-318 L-126,-322Z" fill="{SKIN}" {INK}/>'
@@ -74,7 +83,9 @@ def golfer_svg(gx):
           f'<path d="M98,-356 C100,-370 140,-372 146,-356 L148,-318 C146,-300 104,-298 100,-316Z" fill="#ffffff" {INK}/>'
           '<path d="M104,-344 L144,-346" stroke="#1b7a4a" stroke-width="7"/>'
           '<path d="M112,-324 L138,-324 M112,-312 L136,-312" stroke="#121212" stroke-width="3"/>')
-    # big cartoon head
+    g += '</g>'
+    # big cartoon head, turned a little toward the hole (screen right)
+    g += f'<g transform="translate(0,{HEAD_DY})">'
     g += (f'<rect x="-22" y="-500" width="44" height="34" fill="{SKIN}" {INK}/>'
           f'<ellipse cx="-104" cy="-560" rx="20" ry="28" fill="{SKIN}" {INK}/><ellipse cx="104" cy="-560" rx="20" ry="28" fill="{SKIN}" {INK}/>'
           f'<path d="M-100,-600 C-112,-580 -110,-560 -100,-548 M100,-600 C112,-580 110,-560 100,-548" stroke="{HAIR}" stroke-width="18" stroke-linecap="round" fill="none"/>'
@@ -85,11 +96,12 @@ def golfer_svg(gx):
           '<path d="M-30,-676 C-36,-650 -36,-626 -30,-610 M30,-676 C36,-650 36,-626 30,-610" stroke="#c9cfd2" stroke-width="4" fill="none"/>'
           f'<path d="M-104,-608 C-60,-622 60,-622 150,-596 C160,-590 156,-578 140,-578 C60,-590 -60,-592 -104,-592Z" fill="{CAP}" {INK}/>'
           '<circle cx="0" cy="-680" r="9" fill="#e2452f" stroke="#121212" stroke-width="4"/>'
+          '<g transform="translate(16,0)">'
           # eyes, brows
           '<ellipse cx="-30" cy="-560" rx="27" ry="34" fill="#fff" stroke="#121212" stroke-width="5"/>'
           '<ellipse cx="28" cy="-560" rx="27" ry="34" fill="#fff" stroke="#121212" stroke-width="5"/>'
-          '<ellipse cx="-20" cy="-556" rx="9" ry="13" fill="#121212"/><ellipse cx="38" cy="-556" rx="9" ry="13" fill="#121212"/>'
-          '<circle cx="-17" cy="-561" r="3" fill="#fff"/><circle cx="41" cy="-561" r="3" fill="#fff"/>'
+          '<ellipse cx="-16" cy="-558" rx="9" ry="13" fill="#121212"/><ellipse cx="42" cy="-558" rx="9" ry="13" fill="#121212"/>'
+          '<circle cx="-13" cy="-563" r="3" fill="#fff"/><circle cx="45" cy="-563" r="3" fill="#fff"/>'
           '<path d="M-56,-602 C-44,-610 -22,-610 -10,-600 M10,-600 C22,-610 44,-610 56,-602" stroke="#121212" stroke-width="6" fill="none" stroke-linecap="round"/>'
           # big nose
           f'<ellipse cx="10" cy="-520" rx="36" ry="26" fill="{SKIN}" {INK}/>'
@@ -98,7 +110,8 @@ def golfer_svg(gx):
           '<circle cx="-62" cy="-508" r="14" fill="#f29a8a" opacity=".7"/><circle cx="66" cy="-508" r="14" fill="#f29a8a" opacity=".7"/>'
           '<path d="M-56,-494 C-30,-488 30,-488 56,-494 C46,-452 -46,-452 -56,-494Z" fill="#7a1f1f" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>'
           '<path d="M-48,-492 C-20,-487 20,-487 48,-492 L44,-480 C20,-476 -20,-476 -44,-480Z" fill="#fff"/>'
-          '<path d="M-22,-462 C-10,-476 14,-476 24,-462 C10,-456 -10,-456 -22,-462Z" fill="#e86a6a"/>')
+          '<path d="M-22,-462 C-10,-476 14,-476 24,-462 C10,-456 -10,-456 -22,-462Z" fill="#e86a6a"/>'
+          '</g></g>')
     return g + "</g>"
 
 
@@ -186,9 +199,9 @@ def pick(data):
     first = lambda k, f=lambda d: True: next((d for d in L.get(k, []) if f(d) and d.get("was")), None)
     stops = [
         ("Golf Shoe", first("shoes"), (GX + 10, GROUND - 26), 3.4),
-        ("Golf Shirt", first("apparel", lambda d: (d.get("type") or "").lower() == "polo") or first("apparel"), (GX, GROUND - 400), 2.9),
+        ("Golf Shirt", first("apparel", lambda d: (d.get("type") or "").lower() == "polo") or first("apparel"), (GX + 10, GROUND - 250), 2.9),
         ("Golf Bag", first("bags"), (212, 1090), 2.6),
-        ("Golf Glove", first("accessories", lambda d: "glove" in ((d.get("type") or "") + " " + d["name"]).lower()), (GX + GLOVE[0], GROUND + GLOVE[1]), 4.6),
+        ("Golf Glove", first("accessories", lambda d: "glove" in ((d.get("type") or "") + " " + d["name"]).lower()), (GX + GLOVE[0], GROUND + GLOVE[1]), 4.0),
         ("Golf Club", first("clubs"), (GX + CLUBHEAD[0], GROUND + CLUBHEAD[1]), 4.0),
     ]
     return [s for s in stops if s[1]]
@@ -321,7 +334,7 @@ top20dailygolfdeals.com · {html.escape(date)} · #ad</div>""", W, H, 1),
         bounce = int(4 * S * math.sin(tt * 30)) if tt < 1.4 else 0
         comp(base, L["cart_back"], cart_dx - x0, bounce - y0)
         sp = ease((tt - 1.8) / 1.4)
-        seat_x, seat_y = 470 * S + cart_dx, (GROUND + 150) * S + bounce
+        seat_x, seat_y = 470 * S + cart_dx, (GROUND - 25) * S + bounce
         stand_x, stand_y = GX * S, GROUND * S
         gxp = seat_x + (stand_x - seat_x) * sp
         gyp = seat_y + (stand_y - seat_y) * sp - 60 * S * math.sin(sp * math.pi)
