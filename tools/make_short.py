@@ -17,7 +17,7 @@ LISTS = [("clubs", "Golf Clubs"), ("apparel", "Clothing & Accessories"), ("shoes
          ("accessories", "Golf Accessories"), ("bags", "Golf Bags"), ("carts", "Golf Carts")]
 SMALL = {"a", "an", "the", "of", "and", "or", "but", "by", "on", "in", "to", "for", "at", "with", "as", "nor"}
 INTRO, ITEM, OUTRO, ENTER, FADE = 2.2, 3.6, 3.0, 0.55, 0.5
-CARD_Y, BADGE_C = 600, (905, 640)
+CARD_Y, BALL_C, BALL_D, BADGE_C = 560, (540, 1030), 940, (880, 650)
 
 
 def tc(t):
@@ -81,15 +81,21 @@ def layers(deals_path, tmp):
 <div style="display:inline-block;margin-top:34px;background:#db5538;border-radius:22px;padding:22px 44px;font:800 58px A">Link in Bio</div>
 <div style="font:500 32px I;margin-top:30px;color:#d5e5da">#ad · We may earn a commission from links.<br>Prices change fast; check the store before you buy.</div></div>"""
     for i, (title, d) in enumerate(items):
-        pages[f"card{i}"] = f"""<div style="position:absolute;left:60px;top:{CARD_Y}px;width:960px;height:860px;background:#fff;border-radius:44px;
-box-shadow:0 40px 90px rgba(0,0,0,.45);padding:64px 60px;display:flex;flex-direction:column">
-<div style="align-self:flex-start;background:#1b3a27;color:#fff;border-radius:999px;padding:14px 30px;font:800 32px A">#1 in {html.escape(tc(title))}</div>
-<div style="font:800 76px/1.04 A;color:#13201a;margin-top:44px;max-width:740px">{html.escape(d['name'])}</div>
-<div style="font:500 38px/1.3 I;color:#4d5e55;margin-top:28px;max-width:800px">{html.escape(blurb(d))}</div>
-<div style="margin-top:auto;display:flex;align-items:baseline;gap:26px">
-<div style="font:800 108px A;color:#254d33">{money(d['now'])}</div>
-<div style="font:500 50px I;color:#7a8a81;text-decoration:line-through">{money(d['was'])}</div></div>
-<div style="font:600 34px I;color:#4d5e55;margin-top:10px">at {html.escape(d['store'])}</div></div>"""
+        bx, by = BALL_C[0] - BALL_D // 2, BALL_C[1] - BALL_D // 2
+        pages[f"card{i}"] = f"""<div style="position:absolute;left:{bx}px;top:{by}px;width:{BALL_D}px;height:{BALL_D}px;border-radius:50%;
+box-shadow:0 50px 90px rgba(0,0,0,.5),inset -40px -50px 90px rgba(80,95,85,.45),inset 30px 30px 60px rgba(255,255,255,.9);
+background:radial-gradient(circle at 50% 46%,rgba(255,255,255,.96) 0 38%,rgba(255,255,255,0) 62%),
+radial-gradient(circle at 12px 12px,rgba(70,85,75,.16) 0 9px,rgba(255,255,255,0) 11px) 0 0/34px 34px,
+radial-gradient(circle at 12px 12px,rgba(70,85,75,.16) 0 9px,rgba(255,255,255,0) 11px) 17px 17px/34px 34px,
+radial-gradient(circle at 32% 26%,#ffffff 0 18%,#eef1ee 48%,#d3d9d4 78%,#b7bfb9 100%);
+display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 150px">
+<div style="background:#1b3a27;color:#fff;border-radius:999px;padding:12px 28px;font:800 30px A">#1 in {html.escape(tc(title))}</div>
+<div style="font:800 62px/1.05 A;color:#13201a;margin-top:30px">{html.escape(d['name'])}</div>
+<div style="font:500 32px/1.3 I;color:#4d5e55;margin-top:18px">{html.escape(blurb(d))}</div>
+<div style="display:flex;align-items:baseline;gap:20px;margin-top:26px">
+<div style="font:800 92px A;color:#254d33">{money(d['now'])}</div>
+<div style="font:500 42px I;color:#7a8a81;text-decoration:line-through">{money(d['was'])}</div></div>
+<div style="font:600 30px I;color:#4d5e55;margin-top:6px">at {html.escape(d['store'])}</div></div>"""
         off = round((1 - d["now"] / d["was"]) * 100)
         pages[f"badge{i}"] = f"""<div style="position:absolute;left:{BADGE_C[0]-140}px;top:{BADGE_C[1]-140}px;width:280px;height:280px;border-radius:50%;
 background:radial-gradient(circle at 35% 30%,#ff8a6b,#db5538 55%,#b83c22);border:10px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.35);
@@ -114,14 +120,16 @@ def ease_out_back(x, s=1.4):
     return x * x * ((s + 1) * x + s) + 1
 
 
-def over(base, rgba, alpha=1.0, dx=0, dy=0, scale=1.0, center=None):
-    """Alpha-composite rgba (H x W x 4) onto base (float32 BGR) with offset/scale."""
+def over(base, rgba, alpha=1.0, dx=0, dy=0, scale=1.0, center=None, angle=0.0):
+    """Alpha-composite rgba (H x W x 4) onto base (float32 BGR) with offset/scale/rotation."""
     if alpha <= 0.003:
         return
     lay = rgba
-    if scale != 1.0:
+    if scale != 1.0 or angle:
         cx, cy = center if center else (W / 2, H / 2)
-        M = np.float32([[scale, 0, cx - cx * scale + dx], [0, scale, cy - cy * scale + dy]])
+        M = cv2.getRotationMatrix2D((cx, cy), angle, scale)
+        M[0, 2] += dx
+        M[1, 2] += dy
         lay = cv2.warpAffine(rgba, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
     elif dx or dy:
         M = np.float32([[1, 0, dx], [0, 1, dy]])
@@ -231,15 +239,20 @@ def music(path, dur, hits):
     riser = np.random.default_rng(7).normal(0, 1, len(x)) * (x / 1.6) ** 2
     riser = np.convolve(riser, np.ones(20) / 20, "same")
     place(riser, 0.0, 0.35)
-    # whooshes and dings at each fly-in
+    # club-on-ball impact at each slide change, plus a soft chime when the badge lands
     for h in hits:
-        x = np.arange(int(sr * 0.5)) / sr
-        wh = np.random.default_rng(int(h * 10)).normal(0, 1, len(x))
-        wh = np.convolve(wh, np.ones(30) / 30, "same") * np.sin(np.pi * x / 0.5) ** 2
-        place(wh, h - 0.05, 0.9)
+        rng = np.random.default_rng(int(h * 10))
+        x = np.arange(int(sr * 0.45)) / sr
+        click = rng.normal(0, 1, len(x)) * np.exp(-x / 0.0025)                      # face contact
+        crack = np.convolve(rng.normal(0, 1, len(x)), [1, -0.9], "same") * np.exp(-x / 0.012)  # bright crack
+        ring = (np.sin(2 * np.pi * 3150 * x) + 0.7 * np.sin(2 * np.pi * 4720 * x + 1)
+                + 0.4 * np.sin(2 * np.pi * 2100 * x)) * np.exp(-x / 0.045)          # metal head "tink"
+        thump = np.sin(2 * np.pi * 110 * x) * np.exp(-x / 0.03)                     # body of the strike
+        hit = 0.9 * click + 0.7 * crack + 0.55 * ring + 0.6 * thump
+        place(hit / (np.max(np.abs(hit)) + 1e-9), h - 0.02, 1.0)
         x = np.arange(int(sr * 0.6)) / sr
         ding = (np.sin(2 * np.pi * 1318 * x) + 0.5 * np.sin(2 * np.pi * 1976 * x)) * np.exp(-x / 0.18)
-        place(ding, h + ENTER + 0.05, 0.16)
+        place(ding, h + ENTER + 0.05, 0.12)
     mix *= np.minimum(1, (dur - t) / 1.2)  # fade at the end
     mix = np.tanh(mix * 1.3)
     mix /= np.max(np.abs(mix)) + 1e-9
@@ -280,15 +293,16 @@ def render(deals_path, out_dir, preview_times=None):
                 p = ease_out_back(local / ENTER, 1.2)
                 dx = (1 - p) * (W + 120)
                 speed = abs((1 - ease_out_back(min(1, (local + 1 / FPS) / ENTER), 1.2)) - (1 - p)) * W
-                k = int(min(60, speed * 0.9))
+                k = int(min(40, speed * 0.6))
                 c = cv2.blur(card, (k, 1)) if k > 2 else card
-                over(base, c, dx=dx)
+                roll = (dx / (math.pi * BALL_D)) * 360  # rolls like a ball coming in from the right
+                over(base, c, dx=dx, angle=roll, center=BALL_C)
             elif tt < end:
                 c = shimmer(card, (local - ENTER - 0.15) / 0.7)
                 over(base, c)
             else:  # fade out, shrink and drift left while the next card flies in
                 q = (tt - end) / FADE
-                over(base, card, alpha=1 - q, scale=1 - 0.08 * q, dx=-160 * q, center=(W / 2, CARD_Y + 430))
+                over(base, card, alpha=1 - q, scale=1 - 0.08 * q, dx=-160 * q, center=BALL_C, angle=(160 * q / (math.pi * BALL_D)) * 360)
             # badge
             bl = local - ENTER
             if bl > 0:
