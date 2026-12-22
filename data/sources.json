@@ -206,9 +206,18 @@
     ],
     "bags": [
      "https://www.puetzgolf.com/closeout/sale-golf-bags"
+    ],
+    "clubs": [
+     "https://www.puetzgolf.com/closeout/sale-clubs"
+    ],
+    "accessories": [
+     "https://www.puetzgolf.com/closeout/sale-accessories"
+    ],
+    "carts": [
+     "https://www.puetzgolf.com/closeout/sale-carts"
     ]
    },
-   "note": "Skip any item that shows only one price. Same reader also lists /closeout/sale-clubs, sale-golf-bags, sale-carts, sale-accessories and sale-golf-balls; those are being checked."
+   "note": "Skip any item that shows only one price. 228 items; page 1 read. Skip single irons. Skip any item that shows only one price. Also lists two electric carts; file those under carts. Skip any item that shows only one price. Same reader also lists /closeout/sale-clubs, sale-golf-bags, sale-carts, sale-accessories and sale-golf-balls; those are being checked. Skip any item that shows only one price. The MGI carts show no regular price."
   },
   {
    "store": "Golf4Her",
@@ -294,6 +303,95 @@
     ]
    },
    "note": "Use nets and mats only. Launch monitor regular prices are not confirmed, and bundle regular prices are a sum of parts."
+  },
+  {
+   "store": "ECCO US",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "shoes": [
+     "https://us.ecco.com/sale/men/golf-shoes"
+    ]
+   },
+   "note": "Pages show no stock or sizes and copies can be hours old: confirm the price on the product page. Stock and sizes are not shown to the reader, and the copy can be hours old. Confirm the price on the product page."
+  },
+  {
+   "store": "Alphard Golf",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "carts": [
+     "https://alphardgolf.com/collections/frontpage"
+    ]
+   },
+   "note": "Club Booster V2Pro is a motor kit for an existing push cart; label it that way. Alphard carts also appear at Puetz and Big Horn: list each once, at the lowest price. Sold Out labels come just before the item they describe. V2Pro is a motor kit for an existing push cart, not a cart."
+  },
+  {
+   "store": "Sunday Golf",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "bags": [
+     "https://sundaygolf.com/collections/mothers-day-sale"
+    ]
+   },
+   "note": "The address says mothers-day but it is the current sale. Skip items showing NOTIFY ME instead of LEARN MORE."
+  },
+  {
+   "store": "Ghost Golf",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "mixed": [
+     "https://ghostgolf.com/collections/sale-collection"
+    ]
+   },
+   "note": "Two prices per item, regular shown first. Skip Sold out items. Some clothing is final sale."
+  },
+  {
+   "store": "Big Horn Golfer",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "carts": [
+     "https://bighorngolfer.com/collections/electric-golf-caddy"
+    ],
+    "mixed": [
+     "https://bighorngolfer.com/collections/holiday-sale"
+    ]
+   },
+   "note": "Skip bundles. Alphard V2 items list the lower price first. Skip simulator screens and items showing one price."
+  },
+  {
+   "store": "PlayBetter",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "accessories": [
+     "https://www.playbetter.com/collections/golf-rangefinders?page=2"
+    ]
+   },
+   "note": "Use the rangefinders page only; its golf-deals page has no product links. Use this page, not /collections/golf-deals, which returns no product links."
+  },
+  {
+   "store": "Stitch Golf",
+   "status": "rejected",
+   "added": "2026-12-22",
+   "pages": {},
+   "note": "Crossed-out prices are its own estimate of other stores' prices, not a regular price. Don't use."
+  },
+  {
+   "store": "Tour Edge",
+   "status": "watch",
+   "added": "2026-12-22",
+   "pages": {},
+   "note": "Deepest deals sold out on product pages (12/22)."
   }
  ]
 }
