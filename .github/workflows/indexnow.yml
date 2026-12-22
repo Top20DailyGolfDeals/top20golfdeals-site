@@ -1,0 +1,20 @@
+name: Tell search engines about new deals
+# IndexNow is the free notice system used by Bing and others. The key is public by design.
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+permissions: {}
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages to publish
+        run: sleep 180
+      - name: Send page list to IndexNow
+        run: |
+          set -euo pipefail
+          curl -fsS https://top20dailygolfdeals.com/5bd3bd77d83a2240fe99c9de73e7b279.txt >/dev/null
+          urls=$(curl -fsS https://top20dailygolfdeals.com/sitemap.xml | grep -oP '(?<=<loc>)[^<]+' | jq -R . | jq -sc .)
+          curl -fsS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"top20dailygolfdeals.com\",\"key\":\"5bd3bd77d83a2240fe99c9de73e7b279\",\"urlList\":$urls}" -w '%{http_code}\n'
