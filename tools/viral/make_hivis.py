@@ -1,6 +1,7 @@
 """Hi-Vis, the mascot, hits golf balls that turn into today's deals; the best one comes last.
-Usage: python3 tools/viral/make_hivis.py deals.json OUT_DIR [THEME]     then: node tools/viral/film.js OUT_DIR/page.html OUT_DIR/out.mp4 DURATION
-THEME: top (No. 1 in each category), under30, dollars, new, clubs. Without one it follows the date. Prints the duration and the deals.
+Usage: python3 tools/viral/make_hivis.py deals.json OUT_DIR [THEME] [POST_DATE]     then: node tools/viral/film.js OUT_DIR/page.html OUT_DIR/out.mp4 DURATION
+THEME: top (No. 1 in each category), under30, dollars, new, clubs. Without one, or with -, it follows the date. POST_DATE (YYYY-MM-DD) is when it
+runs if that isn't the list's date; the wording never says "today", so it holds up a day later. Prints the duration and the deals.
 """
 import datetime, html, json, pathlib, sys
 import kit
@@ -30,31 +31,32 @@ def pick(data, theme):
     all_ = [dict(d, list=k) for k in LISTS for d in data["lists"].get(k, []) if d.get("was") and d["was"] > d["now"]]
     if theme == "top":
         ds = sorted((max((d for d in all_ if d["list"] == k), key=off) for k in LISTS if any(d["list"] == k for d in all_)), key=off)
-        return f"Today's biggest golf markdown is {round(100 * off(ds[-1]))}% off", f"No. 1 Overall &amp; in {LISTS[ds[-1]["list"]]}", [(f"Top Deal in {LISTS[d['list']]}", d) for d in ds]
+        return f"This golf deal is {round(100 * off(ds[-1]))}% off", f"No. 1 Overall &amp; in {LISTS[ds[-1]["list"]]}", [(f"Top Deal in {LISTS[d['list']]}", d) for d in ds]
     if theme == "under30":
         ds = best([d for d in all_ if d["now"] <= 30], off, 5, 2)
         head, last = f"{len(ds)} golf deals under $30", "Best Under $30"
     elif theme == "dollars":
         ds = best(all_, saved, 5, 2)
-        head, last = f"This golf deal saves you {money(saved(ds[-1]))}", "Biggest Savings Today"
+        head, last = f"This golf deal saves you {money(saved(ds[-1]))}", "Biggest Savings"
     elif theme == "new":
         ds = best([d for d in all_ if d.get("first_seen") == data["date"]], off, 5, 1)
-        head, last = f"{len(ds)} golf deals we found this morning", "Best New Deal"
+        head, last = f"{len(ds)} new golf deals we just found", "Best New Deal"
     else:
         ds = best([d for d in all_ if d["list"] == "clubs"], off, 5, 1, lambda d: d.get("type"))
-        head, last = f"Golf clubs up to {round(100 * off(ds[-1]))}% off today", "Top Club Deal"
+        head, last = f"Golf clubs up to {round(100 * off(ds[-1]))}% off", "Top Club Deal"
     label = (lambda d: d.get("type") or "Clubs") if theme == "clubs" else (lambda d: LISTS[d["list"]])
     return head, last, [(label(d), d) for d in ds]
 
 
-def build(path, out, theme=None):
-    data = json.loads(pathlib.Path(path).read_text()); day = datetime.date.fromisoformat(data["date"])
-    theme = theme or ROTATION[day.toordinal() % len(ROTATION)]
+def build(path, out, theme=None, post=None):
+    data = json.loads(pathlib.Path(path).read_text()); listed = datetime.date.fromisoformat(data["date"])
+    day = datetime.date.fromisoformat(post) if post else listed
+    theme = theme if theme not in (None, "-") else ROTATION[day.toordinal() % len(ROTATION)]
     used = json.loads(USED.read_text()) if USED.exists() else {}
     if theme != "top":                                       # that one must stay true to the list
         seen = {x for k, v in used.items() if 0 < (day - datetime.date.fromisoformat(k)).days <= 5 for x in v}
         data["lists"] = {k: [d for d in v if d["name"] not in seen] for k, v in data["lists"].items()}
-    head, last, ds = pick(data, theme); n = len(ds); date = day.strftime("%m/%d/%Y")
+    head, last, ds = pick(data, theme); n = len(ds); date = listed.strftime("%m/%d/%Y")
     if n < 3:
         sys.exit(f"only {n} deals fit the theme {theme}; choose another")
     hits = [INTRO + i * EACH for i in range(n)]; end = hits[-1] + LAST; dur = round(end + OUTRO, 2)
@@ -114,10 +116,10 @@ const tf_=(e,v)=>e.setAttribute('transform',v);""".replace("EACH_", str(EACH))
         for j, m in enumerate((72, 76, 79, 84, 88) if i == n - 1 else (76, 83)): s.bell(m, t + .22 + j * .07, .3, 1.0)
     for j, m in enumerate((72, 76, 79, 84)): s.bell(m, end + j * .09, .28, 1.4)
     s.save(out / "audio.wav")
-    used[data["date"]] = [d["name"] for _, d in ds]
+    used[day.isoformat()] = [d["name"] for _, d in ds]
     USED.write_text(json.dumps(dict(sorted(used.items())[-10:]), indent=1) + "\n")
     print(json.dumps({"theme": theme, "duration": dur, "date": date, "hook": head, "deals": [[l, d["name"], d["now"], d["was"], d["store"]] for l, d in ds]}, indent=1))
 
 
 if __name__ == "__main__":
-    build(sys.argv[1], pathlib.Path(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else None)
+    build(sys.argv[1], pathlib.Path(sys.argv[2]), *sys.argv[3:5])

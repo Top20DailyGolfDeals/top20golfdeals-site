@@ -1,5 +1,5 @@
 """'Guess the price' video: three real deals from the day's list, three choices each, then the real price.
-Usage: python3 tools/viral/make_guess.py deals.json OUT_DIR   (then tools/viral/film.js; it prints the duration and the three deals)
+Usage: python3 tools/viral/make_guess.py deals.json OUT_DIR [POST_DATE]   (then tools/viral/film.js; it prints the duration and the three deals)
 """
 import datetime, html, json, pathlib, sys
 import kit
@@ -23,9 +23,9 @@ def icon(kind):
     return f'<svg viewBox="0 0 700 420" width="700" height="420" overflow="visible"><g {INK} stroke-width="10" fill="none">{g}</g></svg>'
 
 
-def pick(data):
+def pick(data, post=None):
     """The best real markdown of each type we can draw, changing with the date so repeats are rare."""
-    day = datetime.date.fromisoformat(data["date"]).toordinal()
+    day = datetime.date.fromisoformat(post or data["date"]).toordinal()
     want = [("clubs", "driver", lambda d: d.get("type") == "Driver"), ("shoes", "shoe", lambda d: True), ("bags", "bag", lambda d: True), ("apparel", "polo", lambda d: d.get("type") == "Polo")]
     skip = 1 + day % 3                       # the driver always leads; one of the others sits out
     out = []
@@ -45,8 +45,8 @@ def choices(d, seed):
     return opts, [1, 0, 2][seed % 3]
 
 
-def build(path, out):
-    data = json.loads(pathlib.Path(path).read_text()); picks, day = pick(data)
+def build(path, out, post=None):
+    data = json.loads(pathlib.Path(path).read_text()); picks, day = pick(data, post)
     date = datetime.date.fromisoformat(data["date"]).strftime("%m/%d/%Y")
     n = len(picks); dur = n * ROUND + OUTRO; money = lambda v: f"${v:,.2f}"
     rounds, meta = "", []
@@ -57,7 +57,7 @@ def build(path, out):
                    + "".join(f'<div class="o" id="o{i}{k}"><b>{"ABC"[k]}</b>{money(v)}</div>' for k, v in enumerate(opts))
                    + f'<div class="bar"><i id="b{i}"></i></div><div class="off" id="f{i}">{off}% Off<small>at {html.escape(d["store"])}</small></div></div>')
     css = """.r,#end{position:absolute;inset:0;opacity:0;text-align:center}.h{position:absolute;left:0;right:0;top:170px;text-align:center;font:900 100px/1 A;color:#ffd84a}
-.n{position:absolute;left:0;right:0;top:296px;font:700 40px A}.ic{position:absolute;left:190px;top:370px}
+.n{position:absolute;left:0;right:0;top:272px;font:700 40px A}.ic{position:absolute;left:190px;top:370px}
 .nm{position:absolute;left:70px;right:70px;top:810px;height:130px;display:flex;align-items:center;justify-content:center;font:800 58px/1.08 A}.was{position:absolute;left:0;right:0;top:952px;font:600 50px A}
 .o{position:absolute;left:150px;width:780px;height:130px;border-radius:26px;background:#fff;color:#121212;font:900 72px/130px A;border:8px solid #121212;line-height:114px}.o b{position:absolute;left:34px;color:#8b9590}
 .bar{position:absolute;left:150px;width:780px;top:1512px;height:22px;border-radius:11px;background:rgba(0,0,0,.3);overflow:hidden}.bar i{display:block;height:100%;background:#ffd84a}
@@ -89,4 +89,4 @@ def build(path, out):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1], pathlib.Path(sys.argv[2]))
+    build(sys.argv[1], pathlib.Path(sys.argv[2]), *sys.argv[3:4])
