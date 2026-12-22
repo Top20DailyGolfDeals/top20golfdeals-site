@@ -118,7 +118,7 @@ ol.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
   <div class="listhead"><div><h3 id="listtitle">Top 20 Golf Clubs</h3><p id="listnote"></p></div>
     <div class="filters" id="filters" role="group" aria-label="Filter this list by type"></div></div>
   <ol class="list" id="list"></ol>
-  <p class="amz"><a href="https://www.amazon.com/s?k=golf&amp;i=sporting&amp;linkCode=ll2&amp;tag=top20golfdeal-20&amp;linkId=3d8f0cb6d40540980f24ea2ff16c5298&amp;language=en_US&amp;ref_=as_li_ss_tl" rel="sponsored noopener" target="_blank">Shop More Golf Deals on Amazon</a> <span>#ad · As an Amazon Associate I earn from qualifying purchases.</span></p>
+  <p class="amz"><a id="amzcat" href="https://www.amazon.com/s?k=golf+clubs&amp;i=sporting&amp;tag=top20golfdeal-20" rel="sponsored noopener" target="_blank">Shop More Golf Clubs on Amazon</a> <a href="https://www.amazon.com/s?k=golf&amp;i=sporting&amp;linkCode=ll2&amp;tag=top20golfdeal-20&amp;linkId=3d8f0cb6d40540980f24ea2ff16c5298&amp;language=en_US&amp;ref_=as_li_ss_tl" rel="sponsored noopener" target="_blank">All Golf Deals on Amazon</a> <span>#ad · As an Amazon Associate I earn from qualifying purchases.</span></p>
   <div class="empty" id="empty" hidden>
     <div class="num">20</div>
     <div><h3>This List Is on the Way.</h3><p>Once our store partners are live, the top 20 deals in each list land here every morning at 8:00 AM Eastern, and on Instagram, Facebook and TikTok at the same time.</p></div>
@@ -214,6 +214,9 @@ const card=(d,i)=>{const off=d.was&&d.now?Math.round((1-d.now/d.was)*100):null;c
 const draw=()=>{
   const all=(lists[cur]||[]).slice(0,20);const L=LISTS.find(x=>x[0]===cur);
   $('listtitle').textContent=L[2];
+  const AMZ={clubs:['golf clubs','Golf Clubs'],apparel:['golf apparel','Golf Clothing'],shoes:['golf shoes','Golf Shoes'],accessories:['golf accessories','Golf Accessories'],bags:['golf bag','Golf Bags'],carts:['golf push cart','Golf Carts']}[cur];
+  $('amzcat').href='https://www.amazon.com/s?k='+encodeURIComponent(AMZ[0]).replace(/%20/g,'+')+'&i=sporting&tag=top20golfdeal-20';
+  $('amzcat').textContent='Shop More '+AMZ[1]+' on Amazon';
   $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===cur));
   if(!all.length){$('empty').hidden=false;$('list').hidden=true;$('filters').hidden=true;$('listnote').textContent='';return}
   $('empty').hidden=true;$('list').hidden=false;$('filters').hidden=false;
