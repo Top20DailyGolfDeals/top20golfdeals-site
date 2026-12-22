@@ -126,6 +126,32 @@ ol.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 </div></section>
 
 <style>
+#join{background:var(--card)}
+#join p{color:var(--mute);max-width:44em;margin:10px 0 0}
+.joinrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.joinrow a,.joinrow button{font:600 16px Inter,sans-serif;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.joinrow .main{background:var(--deep);border-color:var(--deep);color:#fff}
+.joinrow a:focus-visible,.joinrow button:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+</style>
+<section class="band" id="join"><div class="wrap">
+  <h2>Get the Best Golf Deals by Email</h2>
+  <p>Join the list and we'll email you when it launches, then send the biggest markdowns. It's free, and you can leave any time by replying "stop."</p>
+  <!-- Until the email service is live, this opens a ready-written email. Swap for the service's form when DJ has the account. -->
+  <div class="joinrow"><a class="main" href="mailto:admin@top20dailygolfdeals.com?subject=Join%20the%20golf%20deals%20list&amp;body=Please%20add%20me%20to%20the%20Top%2020%20Daily%20Golf%20Deals%20email%20list.">Join by Email</a></div>
+  <p>Know a golfer who'd like this? Send them today's lists.</p>
+  <div class="joinrow"><button type="button" id="share">Share Today's Lists</button><a href="sms:?&amp;body=Today%27s%20biggest%20golf%20deals%3A%20https%3A%2F%2Ftop20dailygolfdeals.com%2F%3Futm_source%3Dsms%26utm_medium%3Dpromo%26utm_campaign%3Dpromo-02">Text a Golf Buddy</a><a href="widget.html">Add to Your Website</a></div>
+  <p id="sharemsg" role="status"></p>
+</div></section>
+<script>
+document.getElementById('share').addEventListener('click',async()=>{
+  const url='https://top20dailygolfdeals.com/?utm_source=share&utm_medium=promo&utm_campaign=promo-02',m=document.getElementById('sharemsg');
+  try{if(navigator.share)await navigator.share({title:"Today's Top 20 Golf Deals",text:"Today's biggest golf deals:",url});
+  else{await navigator.clipboard.writeText(url);m.textContent='Link copied. Paste it to your group chat.'}}
+  catch(e){if(e.name!=='AbortError')m.textContent=url}
+});
+</script>
+
+<style>
 #how{background:var(--card)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
 .steps div{border-top:4px solid var(--green);padding-top:14px}

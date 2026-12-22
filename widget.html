@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Golf Deals Widget for Your Website | Top 20 Daily Golf Deals</title>
+<link rel="canonical" href="https://top20dailygolfdeals.com/widget.html">
+<meta property="og:image" content="https://top20dailygolfdeals.com/img/share.jpg">
+<meta name="description" content="Add a free box to your golf blog, league or club website that shows the biggest golf discounts each day. One line of code, updates itself.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a12);--ink:light-dark(#13201a,#eef3ee);--mute:light-dark(#4d5e55,#a9bcb0);--deep:#1b3a27;--line:light-dark(#dbe6dd,#22392b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+nav{background:var(--deep);color:#fff;padding:12px max(5vw,16px)}
+nav a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;font:800 18px Archivo,sans-serif;max-width:760px;margin:0 auto}
+nav img{width:40px;height:40px}
+main{max-width:760px;margin:0 auto;padding:40px max(5vw,16px) 56px}
+h1{font:800 clamp(32px,5vw,44px)/1.1 Archivo,sans-serif;margin:0 0 8px}
+h2{font:700 22px/1.2 Archivo,sans-serif;margin:32px 0 8px}
+.date{color:var(--mute);margin:0 0 24px}
+a{color:inherit}
+textarea{width:100%;font:14px/1.5 ui-monospace,monospace;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:#254d33;color:#fff;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer p{max-width:760px;margin:0 auto 6px}
+</style>
+</head>
+<body>
+<nav><a href="./"><img src="img/top20-logo.png" alt="" width="40" height="40">Top 20 Daily Golf Deals</a></nav>
+<main>
+<h1>Put Today's Golf Deals on Your Site</h1>
+<p>This free box shows the biggest discount from each of our six daily lists. It updates itself every morning, so you paste it once and you're done. It works on golf blogs, league pages, club sites and most website builders that accept HTML.</p>
+<iframe src="embed.html" title="Today's Top Golf Deals" width="100%" height="470" style="border:0;max-width:420px" loading="lazy"></iframe>
+<h2>Copy This Code</h2>
+<textarea id="code" readonly rows="4" aria-label="Widget code">&lt;iframe src="https://top20dailygolfdeals.com/embed.html" title="Today's Top Golf Deals" width="100%" height="470" style="border:0;max-width:420px" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+<p><button type="button" id="copy">Copy Code</button> <span id="done" role="status"></span></p>
+<h2>What to Know</h2>
+<p>The box is free, with no account and no fee. Its links open our site, where we may earn a commission if someone buys through a store link. Taking part doesn't pay you a commission.</p>
+<p>Want a version for your league, or help adding it? Email <a href="mailto:admin@top20dailygolfdeals.com?subject=Golf%20deals%20box">admin@top20dailygolfdeals.com</a>.</p>
+<script>
+document.getElementById('copy').addEventListener('click',async()=>{const t=document.getElementById('code'),d=document.getElementById('done');
+try{await navigator.clipboard.writeText(t.value);d.textContent='Copied.'}catch{t.select();d.textContent='Press Ctrl+C or Cmd+C to copy.'}});
+</script>
+</main>
+<footer>
+  <p><a href="./">Home</a> · <a href="disclosure.html">Affiliate Disclosure</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+  <p>© 2026 Wedge IQ, LLC. All rights reserved.</p>
+</footer>
+</body>
+</html>
