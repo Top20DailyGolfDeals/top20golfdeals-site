@@ -89,7 +89,7 @@ svg{{position:absolute;inset:0}}
  <g id="bits"></g>
 </g>
 <rect id="dark" width="1080" height="1920" fill="#05070d" opacity="0"/>
-<g id="eyes" opacity="0"><ellipse cx="-34" cy="0" rx="36" ry="48" fill="#fff"/><ellipse cx="70" cy="0" rx="36" ry="48" fill="#fff"/><circle cx="-24" cy="6" r="15" fill="#121212"/><circle cx="80" cy="6" r="15" fill="#121212"/></g>
+<g id="eyes" opacity="0"><ellipse cx="-34" cy="0" rx="36" ry="48" fill="#fff"/><ellipse cx="70" cy="0" rx="36" ry="48" fill="#fff"/><circle cx="-20" cy="6" r="15" fill="#121212"/><circle cx="84" cy="6" r="15" fill="#121212"/></g>
 <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/></svg>
 <div class="cap" id="c0">They tried to hide my new driver.</div>
 <div class="cap" id="c1">I have no idea what this could be.</div>
