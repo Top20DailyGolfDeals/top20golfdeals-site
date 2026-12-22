@@ -195,7 +195,7 @@ document.getElementById('share').addEventListener('click',async()=>{
 </style>
 <section class="band" id="stores"><div class="wrap">
   <h2>Stores We Watch</h2>
-  <p>We only list deals from established online golf retailers and brands.</p>
+  <p>We check these golf retailers and brands every morning, and we add new stores as we find them. We only list deals from established online stores.</p>
   <ul class="stores" id="storelist"></ul>
 </div></section>
 
@@ -238,10 +238,11 @@ footer p{max-width:70em;margin:0 auto 8px}
 
 <script>
 {
-const stores=["GlobalGolf","PGA TOUR Superstore","2nd Swing Golf","Callaway","TaylorMade","Austad's Golf","Rock Bottom Golf","TGW","DICK'S Sporting Goods","Golf Galaxy","Vice Golf","TravisMathew","Cobra PUMA Golf"];
+const stores=["Carl's Golfland", "Golf Galaxy", "Golfio", "Great Golf Deals", "MotoGolf", "PGA TOUR Superstore", "TGW", "WOSPORTS", "Worldwide Golf Shops"];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-$('storelist').innerHTML=stores.map(s=>`<li>${esc(s)}</li>`).join('');
+const showStores=l=>$('storelist').innerHTML=l.map(s=>`<li>${esc(s)}</li>`).join('');showStores(stores);
+fetch('data/sources.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{const l=j.sources.filter(x=>x.status==='ready').map(x=>x.store).sort((a,b)=>a.localeCompare(b));if(l.length)showStores(l)}).catch(()=>{});
 $('yr').textContent=new Date().getFullYear();
 const LISTS=[['top','Top 20 Overall','Today\'s Top 20 Golf Deals, All Categories'],['clubs','Clubs','Top 20 Golf Clubs'],['apparel','Clothing','Top 20 Golf Clothing & Accessories'],['shoes','Shoes','Top 20 Golf Shoes'],['accessories','Accessories','Top 20 Golf Accessories'],['bags','Bags','Top 20 Golf Bags'],['carts','Carts','Top 20 Golf Carts']];
 const SMALL=new Set(['a','an','the','of','and','or','but','by','on','in','to','for','at','with','as','nor']);

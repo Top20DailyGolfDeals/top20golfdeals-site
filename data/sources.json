@@ -103,14 +103,14 @@
   },
   {
    "store": "Golf Discount",
-   "status": "ready",
+   "status": "watch",
    "added": "2026-12-22",
    "pages": {
     "mixed": [
      "https://www.golfdiscount.com/collections/closeouts/products.json?limit=40"
     ]
    },
-   "note": "Shopify JSON: sale price = variants[].price, original = variants[].compare_at_price, URL = https://www.golfdiscount.com/products/<handle>. The HTML page prints its labels swapped and has no links, so use the JSON. Skip products whose variants differ in price."
+   "note": "Shopify JSON: sale price = variants[].price, original = variants[].compare_at_price, URL = https://www.golfdiscount.com/products/<handle>. The HTML page prints its labels swapped and has no links, so use the JSON. Skip products whose variants differ in price. On 12/22 the JSON was too long to read past the first product; try ?limit=8&page=N."
   },
   {
    "store": "MotoGolf",
