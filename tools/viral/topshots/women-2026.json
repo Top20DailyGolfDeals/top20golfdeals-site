@@ -1,0 +1,16 @@
+{
+  "title": ["Top 5", "golf shots", "of 2026"],
+  "tag": "Women's tour",
+  "shots": [
+    {"kind": "near", "happy": true, "flip": true, "club": "iron", "player": "Lindy Duncan", "where": "The Annika, final round, 16th hole", "line": "Approach rolls back off the slope", "result": "6 feet away!",
+     "sources": ["https://www.tsn.ca/golf/lpga/article/duncan-delivers-clutch-shots-and-gets-first-career-lpga-tour-win-in-her-222nd-attempt/", "https://sports.yahoo.com/golf/articles/most-memorable-golf-shots-2026-172231208.html"]},
+    {"kind": "dunk", "club": "iron", "player": "Daniela Darquea", "where": "FM Championship, round 1", "line": "She didn't see it go in", "result": "Slam dunk ace!",
+     "sources": ["https://www.golfchannel.com/watch/lpga/2026-fm-championship-daniela-darquea-slam-dunks-hole-in-one-but-has-no-idea", "https://www.lpga.com/news/2026/ecuadors-daniela-darquea-highlights-first-round-of-fm-championship-with-hole-in-one"]},
+    {"kind": "holeout", "club": "iron", "player": "Andrea Lee", "where": "BMW Ladies Championship, round 2", "line": "122 yards, 9-iron, new car on the line", "result": "Ace wins a car!",
+     "sources": ["https://www.australiangolfdigest.com.au/watch-lpga-tour-star-hits-the-most-quiet-hole-in-one-ever-to-win-a-brand-new-bmw/", "https://newsroom.bmwgroup.com/global/yuri-yoshida-claims-her-first-lpga-tour-victory-at-the-bmw-ladies-championship/"]},
+    {"kind": "holeout", "flip": true, "sand": true, "club": "iron", "player": "Nelly Korda", "where": "CME Group Tour Championship, final round", "line": "From a fairway bunker, 11th hole", "result": "In for eagle!",
+     "sources": ["https://www.golfdigest.com/story/nelly-korda-hole-out-cme-group-tour-championship-lpga", "https://www.australiangolfdigest.com.au/nelly-korda-hole-out-cme-group-tour-championship-lpga/"]},
+    {"kind": "putt", "club": "putter", "player": "Esther Henseleit", "where": "AIG Women's Open, 72nd hole", "line": "40 feet to force a playoff", "feet": 40, "result": "40 feet!",
+     "sources": ["https://www.nbcsports.com/golf/news/shiho-kuwaki-rallies-to-win-aig-womens-open-on-second-playoff-hole", "https://www.ksl.com/article/51605054/shiho-kuwaki-of-japan-wins-the-womens-british-open-on-second-playoff-hole"]}
+  ]
+}

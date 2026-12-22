@@ -8,7 +8,7 @@
      "sources": ["https://www.golfdigest.com/story/players-2026-cameron-young-18th-tpc-sawgrass-drive-heard-around-the-golf-world"]},
     {"kind": "holeout", "club": "iron", "player": "Davis Thompson", "where": "Wyndham Championship, round 3", "line": "Par 5, 186 yards out, 8-iron", "result": "Albatross!",
      "sources": ["https://www.golfpost.com/davis-thompson-holes-out-for-rare-albatross-at-wyndham-championship-888229511/", "https://www.pgatour.com/video/competition/6403073407112/davis-thompson-holes-yard-shot-for-albatross-on-no--at-wyndham"]},
-    {"kind": "dunk", "club": "iron", "player": "Justin Rose", "where": "Tour Championship, final round", "line": "208 yards over water, 6-iron", "result": "Slam dunk ace!",
+    {"kind": "dunk", "water": true, "club": "iron", "player": "Justin Rose", "where": "Tour Championship, final round", "line": "208 yards over water, 6-iron", "result": "Slam dunk ace!",
      "sources": ["https://www.nbcsports.com/golf/news/justin-rose-makes-slam-dunk-ace-in-final-round-of-tour-championship"]},
     {"kind": "putt", "club": "putter", "player": "Aaron Rai", "where": "PGA Championship, final round, 17th hole", "line": "68 feet for birdie", "feet": 68, "result": "68 feet!",
      "sources": ["https://www.nbcsports.com/golf/news/englishman-aaron-rai-wins-first-major-title-at-2026-pga-championship"]}
