@@ -238,7 +238,7 @@ footer p{max-width:70em;margin:0 auto 8px}
 
 <script>
 {
-const stores=["Carl's Golfland", "Golf Galaxy", "Golfio", "Great Golf Deals", "MotoGolf", "PGA TOUR Superstore", "TGW", "WOSPORTS", "Worldwide Golf Shops"];
+const stores=["Carl's Golfland", "Golf Discount", "Golf Galaxy", "Golfio", "Great Golf Deals", "MotoGolf", "PGA TOUR Superstore", "TGW", "WOSPORTS", "Worldwide Golf Shops"];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const showStores=l=>$('storelist').innerHTML=l.map(s=>`<li>${esc(s)}</li>`).join('');showStores(stores);

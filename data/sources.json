@@ -103,14 +103,21 @@
   },
   {
    "store": "Golf Discount",
-   "status": "watch",
+   "status": "ready",
    "added": "2026-12-22",
    "pages": {
     "mixed": [
-     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=40"
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=1",
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=2",
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=3",
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=4",
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=5",
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=6",
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=7",
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=8"
     ]
    },
-   "note": "Shopify JSON: sale price = variants[].price, original = variants[].compare_at_price, URL = https://www.golfdiscount.com/products/<handle>. The HTML page prints its labels swapped and has no links, so use the JSON. Skip products whose variants differ in price. On 12/22 the JSON was too long to read past the first product; try ?limit=8&page=N."
+   "note": "Shopify JSON, read in small pages (bigger pages get cut off). For each product use the lowest-priced variant: sale = price, original = compare_at_price, URL = https://www.golfdiscount.com/products/<handle>. The HTML page swaps its labels and has no links, so don't use it."
   },
   {
    "store": "MotoGolf",
