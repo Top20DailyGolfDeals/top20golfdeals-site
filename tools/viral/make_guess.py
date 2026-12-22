@@ -39,8 +39,8 @@ def pick(data):
 def choices(d, seed):
     now, was = d["now"], d["was"]
     cents = round(now % 1, 2)             # decoys end like the real price, so the cents don't give it away
-    r = lambda v: int(v // 10 * 10) + 9 + cents
-    lo, hi = r(now * .72), min(r(now * 1.32), was - 5)
+    r = lambda v: (int(v // 10 * 10) + 9 if now >= 100 else int(v)) + cents
+    lo, hi = r(now * .68), min(r(now * 1.36), was - 5)
     opts = [lo, hi]; opts.insert([1, 0, 2][seed % 3], now)
     return opts, [1, 0, 2][seed % 3]
 
@@ -53,7 +53,7 @@ def build(path, out):
     for i, (kind, d) in enumerate(picks):
         opts, good = choices(d, day + i); off = round(100 * (1 - d["now"] / d["was"])); meta.append(good)
         rounds += (f'<div class="r" id="r{i}" style="background:{COLORS[i]}"><div class="n">{i + 1} of {n}</div><div class="ic" id="ic{i}">{icon(kind)}</div>'
-                   f'<div class="nm">{html.escape(d["name"])}</div><div class="was">Was {money(d["was"])}. Now?</div>'
+                   f'<div class="nm"{" style=font-size:46px" if len(d["name"]) > 44 else ""}>{html.escape(d["name"])}</div><div class="was">Was {money(d["was"])}. Now?</div>'
                    + "".join(f'<div class="o" id="o{i}{k}"><b>{"ABC"[k]}</b>{money(v)}</div>' for k, v in enumerate(opts))
                    + f'<div class="bar"><i id="b{i}"></i></div><div class="off" id="f{i}">{off}% Off<small>at {html.escape(d["store"])}</small></div></div>')
     css = """.r,#end{position:absolute;inset:0;opacity:0;text-align:center}.h{position:absolute;left:0;right:0;top:170px;text-align:center;font:900 100px/1 A;color:#ffd84a}
