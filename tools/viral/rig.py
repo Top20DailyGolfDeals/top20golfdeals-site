@@ -2,7 +2,7 @@
 
 Put art() once inside the page's <defs>; every other function returns SVG that refers to it.
 """
-import base64, pathlib, sys
+import base64, datetime, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import mascot as m                                 # only for the driver he holds
@@ -22,18 +22,41 @@ def art():
     return out + '<clipPath id="dj-e1"><ellipse cx="583" cy="378" rx="54" ry="68" transform="rotate(5 583 378)"/></clipPath><clipPath id="dj-e2"><ellipse cx="703" cy="398" rx="54" ry="68" transform="rotate(5 703 398)"/></clipPath>'
 
 
+SANTA_LAST_DAY = datetime.date(2026, 12, 25)       # DJ: Santa cap through 12/25/2026, then back to the T2GD cap
+HAT = "cap"
+
+
+def dress(post_date=None):
+    """Choose his hat for the day the video posts (a date, "YYYY-MM-DD", or None for today). Call it before drawing him."""
+    global HAT
+    d = datetime.date.fromisoformat(post_date) if isinstance(post_date, str) else post_date or datetime.date.today()
+    HAT = "santa" if d <= SANTA_LAST_DAY else "cap"
+
+
+def santa():
+    """Santa cap in picture pixels, drawn over his white cap, with the T2GD badge kept on the front."""
+    fur = "M352,262 C336,214 366,190 398,192 C410,160 452,146 484,152 C514,122 566,116 600,130 C636,110 690,116 716,136 C756,126 806,142 826,168 C866,162 904,182 912,208 C948,218 958,258 934,284 C914,308 872,302 856,284 C826,298 784,284 768,262 C736,268 700,252 686,232 C654,242 616,232 600,214 C572,230 532,230 510,218 C492,242 456,250 436,244 C424,280 366,292 352,262Z"
+    return (f'<g {OUT} stroke-width="13"><path d="M392,226 C404,92 506,-92 690,-104 C846,-112 972,-26 1006,136 L950,150 C942,128 934,112 922,100 C928,140 930,180 926,232Z" fill="#d8232e"/>'
+            '<path d="M922,100 C900,58 866,28 828,12" fill="none" stroke-width="10"/><path d="M470,120 C500,40 560,-30 640,-58" fill="none" stroke="#f0606a" stroke-width="16"/>'
+            f'<path d="{fur}" fill="#fff"/><path d="M930,170 C916,140 946,112 972,122 C992,98 1036,108 1040,140 C1068,152 1066,196 1038,202 C1028,230 984,230 974,208 C944,212 922,194 930,170Z" fill="#fff"/>'
+            '<path d="M966,186 C978,196 996,196 1006,186 M1000,146 C1012,146 1020,154 1022,166" fill="none" stroke="#c9ced3" stroke-width="8"/>'
+            '<path d="M420,214 C440,206 452,198 462,186 M566,178 C584,176 596,168 604,156 M736,206 C756,206 768,198 776,186 M868,248 C884,248 894,240 900,228" fill="none" stroke="#c9ced3" stroke-width="8"/></g>'
+            '<clipPath id="dj-badge"><circle cx="661" cy="97" r="62.5"/></clipPath><g transform="translate(-22,-68)"><g clip-path="url(#dj-badge)"><use href="#dj-body_blank"/></g></g>')
+
+
 _pic = lambda n, x=X0, y=Y0: f'<g transform="scale({K}) translate({-x},{-y})"><use href="#dj-{n}"/></g>'
 legs = lambda: _pic("legs")
 
 
 def body(mood="happy"):
     """Ball, cap and face. "flat" is his unimpressed face: DJ's eyes half closed, level brows, straight mouth."""
+    hat = f'<g transform="scale({K}) translate({-X0},{-Y0})">{santa()}</g>' if HAT == "santa" else ""
     if mood == "happy":
-        return _pic("body")
+        return _pic("body") + hat
     lids = ''.join(f'<g clip-path="url(#dj-e{i})"><rect x="{x - 70}" y="{y - 80}" width="140" height="76" fill="#fbd21c"/><path d="M{x - 70},{y - 6} L{x + 70},{y + 2}" {OUT} stroke-width="10"/></g>'
                    f'<ellipse cx="{x}" cy="{y}" rx="51" ry="65" transform="rotate(5 {x} {y})" fill="none" {OUT} stroke-width="7"/>' for i, x, y in ((1, 583, 378), (2, 703, 398)))
     return (f'<g transform="scale({K}) translate({-X0},{-Y0})"><use href="#dj-body_blank"/>{lids}<g fill="none" {OUT}><path d="M528,290 L622,296 M684,312 L776,322" stroke-width="13"/>'
-            '<path d="M538,560 C590,536 660,540 722,572" stroke-width="13"/><path d="M528,546 L546,572 M730,558 L716,584" stroke-width="9"/></g></g>')
+            '<path d="M538,560 C590,536 660,540 722,572" stroke-width="13"/><path d="M528,546 L546,572 M730,558 L716,584" stroke-width="9"/></g></g>') + hat
 
 
 def left_arm():

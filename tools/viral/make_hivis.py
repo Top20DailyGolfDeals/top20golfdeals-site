@@ -51,6 +51,7 @@ def pick(data, theme):
 def build(path, out, theme=None, post=None):
     data = json.loads(pathlib.Path(path).read_text()); listed = datetime.date.fromisoformat(data["date"])
     day = datetime.date.fromisoformat(post) if post else listed
+    rig.dress(day)
     theme = theme if theme not in (None, "-") else ROTATION[day.toordinal() % len(ROTATION)]
     used = json.loads(USED.read_text()) if USED.exists() else {}
     if theme != "top":                                       # that one must stay true to the list

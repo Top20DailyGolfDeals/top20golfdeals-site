@@ -1,7 +1,7 @@
 """Christmas skit Short: the mascot gets a suspiciously driver-shaped present. It's a broom.
 
 Everything is drawn here and all sound is synthesized (the tune is Jingle Bells, public domain).
-Usage: python3 tools/viral/make_broom.py OUT_DIR   -> OUT_DIR/page.html and OUT_DIR/audio.wav
+Usage: python3 tools/viral/make_broom.py OUT_DIR [POST_DATE]   -> OUT_DIR/page.html and OUT_DIR/audio.wav
        node tools/viral/film.js OUT_DIR/page.html OUT_DIR/out.mp4 DURATION [--stills t1,t2,...]
 """
 import base64, pathlib, random, sys, types, wave
@@ -230,5 +230,5 @@ def audio(path):
 
 
 if __name__ == "__main__":
-    o = pathlib.Path(sys.argv[1]); o.mkdir(parents=True, exist_ok=True)
+    rig.dress(*sys.argv[2:3]); o = pathlib.Path(sys.argv[1]); o.mkdir(parents=True, exist_ok=True)
     (o / "page.html").write_text(page()); audio(o / "audio.wav"); print(DUR)
