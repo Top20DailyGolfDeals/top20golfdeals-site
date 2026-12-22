@@ -90,7 +90,7 @@ def layers(deals_path, tmp):
 <div style="position:absolute;left:0;right:0;bottom:100px;text-align:center;color:#d5e5da;font:500 30px I">top20dailygolfdeals.com · {html.escape(date)} · #ad</div>"""
     pages["intro"] = f"""<div style="position:absolute;left:0;right:0;top:560px;text-align:center;color:#fff">
 <img src="{logo}" style="width:520px;height:520px;filter:drop-shadow(0 24px 60px rgba(0,0,0,.6))">
-<div style="font:800 96px/1.02 A;margin-top:50px">Today's #1<br>Golf Deals</div>
+<div style="font:800 96px/1.02 A;margin-top:50px">Today's No. 1<br>Golf Deals</div>
 <div style="font:600 40px I;margin-top:26px;color:{ac}">{html.escape(date)} · One from Each List</div></div>"""
     pages["outro"] = f"""<div style="position:absolute;left:0;right:0;top:520px;text-align:center;color:#fff">
 <img src="{logo}" style="width:440px;height:440px;filter:drop-shadow(0 24px 60px rgba(0,0,0,.6))">
@@ -106,7 +106,7 @@ radial-gradient(circle at 12px 12px,rgba(70,85,75,.16) 0 9px,rgba(255,255,255,0)
 radial-gradient(circle at 12px 12px,rgba(70,85,75,.16) 0 9px,rgba(255,255,255,0) 11px) 17px 17px/34px 34px,
 radial-gradient(circle at 32% 26%,#ffffff 0 18%,#eef1ee 48%,#d3d9d4 78%,#b7bfb9 100%);
 display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 150px">
-<div style="background:{dk};color:#fff;border-radius:999px;padding:12px 28px;font:800 30px A">#1 in {html.escape(tc(title))}</div>
+<div style="background:{dk};color:#fff;border-radius:999px;padding:12px 28px;font:800 30px A">No. 1 in {html.escape(tc(title))}</div>
 <div style="font:800 62px/1.05 A;color:#13201a;margin-top:30px">{html.escape(d['name'])}</div>
 <div style="font:500 32px/1.3 I;color:#4d5e55;margin-top:18px">{html.escape(blurb(d))}</div>
 <div style="display:flex;align-items:baseline;gap:20px;margin-top:26px">
