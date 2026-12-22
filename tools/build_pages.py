@@ -107,6 +107,7 @@ def page(path, title, desc, body, ld, og_type='website'):
 <p><a href="/disclosure.html">Affiliate Disclosure</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/contact.html">Contact</a></p>
 <p>© {datetime.date.today().year} {E(owner())}. All rights reserved.</p>
 </div></footer>
+<script data-goatcounter="https://top20golfdeals.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 '''
