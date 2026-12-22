@@ -9,6 +9,7 @@ bh, rig, INK, np = kit.bh, kit.rig, kit.INK, kit.np
 INTRO, EACH, LAST, OUTRO = 2.7, 2.8, 4.0, 2.8
 LISTS = {"clubs": "Clubs", "apparel": "Clothing", "shoes": "Shoes", "accessories": "Accessories", "bags": "Bags", "carts": "Carts"}
 ROTATION = ["under30", "dollars", "clubs", "new", "top"]
+USED = pathlib.Path(__file__).with_name("hivis_used.json")      # deals already shown, by date, so mornings don't repeat
 QUIPS = ["Striped it!", "Fore!", "That's good!", "Pure.", "Center cut."]
 off = lambda d: 1 - d["now"] / d["was"]
 saved = lambda d: d["was"] - d["now"]
@@ -29,7 +30,7 @@ def pick(data, theme):
     all_ = [dict(d, list=k) for k in LISTS for d in data["lists"].get(k, []) if d.get("was") and d["was"] > d["now"]]
     if theme == "top":
         ds = sorted((max((d for d in all_ if d["list"] == k), key=off) for k in LISTS if any(d["list"] == k for d in all_)), key=off)
-        return f"Today's biggest golf markdown is {round(100 * off(ds[-1]))}% off", f"Top Deal Overall &amp; in {LISTS[ds[-1]["list"]]}", [(f"Top Deal in {LISTS[d['list']]}", d) for d in ds]
+        return f"Today's biggest golf markdown is {round(100 * off(ds[-1]))}% off", f"No. 1 Overall &amp; in {LISTS[ds[-1]["list"]]}", [(f"Top Deal in {LISTS[d['list']]}", d) for d in ds]
     if theme == "under30":
         ds = best([d for d in all_ if d["now"] <= 30], off, 5, 2)
         head, last = f"{len(ds)} golf deals under $30", "Best Under $30"
@@ -49,6 +50,10 @@ def pick(data, theme):
 def build(path, out, theme=None):
     data = json.loads(pathlib.Path(path).read_text()); day = datetime.date.fromisoformat(data["date"])
     theme = theme or ROTATION[day.toordinal() % len(ROTATION)]
+    used = json.loads(USED.read_text()) if USED.exists() else {}
+    if theme != "top":                                       # that one must stay true to the list
+        seen = {x for k, v in used.items() if 0 < (day - datetime.date.fromisoformat(k)).days <= 5 for x in v}
+        data["lists"] = {k: [d for d in v if d["name"] not in seen] for k, v in data["lists"].items()}
     head, last, ds = pick(data, theme); n = len(ds); date = day.strftime("%m/%d/%Y")
     if n < 3:
         sys.exit(f"only {n} deals fit the theme {theme}; choose another")
@@ -67,14 +72,14 @@ def build(path, out, theme=None):
             f'<g id="man">{rig.legs()}<g id="larm">{rig.left_arm()}</g><g id="armB">{club}</g><g id="head">{rig.body()}</g><g id="armF">{club}</g></g>'
             f'<g id="ball"><circle r="26" fill="#fff" {INK}/><circle cx="-7" cy="-7" r="3" fill="#c9d2cd"/><circle cx="7" cy="-2" r="3" fill="#c9d2cd"/><circle cx="-1" cy="10" r="3" fill="#c9d2cd"/></g></svg>'
             f'<div class="cap ink" id="hook">{html.escape(head)}</div><div class="bub" id="hello">Hi, I\'m Hi-Vis.<br>Watch this.</div>{cards}'
-            + "".join(f'<div class="bub q" id="q{i}">{"That one\'s mine." if i == n - 1 else QUIPS[(i + day.toordinal()) % len(QUIPS)]}</div>' for i in range(n))
+            + "".join(f'<div class="bub q" id="q{i}">{"That one\'s<br>mine." if i == n - 1 else QUIPS[(i + day.toordinal()) % len(QUIPS)]}</div>' for i in range(n))
             + f'<div class="foot" id="foot">Prices listed {date}; check the store. top20dailygolfdeals.com &nbsp;#ad</div>'
             f'<div id="end"><img src="{kit.LOGO()}" style="width:330px;margin-top:200px"><div style="font:900 104px/1.04 A;margin-top:34px">Hi-Vis finds<br>them every day.</div>'
             '<div style="display:inline-block;margin-top:40px;background:#db5538;border-radius:22px;padding:22px 34px;font:800 48px A">Link in Bio for All Today\'s Deals</div>'
             f'<svg class="full" viewBox="0 0 1080 1920" width="1080" height="1920"><g transform="translate(540,1800) scale(.92)">{rig.legs()}<g id="wave">{rig.left_arm()}</g><g transform="translate({sr[0]},{sr[1]})">{rig.right_arm()}</g>{rig.body()}</g></svg></div>')
     css = """.cap{position:absolute;left:60px;right:60px;top:270px;text-align:center;font:900 124px/1.03 A}
 .card{position:absolute;left:80px;width:920px;top:230px;background:#fffdf2;border:10px solid #121212;border-radius:44px;color:#121212;text-align:center;padding:0 44px 34px;opacity:0;height:730px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-.card.top{background:#ffd84a}.lab{background:#0f3b2a;color:#fff;font:800 50px A;padding:16px 40px;border-radius:0 0 26px 26px}.off{font:900 150px/1 A;color:#c8372d;white-space:nowrap}.nm{font:800 54px/1.1 A}
+.card.top{background:#ffd84a}.lab{background:#0f3b2a;color:#fff;font:800 46px A;white-space:nowrap;padding:16px 36px;border-radius:0 0 26px 26px}.off{font:900 150px/1 A;color:#c8372d;white-space:nowrap}.nm{font:800 54px/1.1 A}
 .pr b{font:900 100px/1 A}.pr s{font:600 56px A;color:#6a6a62;margin-left:26px}.card.top .pr s{color:#5b4a00}.st{font:700 42px A;color:#33423a}
 .bub{position:absolute;background:#fff;color:#121212;border:8px solid #121212;border-radius:34px;padding:22px 34px;font:900 58px/1.12 A;text-align:center;left:560px;top:1130px;opacity:0;transform-origin:0 80%}
 .bub:after{content:"";position:absolute;left:-38px;bottom:34px;border:20px solid transparent;border-right-color:#121212}.bub.q{left:590px;top:1330px}
@@ -109,6 +114,8 @@ const tf_=(e,v)=>e.setAttribute('transform',v);""".replace("EACH_", str(EACH))
         for j, m in enumerate((72, 76, 79, 84, 88) if i == n - 1 else (76, 83)): s.bell(m, t + .22 + j * .07, .3, 1.0)
     for j, m in enumerate((72, 76, 79, 84)): s.bell(m, end + j * .09, .28, 1.4)
     s.save(out / "audio.wav")
+    used[data["date"]] = [d["name"] for _, d in ds]
+    USED.write_text(json.dumps(dict(sorted(used.items())[-10:]), indent=1) + "\n")
     print(json.dumps({"theme": theme, "duration": dur, "date": date, "hook": head, "deals": [[l, d["name"], d["now"], d["was"], d["store"]] for l, d in ds]}, indent=1))
 
 
