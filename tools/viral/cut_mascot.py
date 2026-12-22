@@ -38,9 +38,15 @@ def main(src, dst):
         lay = full.copy(); lay[~m, 3] = 0
         n, lab, st, _ = cv2.connectedComponentsWithStats((lay[:, :, 3] > 40).astype(np.uint8))      # drop slivers of the ball's outline
         small = [i for i in range(1, n) if st[i, 4] < 6000]; lay[np.isin(lab, small), 3] = 0
+        if k != "body":                                                                            # and whiskers still attached to a limb
+            solid = cv2.morphologyEx((lay[:, :, 3] > 40).astype(np.uint8), cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+            lay[cv2.dilate(solid, np.ones((5, 5), np.uint8)) == 0, 3] = 0
+        else:                                                                                      # redraw the outline where limbs covered it
+            d = np.hypot(xx - CX, yy - CY); ring = np.clip(np.minimum(d - (R - 9), R + 5 - d), 0, 1) * (joint & (yy > 455))
+            lay[:, :, :3] = (lay[:, :, :3] * (1 - ring[:, :, None])).astype(np.uint8); lay[:, :, 3] = np.maximum(lay[:, :, 3], (ring * 255).astype(np.uint8)); full_body = lay.copy()
         save(k, lay)
     # flat face: take the grin and brows off the ball and lay dimples back over the gap; the new mouth is drawn in rig.py
-    body = full.copy(); body[~masks["body"], 3] = 0; rgb = body[:, :, :3].copy()
+    body = full_body; rgb = body[:, :, :3].copy()
     hole = np.zeros(img.shape[:2], np.uint8)
     cv2.fillPoly(hole, [np.int32([(440, 424), (500, 418), (600, 490), (690, 508), (784, 508), (784, 540), (760, 560), (736, 640), (684, 670), (606, 662), (530, 616), (484, 540), (468, 464), (440, 460)])], 255)
     cv2.rectangle(hole, (540, 256), (622, 306), 255, -1); cv2.rectangle(hole, (688, 276), (768, 336), 255, -1)
@@ -55,7 +61,7 @@ def main(src, dst):
         d = cv2.resize(dim, None, fx=s, fy=s); k = cv2.GaussianBlur(cv2.resize(dm, None, fx=s, fy=s), (0, 0), 4)[:, :, None] / 255.0
         y0, x0 = y - d.shape[0] // 2, x - d.shape[1] // 2; r = rgb[y0:y0 + d.shape[0], x0:x0 + d.shape[1]]
         r[:] = (d * k + r * (1 - k)).astype(np.uint8)
-    k = cv2.GaussianBlur(eyes, (0, 0), 1)[:, :, None] / 255.0; rgb = (img * k + rgb * (1 - k)).astype(np.uint8)
+    k = cv2.GaussianBlur(eyes, (0, 0), 1)[:, :, None] / 255.0; rgb = (body[:, :, :3] * k + rgb * (1 - k)).astype(np.uint8)
     save("body_blank", np.dstack([rgb, body[:, :, 3]]))
 
 
