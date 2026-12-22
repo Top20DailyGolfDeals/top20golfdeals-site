@@ -105,6 +105,7 @@ def page(path, title, desc, body, ld, og_type='website'):
 <p><strong>Affiliate Disclosure:</strong> Top 20 Daily Golf Deals earns a commission when you buy through some links on this site, at no extra cost to you. Prices change quickly; confirm the price on the store's site before you buy.</p>
 <p>{links}<a href="/{GUIDE}/">2027 Driver Guide</a></p>
 <p><a href="/disclosure.html">Affiliate Disclosure</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/contact.html">Contact</a></p>
+<p>Follow: <a href="https://www.instagram.com/top20golfdeals/" rel="me">Instagram</a> · <a href="https://www.facebook.com/1507805582419521" rel="me">Facebook</a> · <a href="https://www.tiktok.com/@top_20_daily_golf_deals" rel="me">TikTok</a> · <a href="https://www.youtube.com/channel/UCne0QcZ0YoYdf2-5wS_TyYQ" rel="me">YouTube</a> · <a href="https://x.com/Top20GolfDeals" rel="me">X</a></p>
 <p>© {datetime.date.today().year} {E(owner())}. All rights reserved.</p>
 </div></footer>
 <script data-goatcounter="https://top20golfdeals.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -239,7 +240,14 @@ def guide(data, log):
 
 def home(data):
     f = ROOT / 'index.html'; t = f.read_text(); today = data['date']
-    items = ''.join(card(i, d, '', 'div') for i, d in enumerate(data['lists'].get('clubs', [])[:20], 1))
+    # Homepage's main list = Top 20 overall: biggest % off across all six lists (same rule as index.html's script)
+    seen, pool = set(), []
+    for k, c in CATS.items():
+        for d in data['lists'].get(k, []):
+            if off(d) > 0 and d['url'] not in seen:
+                seen.add(d['url']); pool.append(dict(d, type=c['label']))
+    pool.sort(key=lambda d: -(1 - d['now'] / d['was']))
+    items = ''.join(card(i, d, '', 'div') for i, d in enumerate(pool[:20], 1))
     t, n = re.subn(r'(<ol class="list" id="list">).*?(</ol>)', lambda m: m[1] + items + m[2], t, count=1, flags=re.S)
     assert n == 1, 'index.html: list container not found'
     links = ''.join(f'<li><a href="/{c["slug"]}/">{c["short"]} Deals</a></li>' for c in CATS.values()) + f'<li><a href="/{GUIDE}/">2027 Drivers: Buy Now or Wait?</a></li>'
