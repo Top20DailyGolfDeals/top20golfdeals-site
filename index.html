@@ -244,6 +244,8 @@ const $=id=>document.getElementById(id);
 const showStores=l=>$('storelist').innerHTML=l.map(s=>`<li>${esc(s)}</li>`).join('');showStores(stores);
 fetch('data/sources.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{const l=j.sources.filter(x=>x.status==='ready').map(x=>x.store).sort((a,b)=>a.localeCompare(b));if(l.length)showStores(l)}).catch(()=>{});
 $('yr').textContent=new Date().getFullYear();
+// DJ (12/22/2026): Hi-Vis wears a Santa cap through 11:59 PM ET on 12/25.
+(()=>{const et=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}).slice(5);const m=document.querySelector('.hero .mascot');if(m&&et>='12-22'&&et<='12-25'){const i=new Image();i.onload=()=>{m.src=i.src};i.src='img/mascot-santa.png?v=1'}})();
 const LISTS=[['top','Top 20 Overall','Today\'s Top 20 Golf Deals, All Categories'],['clubs','Clubs','Top 20 Golf Clubs'],['apparel','Clothing','Top 20 Golf Clothing & Accessories'],['shoes','Shoes','Top 20 Golf Shoes'],['accessories','Accessories','Top 20 Golf Accessories'],['bags','Bags','Top 20 Golf Bags'],['carts','Carts','Top 20 Golf Carts']];
 const SMALL=new Set(['a','an','the','of','and','or','but','by','on','in','to','for','at','with','as','nor']);
 const tc=t=>String(t).split(' ').map((w,i)=>i&&SMALL.has(w.toLowerCase())?w.toLowerCase():w.charAt(0).toUpperCase()+w.slice(1)).join(' ');

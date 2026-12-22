@@ -89,7 +89,11 @@ def render(deals_path, out_dir):
     date = list_date(data)
     total = sum(len(v) for v in data.get("lists", {}).values())
     logo = "data:image/png;base64," + b64(ROOT / "img/top20-logo.png")
-    hivis = "data:image/png;base64," + b64(ROOT / "img/mascot.png")  # Hi-Vis, DJ's mascot
+    # Hi-Vis, DJ's mascot. DJ (12/22/2026): Santa cap on lists dated 12/23-12/25 each year.
+    santa = ROOT / "img/mascot-santa.png"
+    md = str(data.get("date", ""))[5:10]
+    hv = santa if ("12-22" <= md <= "12-25" and santa.exists()) else ROOT / "img/mascot.png"
+    hivis = "data:image/png;base64," + b64(hv)
     theme = daily_theme.theme_for(data)
     bg = b64(daily_theme.scene_jpeg(theme))
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
