@@ -61,7 +61,7 @@ def build(path, out, photos, post=None):
                    + "".join(f'<div class="o" id="o{i}{k}"><b>{"ABC"[k]}</b>{money(v)}</div>' for k, v in enumerate(opts))
                    + f'<div class="bar"><i id="b{i}"></i></div><div class="off" id="f{i}">{off}% Off<small>at {html.escape(d["store"])}</small></div></div>')
     css = """.r,#end{position:absolute;inset:0;opacity:0;text-align:center}.h{position:absolute;left:0;right:0;top:170px;text-align:center;font:900 100px/1 A;color:#ffd84a}
-.n{position:absolute;left:0;right:0;top:272px;font:700 40px A}.ic{position:absolute;left:190px;top:350px;width:700px;height:440px;background:#fff;border:8px solid #121212;border-radius:36px;display:flex;align-items:center;justify-content:center}.ic img{max-width:630px;max-height:390px}
+.n{position:absolute;left:0;right:0;top:272px;font:700 40px A}.ic{position:absolute;left:190px;top:350px;width:700px;height:440px;background:#fff;border:8px solid #121212;border-radius:36px;display:flex;align-items:center;justify-content:center;overflow:hidden}.ic img{max-width:100%;max-height:100%}
 .nm{position:absolute;left:70px;right:70px;top:810px;height:130px;display:flex;align-items:center;justify-content:center;font:800 58px/1.08 A}.was{position:absolute;left:0;right:0;top:952px;font:600 50px A}
 .o{position:absolute;left:150px;width:780px;height:130px;border-radius:26px;background:#fff;color:#121212;font:900 72px/130px A;border:8px solid #121212;line-height:114px}.o b{position:absolute;left:34px;color:#8b9590}
 .bar{position:absolute;left:150px;width:780px;top:1512px;height:22px;border-radius:11px;background:rgba(0,0,0,.3);overflow:hidden}.bar i{display:block;height:100%;background:#ffd84a}
