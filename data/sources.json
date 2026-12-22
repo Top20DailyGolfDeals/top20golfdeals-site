@@ -483,6 +483,14 @@
     ]
    },
    "note": "Nitron sale price is for the prior-generation Black/Red color only; name the color. The Nitron sale price is for the prior-generation Black/Red color only. The T-720 travel cover belongs under bags."
+  },
+  {
+   "store": "Pinemeadow Golf",
+   "status": "rejected",
+   "added": "2026-12-22",
+   "found_by": "affiliate thread (CJ approval)",
+   "pages": {},
+   "note": "Affiliate approved on CJ (template in affiliate.json), but pinemeadowgolf.com answers 403 to automated reading (12/22/2026). Don't work around it. Recheck only if the store or CJ offers a product feed."
   }
  ]
 }
