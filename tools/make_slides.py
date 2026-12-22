@@ -68,6 +68,12 @@ body{{width:1080px;height:1350px;font-family:I,sans-serif;color:#13201a;backgrou
 .foot{{position:absolute;left:0;right:0;bottom:0;background:{dk};color:#fff;padding:22px 56px;display:flex;justify-content:space-between;font:600 25px I}}
 .cover{{height:1350px;background:linear-gradient(180deg,{dk}40,{dk}ee 58%),url(data:image/jpeg;base64,{bg}) center/cover;color:#fff;padding:90px 70px;display:flex;flex-direction:column;align-items:center;text-align:center}}
 .cover img{{width:400px;height:400px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.5))}}
+.hero{{position:relative;width:640px;height:400px}}
+.hero img.lg{{position:absolute;left:0;top:0;width:400px;height:400px}}
+.hero img.hv{{position:absolute;right:-10px;bottom:-14px;width:250px;height:auto}}
+.hero .bub{{position:absolute;right:-30px;top:40px;background:#fff;color:{dk};font:800 30px A;border-radius:22px;padding:12px 20px;box-shadow:0 8px 22px rgba(0,0,0,.35)}}
+.hero .bub:after{{content:'';position:absolute;left:46px;bottom:-16px;border:10px solid transparent;border-top:16px solid #fff}}
+.top .hv{{width:auto;height:150px;margin:-20px -16px -30px auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}}
 .cover h1{{font:800 86px/1.02 A;margin:46px 0 18px;color:{ac};text-shadow:0 4px 18px rgba(0,0,0,.45)}}
 .cover .date{{font:800 64px A;letter-spacing:1px;color:{ac};background:rgba(0,0,0,.28);border:3px solid rgba(255,255,255,.7);border-radius:18px;padding:8px 30px;margin:0 0 22px}}
 .cover p{{font:500 36px/1.35 I;max-width:880px;opacity:.95}}
@@ -83,12 +89,13 @@ def render(deals_path, out_dir):
     date = list_date(data)
     total = sum(len(v) for v in data.get("lists", {}).values())
     logo = "data:image/png;base64," + b64(ROOT / "img/top20-logo.png")
+    hivis = "data:image/png;base64," + b64(ROOT / "img/mascot.png")  # Hi-Vis, DJ's mascot
     theme = daily_theme.theme_for(data)
     bg = b64(daily_theme.scene_jpeg(theme))
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     slides = []
     chips = "".join(f"<li>{html.escape(t)}</li>" for _, t in LISTS)
-    slides.append(("01-cover.png", f"""<div class="cover"><img src="{logo}" alt="">
+    slides.append(("01-cover.png", f"""<div class="cover"><div class="hero"><img class="lg" src="{logo}" alt=""><img class="hv" src="{hivis}" alt=""><div class="bub">Hi-Vis here!</div></div>
 <h1>Today's Top Golf Deals</h1><div class="date">{html.escape(date)}</div><p>The top 5 from each of our six lists. Swipe through.</p>
 <ul>{chips}</ul><div class="cta">Link in Bio for All Today's Deals</div><p style="font-size:28px;margin-top:14px">{SITE}</p><p style="font-size:24px;margin-top:18px;opacity:.8">#ad · We may earn a commission from links.</p></div>"""))
     for i, (key, title) in enumerate(LISTS, start=2):
@@ -99,7 +106,7 @@ def render(deals_path, out_dir):
                      f'<div class="pr"><b>{money(d["now"])}</b>' + (f'<s>{money(d["was"])}</s>' if d.get("was") else "") +
                      (f'<span class="off">{off}% Off</span>' if off > 0 else "") +
                      f'</div><div class="st">{html.escape(d["store"])}' + (f' · {html.escape(tc(d["type"]))}' if d.get("type") else "") + '</div></div>')
-        body = (f'<div class="top"><img src="{logo}" alt=""><div><small>Top 5 of Today\'s Top 20</small><h1>{html.escape(title)}</h1></div></div>'
+        body = (f'<div class="top"><img src="{logo}" alt=""><div><small>Top 5 of Today\'s Top 20</small><h1>{html.escape(title)}</h1></div><img class="hv" src="{hivis}" alt=""></div>'
                 f'<div class="rows">{rows}</div><div class="foot"><span>Link in Bio for All Today&#39;s Deals</span><span>#ad · {html.escape(date)}</span></div>')
         slides.append((f"{i:02d}-{key}.png", body))
     with sync_playwright() as p:
