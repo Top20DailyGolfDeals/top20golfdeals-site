@@ -1,0 +1,397 @@
+{
+ "note": "Sale pages the 6:17 AM job reads with WebFetch. Ask each for brand + product name, one sale price, one original price, absolute product URL. Skip price ranges, used items, 'see price in cart'. status: ready = read daily; watch = retry weekly, don't count on it. Budget: WebFetch allows about 100 pages an hour. Read one sale page per store first (best stores first: Worldwide Golf Shops, PGA TOUR Superstore, Carl's Golfland, Puetz Golf, Golfio, TGW, Golf Galaxy), then the rest, then open product pages only for deals likely to make a top 20, to confirm price and stock. Stock moves fast; drop a deal whose product page no longer shows the sale price.",
+ "updated": "2026-12-22",
+ "sources": [
+  {
+   "store": "PGA TOUR Superstore",
+   "status": "ready",
+   "pages": {
+    "clubs": [
+     "https://www.pgatoursuperstore.com/golf-deals/clubs/"
+    ],
+    "apparel": [
+     "https://www.pgatoursuperstore.com/golf-deals/apparel/"
+    ],
+    "accessories": [
+     "https://www.pgatoursuperstore.com/golf-deals/golf-balls/",
+     "https://www.pgatoursuperstore.com/golf-deals/accessories/"
+    ],
+    "shoes": [
+     "https://www.pgatoursuperstore.com/golf-deals/shoes/"
+    ]
+   }
+  },
+  {
+   "store": "Worldwide Golf Shops",
+   "status": "ready",
+   "pages": {
+    "clubs": [
+     "https://www.worldwidegolfshops.com/sale/golf-clubs",
+     "https://www.worldwidegolfshops.com/sale/golf-clubs/putters",
+     "https://www.worldwidegolfshops.com/sale/golf-clubs/irons"
+    ],
+    "apparel": [
+     "https://www.worldwidegolfshops.com/sale/golf-apparel"
+    ],
+    "shoes": [
+     "https://www.worldwidegolfshops.com/sale/golf-shoes"
+    ],
+    "bags": [
+     "https://www.worldwidegolfshops.com/sale/golf-bags"
+    ],
+    "accessories": [
+     "https://www.worldwidegolfshops.com/sale/golf-gloves",
+     "https://www.worldwidegolfshops.com/sale/accessories"
+    ]
+   }
+  },
+  {
+   "store": "TGW",
+   "status": "ready",
+   "added": "2026-12-22",
+   "pages": {
+    "clubs": [
+     "https://www.tgw.com/l/golf-clubs/on-sale/-/ZD0xMDUmc249NjE5Ng=="
+    ],
+    "shoes": [
+     "https://www.tgw.com/l/on-sale/-/ZD0xMDgmc249NjE5Ng=="
+    ],
+    "apparel": [
+     "https://www.tgw.com/l/apparel/on-sale/mens/shirts/-/ZD0xMDEmYz0xMDEwNCZzPTEwMTA0MDcmc249NjE5Ng=="
+    ],
+    "bags": [
+     "https://www.tgw.com/l/bags/on-sale/womens-golf-bags/-/ZD0xMDImYz0xMTAwMiZzbj02MTk2"
+    ]
+   },
+   "note": "Find more TGW on-sale category pages (bags, accessories, carts) with WebSearch site:tgw.com on-sale."
+  },
+  {
+   "store": "Golf Galaxy",
+   "status": "ready",
+   "added": "2026-12-22",
+   "pages": {
+    "mixed": [
+     "https://www.golfgalaxy.com/c/our-top-deals",
+     "https://www.golfgalaxy.com/f/shop-clearance-golf-shoes-golf-clubs-and-apparel"
+    ]
+   },
+   "note": "Same company as DICK'S; Dick's own pages need JavaScript, so use Golf Galaxy. Many clearance items show price ranges (skip those). Sort mixed pages into the six lists by product type."
+  },
+  {
+   "store": "Carl's Golfland",
+   "status": "ready",
+   "added": "2026-12-22",
+   "pages": {
+    "clubs": [
+     "https://www.carlsgolfland.com/golf-clubs/clearance?mode=list"
+    ],
+    "mixed": [
+     "https://carlsgolfland.com/clearance"
+    ]
+   },
+   "note": "Skip 'Add to Cart for Price' items."
+  },
+  {
+   "store": "Golfio",
+   "status": "ready",
+   "added": "2026-12-22",
+   "pages": {
+    "mixed": [
+     "https://www.golfio.com/collections/clearance-items"
+    ]
+   }
+  },
+  {
+   "store": "Golf Discount",
+   "status": "ready",
+   "added": "2026-12-22",
+   "pages": {
+    "mixed": [
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=1",
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=2",
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=3",
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=4",
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=5",
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=6",
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=7",
+     "https://www.golfdiscount.com/collections/closeouts/products.json?limit=4&page=8"
+    ]
+   },
+   "note": "Shopify JSON, read in small pages (bigger pages get cut off). For each product use the lowest-priced variant: sale = price, original = compare_at_price, URL = https://www.golfdiscount.com/products/<handle>. The HTML page swaps its labels and has no links, so don't use it."
+  },
+  {
+   "store": "MotoGolf",
+   "status": "ready",
+   "pages": {
+    "carts": [
+     "https://www.motogolf.com/collections/best-sellers"
+    ]
+   }
+  },
+  {
+   "store": "Great Golf Deals",
+   "status": "ready",
+   "pages": {
+    "carts": [
+     "https://www.greatgolfdeals.com/handcarts.html"
+    ]
+   }
+  },
+  {
+   "store": "WOSPORTS",
+   "status": "ready",
+   "affiliate": true,
+   "pages": {
+    "accessories": [
+     "https://wosports.com/collections/sales"
+    ]
+   }
+  },
+  {
+   "store": "GlobalGolf",
+   "status": "rejected",
+   "added": "2026-12-22",
+   "pages": {
+    "clubs": [
+     "https://www.globalgolf.com/sale/clubs/"
+    ]
+   },
+   "note": "Blocks automated reading (403 even on robots.txt, 12/22). Don't work around it. Use an affiliate product feed if DJ joins its program."
+  },
+  {
+   "store": "Maple Hill Golf",
+   "status": "watch",
+   "added": "2026-12-22",
+   "pages": {
+    "mixed": [
+     "https://maplehillgolf.com/closeouts/",
+     "https://maplehillgolf.com/featured-deals/"
+    ]
+   },
+   "note": "robots.txt allows the sale pages. A real browser loads the pages, but no products showed on 12/22 (closeout lists empty or loaded from a third-party host). Retry weekly."
+  },
+  {
+   "store": "GolfWorks (Maltby)",
+   "status": "watch",
+   "added": "2026-12-22",
+   "pages": {
+    "clubs": [
+     "https://www.golfworks.com/deals/club-deals/"
+    ]
+   },
+   "note": "Deals page shows only one price, no original, on 12/22."
+  },
+  {
+   "store": "DICK'S Sporting Goods",
+   "status": "rejected",
+   "added": "2026-12-22",
+   "pages": {
+    "mixed": [
+     "https://www.dickssportinggoods.com/c/shop-golf-deals"
+    ]
+   },
+   "note": "Blocks automated browsers (403, 12/22). Don't work around it. Golf Galaxy covers most of its golf deals; an affiliate feed is the proper source."
+  },
+  {
+   "store": "Puetz Golf",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "shoes": [
+     "https://www.puetzgolf.com/closeout/sale-golf-shoes"
+    ],
+    "apparel": [
+     "https://www.puetzgolf.com/closeout/sale-apparel/sale-mens/sale-polos-shirts"
+    ],
+    "bags": [
+     "https://www.puetzgolf.com/closeout/sale-golf-bags"
+    ],
+    "clubs": [
+     "https://www.puetzgolf.com/closeout/sale-clubs"
+    ],
+    "accessories": [
+     "https://www.puetzgolf.com/closeout/sale-accessories"
+    ],
+    "carts": [
+     "https://www.puetzgolf.com/closeout/sale-carts"
+    ]
+   },
+   "note": "Skip any item that shows only one price. 228 items; page 1 read. Skip single irons. Skip any item that shows only one price. Also lists two electric carts; file those under carts. Skip any item that shows only one price. Same reader also lists /closeout/sale-clubs, sale-golf-bags, sale-carts, sale-accessories and sale-golf-balls; those are being checked. Skip any item that shows only one price. The MGI carts show no regular price."
+  },
+  {
+   "store": "Golf4Her",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "shoes": [
+     "https://golf4her.com/collections/sale-shoes"
+    ]
+   },
+   "note": "Women's shoes, often one size left. Say the size limit or skip."
+  },
+  {
+   "store": "Saint Bernard",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "apparel": [
+     "https://www.saintbernard.com/collections/mens-polos-sale?page=2"
+    ]
+   },
+   "note": "Golf polos only; it is a general clothing store. General clothing store. Keep only golf polos; the product page breadcrumb shows Golf > Polos."
+  },
+  {
+   "store": "FootJoy",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "shoes": [
+     "https://www.footjoy.com/shoes/sale/"
+    ]
+   },
+   "note": "The reader returns only a few of the 37 shoes. Discounts are 20-35%."
+  },
+  {
+   "store": "Motocaddy USA",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "mixed": [
+     "https://www.motocaddy.us/outlet"
+    ]
+   },
+   "note": "Skip items marked pre-order. Skip every item marked pre-order. MSRP is the regular price."
+  },
+  {
+   "store": "Fairway Jockey",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "clubs": [
+     "https://fairwayjockey.com/collections/fairway-jockey-warehouse-sale?page=1"
+    ]
+   },
+   "note": "Custom builds; the page also has shafts and balls. Read the product page before listing: some heads are down to one or two lofts."
+  },
+  {
+   "store": "Pins & Aces",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "accessories": [
+     "https://pinsandaces.com/collections/headcovers?page=4",
+     "https://pinsandaces.com/collections/bundle-headcovers?page=8"
+    ]
+   },
+   "note": "Most items are only 10% off; keep the 35%+ ones. Read the product page for stock."
+  },
+  {
+   "store": "Rain or Shine Golf",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "accessories": [
+     "https://rainorshinegolf.com/collections/sale"
+    ]
+   },
+   "note": "Use nets and mats only. Launch monitor regular prices are not confirmed, and bundle regular prices are a sum of parts."
+  },
+  {
+   "store": "ECCO US",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "shoes": [
+     "https://us.ecco.com/sale/men/golf-shoes"
+    ]
+   },
+   "note": "Pages show no stock or sizes and copies can be hours old: confirm the price on the product page. Stock and sizes are not shown to the reader, and the copy can be hours old. Confirm the price on the product page."
+  },
+  {
+   "store": "Alphard Golf",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "carts": [
+     "https://alphardgolf.com/collections/frontpage"
+    ]
+   },
+   "note": "Club Booster V2Pro is a motor kit for an existing push cart; label it that way. Alphard carts also appear at Puetz and Big Horn: list each once, at the lowest price. Sold Out labels come just before the item they describe. V2Pro is a motor kit for an existing push cart, not a cart."
+  },
+  {
+   "store": "Sunday Golf",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "bags": [
+     "https://sundaygolf.com/collections/mothers-day-sale"
+    ]
+   },
+   "note": "The address says mothers-day but it is the current sale. Skip items showing NOTIFY ME instead of LEARN MORE."
+  },
+  {
+   "store": "Ghost Golf",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "mixed": [
+     "https://ghostgolf.com/collections/sale-collection"
+    ]
+   },
+   "note": "Two prices per item, regular shown first. Skip Sold out items. Some clothing is final sale."
+  },
+  {
+   "store": "Big Horn Golfer",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "carts": [
+     "https://bighorngolfer.com/collections/electric-golf-caddy"
+    ],
+    "mixed": [
+     "https://bighorngolfer.com/collections/holiday-sale"
+    ]
+   },
+   "note": "Skip bundles. Alphard V2 items list the lower price first. Skip simulator screens and items showing one price."
+  },
+  {
+   "store": "PlayBetter",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "accessories": [
+     "https://www.playbetter.com/collections/golf-rangefinders?page=2"
+    ]
+   },
+   "note": "Use the rangefinders page only; its golf-deals page has no product links. Use this page, not /collections/golf-deals, which returns no product links."
+  },
+  {
+   "store": "Stitch Golf",
+   "status": "rejected",
+   "added": "2026-12-22",
+   "pages": {},
+   "note": "Crossed-out prices are its own estimate of other stores' prices, not a regular price. Don't use."
+  },
+  {
+   "store": "Tour Edge",
+   "status": "watch",
+   "added": "2026-12-22",
+   "pages": {},
+   "note": "Deepest deals sold out on product pages (12/22)."
+  }
+ ]
+}
