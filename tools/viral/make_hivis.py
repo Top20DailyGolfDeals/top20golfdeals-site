@@ -84,7 +84,7 @@ def build(path, out, theme=None, post=None):
 .card.top{background:#ffd84a}.lab{background:#0f3b2a;color:#fff;font:800 46px A;white-space:nowrap;padding:16px 36px;border-radius:0 0 26px 26px}.off{font:900 150px/1 A;color:#c8372d;white-space:nowrap}.nm{font:800 54px/1.1 A}
 .pr b{font:900 100px/1 A}.pr s{font:600 56px A;color:#6a6a62;margin-left:26px}.card.top .pr s{color:#5b4a00}.st{font:700 42px A;color:#33423a}
 .bub{position:absolute;background:#fff;color:#121212;border:8px solid #121212;border-radius:34px;padding:22px 34px;font:900 58px/1.12 A;text-align:center;left:560px;top:1130px;opacity:0;transform-origin:0 80%}
-.bub:after{content:"";position:absolute;left:-38px;bottom:34px;border:20px solid transparent;border-right-color:#121212}.bub.q{left:625px;top:1340px}
+.bub:after{content:"";position:absolute;left:-38px;bottom:34px;border:20px solid transparent;border-right-color:#121212}.bub.q{left:625px;top:1340px;max-width:420px}
 .foot{position:absolute;left:0;right:0;bottom:52px;text-align:center;font:700 30px A;color:#fff;text-shadow:0 0 6px #0f3b2a,0 0 6px #0f3b2a}#end{position:absolute;inset:0;background:#0f3b2a;text-align:center;opacity:0}"""
     js = f"""const H={json.dumps(hits)},E={end},N={n},FX=360,FY=1715,S=.85,OX=FX+65*S,OY=FY+45*S,NS='http://www.w3.org/2000/svg';
 let rs=7;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;

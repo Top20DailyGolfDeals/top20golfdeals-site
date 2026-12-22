@@ -68,7 +68,7 @@ def build(path, out, photos, post=None):
 .off{position:absolute;left:0;right:0;top:1500px;font:900 84px/1 A;color:#ffd84a;opacity:0}.off small{display:block;font:600 38px A;color:#fff;margin-top:8px}
 .foot{position:absolute;left:0;right:0;bottom:52px;text-align:center;font:600 30px A;color:rgba(255,255,255,.9)}#end{background:#0f3b2a}""" + "".join(f'.o:nth-of-type(n)#o{i}{k}{{top:{1040 + k * 152}px}}' for i in range(n) for k in range(3))
     end = (f'<div id="end"><img src="{kit.LOGO()}" style="width:360px;margin-top:390px"><div style="font:900 118px/1 A;margin-top:46px">How many<br>did you get?</div>'
-           '<div style="font:700 52px A;margin-top:36px;color:#ffd84a">Comment your score</div>'
+           '<div style="font:700 52px A;margin-top:36px;color:#ffd84a">Which one fooled you?</div>'
            '<div style="display:inline-block;margin-top:44px;background:#db5538;border-radius:22px;padding:22px 34px;font:800 48px A">Link in Bio for All Today\'s Deals</div></div>')
     foot = f'<div class="foot" id="foot">Prices listed {date}; check the store. top20dailygolfdeals.com &nbsp;#ad</div>'
     js = f"""const N={n},R={ROUND},V={REVEAL},G={json.dumps(meta)};function draw(t){{const k=Math.min(N-1,Math.floor(t/R)),u=t-k*R,fin=t>=N*R;
