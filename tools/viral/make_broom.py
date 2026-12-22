@@ -79,23 +79,22 @@ svg{{position:absolute;inset:0}}
 .cap.y{{color:#ffd84a}}
 #end{{position:absolute;inset:0;opacity:0;text-align:center;color:#fff;background:#0f3b2a}}
 </style></head><body>
-<svg viewBox="0 0 1080 1920" width="1080" height="1920"><defs><clipPath id="win"><rect x="98" y="628" width="274" height="304"/></clipPath></defs>
+<svg viewBox="0 0 1080 1920" width="1080" height="1920"><defs>{rig.art()}<clipPath id="win"><rect x="98" y="628" width="274" height="304"/></clipPath></defs>
 <g id="cam">{room()}
  <ellipse id="shadow" cx="400" cy="1642" rx="170" ry="24" fill="#000" opacity=".28"/>
  <g id="orn"><circle r="26" fill="#ffd84a" {INK}/><circle cx="-7" cy="-9" r="6" fill="#fff"/><rect x="-8" y="-36" width="16" height="12" fill="#cfcfcf" {INK}/></g>
- <g id="man">{rig.legs()}<g id="larm">{rig.left_arm()}</g>
-  <g id="head">{rig.ball()}<g id="happy">{rig.face("happy")}</g><g id="flat">{rig.face("flat")}</g>{rig.cap()}</g>
-  <g id="armG">{rig.right_arm(gift())}</g><g id="armB">{rig.right_arm(broom())}</g></g>
+ <g id="man">{rig.legs()}<g id="larm">{rig.left_arm()}</g><g id="armG">{rig.right_arm(gift())}</g><g id="armB">{rig.right_arm(broom())}</g>
+  <g id="head"><g id="happy">{rig.body("happy")}</g><g id="flat">{rig.body("flat")}</g></g><g id="armF">{rig.right_arm(broom())}</g></g>
  <g id="bits"></g>
 </g>
 <rect id="dark" width="1080" height="1920" fill="#05070d" opacity="0"/>
-<g id="eyes" opacity="0"><ellipse cx="-34" cy="0" rx="36" ry="48" fill="#fff"/><ellipse cx="70" cy="0" rx="36" ry="48" fill="#fff"/><circle cx="-20" cy="6" r="15" fill="#121212"/><circle cx="84" cy="6" r="15" fill="#121212"/></g>
+<g id="eyes" opacity="0"><ellipse cx="-42" cy="-6" rx="33" ry="42" fill="#fff"/><ellipse cx="33" cy="6" rx="33" ry="42" fill="#fff"/><circle cx="-34" cy="2" r="14" fill="#121212"/><circle cx="29" cy="14" r="14" fill="#121212"/></g>
 <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/></svg>
 <div class="cap" id="c0">They tried to hide my new driver.</div>
 <div class="cap" id="c1">I have no idea what this could be.</div>
 <div class="cap y" id="c2">Act surprised...</div>
-<div class="cap" id="c3" style="top:1390px">It's a broom.</div>
-<div class="cap" id="c4" style="top:1390px">"For the garage."</div>
+<div class="cap" id="c3">It's a broom.</div>
+<div class="cap" id="c4">"For the garage."</div>
 <div class="cap" id="c5">Fine.</div>
 <div class="cap y" id="c6" style="top:560px">Still striped it.</div>
 <div id="end"><img src="data:image/png;base64,{logo}" style="width:400px;margin-top:430px">
@@ -105,7 +104,7 @@ svg{{position:absolute;inset:0}}
 <script>
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>{{x=cl(x);return x*x*(3-2*x)}},
 back=x=>{{x=cl(x)-1;return 1+2.7*x*x*x+1.7*x*x}},mix=(a,b,p)=>a+(b-a)*p,op=(i,v)=>$(i).setAttribute('opacity',v),tf=(i,v)=>$(i).setAttribute('transform',v);
-const S=1,FX=335,FY=1640,NS='http://www.w3.org/2000/svg';
+const S=1,FX=410,FY=1640,NS='http://www.w3.org/2000/svg';
 let rs=7;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
 const bits=[...Array(46)].map((_,i)=>{{const e=document.createElementNS(NS,'path');e.setAttribute('d','M-22,-14 L20,-20 L26,12 L-16,20Z');
  e.setAttribute('fill',['#c8242b','#fff','#ffd84a'][i%3]);e.setAttribute('stroke','#121212');e.setAttribute('stroke-width',4);$('bits').append(e);
@@ -116,44 +115,44 @@ const caps=[['c0',-1,2.6],['c1',2.6,4.9],['c2',4.9,T.open],['c3',T.open+.35,T.ga
 function draw(t){{
  // right arm angle: negative = raised out to his side
  let a;
- if(t<2.6)a=-152+5*Math.sin(t*7);
- else if(t<4.9)a=-152+(ez((t-2.6)/.35))*(60+34*Math.sin((t-2.95)*5.2)*cl((t-2.95)*3));
- else if(t<T.open)a=mix(-92,-150,ez((t-4.9)/.3))+Math.sin(t*62)*5*cl((t-5.1)/1.2);
- else if(t<T.set)a=-150;
- else if(t<T.hit-.55)a=mix(-150,-44,ez((t-T.set)/.5));
+ if(t<2.6)a=-128+5*Math.sin(t*7);
+ else if(t<4.9)a=-128+(ez((t-2.6)/.35))*(12+14*Math.sin((t-2.95)*5.2)*cl((t-2.95)*3));
+ else if(t<T.open)a=mix(-116,-126,ez((t-4.9)/.3))+Math.sin(t*62)*5*cl((t-5.1)/1.2);
+ else if(t<T.set)a=-126;
+ else if(t<T.hit-.55)a=mix(-126,-44,ez((t-T.set)/.5));
  else if(t<T.hit-.12)a=mix(-44,60,ez((t-T.hit+.55)/.4));
  else if(t<T.hit)a=mix(60,-44,Math.pow((t-T.hit+.12)/.12,1.5));
- else a=mix(-44,-168,ez((t-T.hit)/.22));
- const opened=t>=T.open;op('armG',opened?0:1);op('armB',opened?1:0);
- $('armG').setAttribute('transform',`translate({sr[0]},{sr[1]}) rotate(${{a}})`);$('armB').setAttribute('transform',`translate({sr[0]},{sr[1]}) rotate(${{a}})`);
+ else a=mix(-44,-136,ez((t-T.hit)/.22));
+ const opened=t>=T.open;front=opened&&a>-40;op('armG',opened?0:1);op('armB',opened&&!front?1:0);op('armF',front?1:0);   // the backswing crosses in front of him
+ for(const i of['armG','armB','armF'])tf(i,`translate({sr[0]},{sr[1]}) rotate(${{a}})`);
  const sad=t>=T.face-.35;op('happy',sad?0:1);op('flat',sad?1:0);
  const hop=t<2.4?Math.abs(Math.sin(t*6))*26:0,shk=(t>5.1&&t<T.open)?Math.sin(t*75)*6*cl((t-5.1)/1.2):0;
  tf('man',`translate(${{FX+shk}},${{FY-hop}}) scale(${{S}})`);tf('shadow',`translate(${{FX-400}},0)`);
  tf('head',`rotate(${{sad?2.5*ez((t-T.face)/.6):2*Math.sin(t*6)}} 0 -180)`);
  tf('larm',`translate({sl[0]},{sl[1]}) rotate(${{t<2.4?12*Math.sin(t*12):{rig.L_DOWN}+(sad?0:10)}})`);
  // ornament used as a golf ball
- const ox=FX+(180+462*Math.sin(.768+.10))*S+60;
+ const ox=FX+530;
  op('orn',t>T.set+.1?1:0);
  if(t<T.hit){{const p=ez((t-T.set-.1)/.7);tf('orn',`translate(${{mix(1120,ox,p)}},${{FY-22}}) rotate(${{mix(500,0,p)}})`)}}
  else{{const u=(t-T.hit)/.32;tf('orn',`translate(${{ox+u*260}},${{FY-22-u*620}}) rotate(${{u*700}})`)}}
  // paper burst
- const bt=t-T.open,bx=FX+290*S,by=FY-760*S;
+ const bt=t-T.open,bx=FX+400*S,by=FY-740*S;
  bits.forEach(b=>{{b.e.setAttribute('opacity',bt>0&&bt<1.6?cl((1.6-bt)*3):0);if(bt>0)b.e.setAttribute('transform',`translate(${{bx+Math.cos(b.a)*b.v*bt}},${{by+Math.sin(b.a)*b.v*bt+900*bt*bt}}) rotate(${{b.r*bt}})`)}});
  snow.forEach(s=>{{s.e.setAttribute('cx',s.x+8*Math.sin(t+s.x));s.e.setAttribute('cy',628+(s.y+s.v*t)%304)}});
  document.querySelectorAll('.bulb').forEach((b,i)=>b.setAttribute('opacity',(Math.floor(t*2.2)+i)%2?1:.35));
  // camera
  const hx=FX+10,hy=FY-420*S;let z=1,cx=540,cy=960;
- if(t>4.9&&t<T.open){{const p=ez((t-4.9)/1.5);z=mix(1,1.22,p);cx=mix(540,470,p);cy=mix(960,1010,p)}}
+ if(t>4.9&&t<T.open){{const p=ez((t-4.9)/1.5);z=mix(1,1.22,p);cx=mix(540,590,p);cy=mix(960,1010,p)}}
  if(t>=T.open&&t<T.set){{const q=t<T.face?ez((t-T.open)/.12):1;z=mix(1.22,1,q);
-  if(t>T.face){{const p=ez((t-T.face)/.18);z=mix(1,1.55,p)+.07*(t-T.face);cx=mix(540,hx+60,p);cy=mix(960,hy+30,p)}}}}
- if(t>=T.set){{const p=ez((t-T.set)/.35);z=mix(1.76,1,p);cx=mix(hx+60,540,p);cy=mix(hy+30,960,p)}}
+  if(t>T.face){{const p=ez((t-T.face)/.18);z=mix(1,1.35,p)+.02*(t-T.face);cx=mix(540,hx+190,p);cy=mix(960,hy+30,p)}}}}
+ if(t>=T.set){{const p=ez((t-T.set)/.35);z=mix(1.41,1,p);cx=mix(hx+190,540,p);cy=mix(hy+30,960,p)}}
  let sx=0,sy=0;for(const h of[T.open,T.hit,T.dark-.1]){{const d=t-h;if(d>=0&&d<.3){{const k=(1-d/.3)*22;sx+=k*Math.sin(t*97);sy+=k*Math.cos(t*83)}}}}
  const m=540/z,n=960/z;cx=cl(cx,m,1080-m);cy=cl(cy,n,1920-n);
  tf('cam',`translate(${{540+sx}},${{960+sy}}) scale(${{z}}) translate(${{-cx}},${{-cy}})`);
  // lights out, two eyes blinking
  const dk=t>=T.dark;op('dark',dk?((t-T.dark<.09||(t-T.dark>.16&&t-T.dark<.24))?.35:1):0);
  op('eyes',dk&&t-T.dark>.3?1:0);
- const bl=[.55,.85,1.6].some(q=>Math.abs(t-T.dark-q)<.055)?.08:1;tf('eyes',`translate(${{FX}},${{FY-396}}) scale(1,${{bl}})`);
+ const bl=[.55,.85,1.6].some(q=>Math.abs(t-T.dark-q)<.055)?.08:1;tf('eyes',`translate(${{FX}},${{FY-503}}) scale(1,${{bl}})`);
  op('flash',Math.max(t>=T.open?1-(t-T.open)/.18:0,t>=T.hit?.6-(t-T.hit)/.15:0,0));
  for(const[i,s,e]of caps){{const on=t>=s&&t<e,p=s<0?1:back((t-s)/.22);$(i).style.opacity=on?1:0;$(i).style.transform=`scale(${{.6+.4*p}})`}}
  const ep=t-T.end;$('end').style.opacity=cl(ep/.12);$('end').style.transform=`scale(${{.92+.08*back(ep/.35)}})`;

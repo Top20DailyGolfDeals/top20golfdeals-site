@@ -23,7 +23,7 @@ def bubble(i, x, y, s, tail):
 def man(i, x, y, s):
     r = rig.SHOULDER_R
     return (f'<g id="m{i}" data-x="{x}" data-y="{y}" data-s="{s}">{rig.legs()}<g transform="translate({r[0]},{r[1]})">{rig.right_arm()}</g><g id="l{i}">{rig.left_arm()}</g>'
-            f'{rig.ball()}{rig.face("excited" if i == 4 else "happy")}{rig.cap()}</g>')
+            f'{rig.body("happy")}</g>')
 
 
 def build(out):
@@ -34,15 +34,15 @@ def build(out):
            f'<circle cx="-150" cy="62" r="46" fill="#26282b" {INK}/><circle cx="160" cy="62" r="46" fill="#26282b" {INK}/></g>')
     sign = f'<g transform="translate(160,1220)"><path d="M0,0 V-330" stroke="#121212" stroke-width="20"/><rect x="-90" y="-470" width="180" height="180" rx="22" fill="#1f5fd1" {INK}/><text text-anchor="middle" y="-326" font-family="A" font-weight="900" font-size="150" fill="#fff">P</text></g>'
     scenes = [
-        bg + flag(890, 1690, 1.0) + ball(745, 1700) + man(0, 345, 1700, .92) + bubble(0, 700, 800, 1.0, 180),
-        bg + flag(930, 1330, .62) + ball(720, 1700) + man(1, 345, 1700, .92) + bubble(1, 720, 800, .86, 180),
-        bg + flag(930, 1002, .28) + f'<path d="M-40,1560 C140,1450 700,1450 900,1560 C960,1700 860,1800 420,1800 C60,1800 -60,1700 -40,1560Z" fill="#efe1b5" stroke="#c9b67c" stroke-width="10"/>' + man(2, 330, 1790, .95)
-        + '<path d="M-60,1700 C120,1630 620,1630 860,1700 C900,1800 700,1830 420,1830 C100,1830 -80,1800 -60,1700Z" fill="#e6d49f" stroke="#c9b67c" stroke-width="10"/>' + ball(720, 1690) + bubble(2, 740, 820, .66, 150),
-        f'{sky}<g transform="translate(-120,170)">{inner(bh.trees_svg())}</g><rect y="1130" width="1080" height="790" fill="#6b7278"/><rect y="1118" width="1080" height="26" fill="#d5d9da" {INK}/>{lines}{car}{sign}' + man(3, 345, 1700, .92) + ball(720, 1700) + bubble(3, 880, 820, .42, 150),
+        bg + flag(890, 1690, 1.0) + ball(745, 1700) + man(0, 390, 1700, .86) + bubble(0, 700, 800, 1.0, 180),
+        bg + flag(930, 1330, .62) + ball(720, 1700) + man(1, 390, 1700, .86) + bubble(1, 720, 800, .86, 180),
+        bg + flag(930, 1002, .28) + f'<path d="M-40,1560 C140,1450 700,1450 900,1560 C960,1700 860,1800 420,1800 C60,1800 -60,1700 -40,1560Z" fill="#efe1b5" stroke="#c9b67c" stroke-width="10"/>' + man(2, 395, 1790, .88)
+        + '<path d="M-60,1700 C120,1630 620,1630 860,1700 C900,1800 700,1830 420,1830 C100,1830 -80,1800 -60,1700Z" fill="#e6d49f" stroke="#c9b67c" stroke-width="10"/>' + ball(800, 1690) + bubble(2, 650, 820, .66, 150),
+        f'{sky}<g transform="translate(-120,170)">{inner(bh.trees_svg())}</g><rect y="1130" width="1080" height="790" fill="#6b7278"/><rect y="1118" width="1080" height="26" fill="#d5d9da" {INK}/>{lines}{car}{sign}' + man(3, 390, 1700, .86) + ball(720, 1700) + bubble(3, 880, 820, .42, 150),
         f'<rect width="1080" height="1920" fill="#1b7a4a"/><g id="card"><rect x="150" y="560" width="780" height="620" rx="30" fill="#fffdf2" {INK}/><text x="540" y="680" text-anchor="middle" font-family="A" font-weight="800" font-size="70" fill="#1b3a27">Today\'s score</text>'
         '<path d="M210,720 H870" stroke="#1b3a27" stroke-width="6"/><text x="540" y="1060" text-anchor="middle" font-family="A" font-weight="900" font-size="360" fill="#c8372d">71</text></g>' + man(4, 540, 1860, .95)]
     caps = ["Golfing with the friend who says \"that's good\"", "12 feet", "In the bunker", "The parking lot", "Career best."]
-    html = '<svg class="full" viewBox="0 0 1080 1920" width="1080" height="1920">' + "".join(f'<g id="s{i}"><g id="z{i}">{s}</g></g>' for i, s in enumerate(scenes)) + '</svg>'
+    html = '<svg class="full" viewBox="0 0 1080 1920" width="1080" height="1920"><defs>' + rig.art() + '</defs>' + "".join(f'<g id="s{i}"><g id="z{i}">{s}</g></g>' for i, s in enumerate(scenes)) + '</svg>'
     html += "".join(f'<div class="cap ink" id="c{i}"{" style=font-size:84px" if i == 0 else ""}>{c}</div>' for i, c in enumerate(caps))
     html += '<div class="cap ink" id="d0" style="top:530px;font-size:84px;color:#ffd84a">2 feet</div>'
     html += (f'<div id="end"><img src="{kit.LOGO()}" style="width:380px;margin-top:420px"><div style="font:900 96px/1.04 A;margin-top:50px">We can\'t fix<br>your score.</div><div style="font:900 96px/1.04 A;margin-top:26px;color:#ffd84a">We can fix<br>what you pay.</div>'
