@@ -1,0 +1,113 @@
+{
+  "summary": {
+    "as_of": "2026-12-21T22:43:57-05:00",
+    "status": "no_sent_posts_yet",
+    "note": "Buffer account created 12/20/2026; list_posts(status=sent, last 14 days) returned 0 posts; get_aggregated_post_metrics for last 7 and 28 days returned postCount 0, reactions 0, comments 0 (metricsUpdatedAt null). 15 posts are scheduled for 12/22-12/23 (10:30 AM and 5:30 PM ET slots from other threads). Using defaults.",
+    "last_24h": {
+      "instagram": {
+        "posts": 0,
+        "views": 0,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      },
+      "facebook": {
+        "posts": 0,
+        "views": 0,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      },
+      "tiktok": {
+        "posts": 0,
+        "views": 0,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      },
+      "youtube": {
+        "posts": 0,
+        "views": 0,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      },
+      "x": {
+        "posts": 0,
+        "views": 0,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    "last_7d": {
+      "instagram": {
+        "posts": 0,
+        "views": 0,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      },
+      "facebook": {
+        "posts": 0,
+        "views": 0,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      },
+      "tiktok": {
+        "posts": 0,
+        "views": 0,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      },
+      "youtube": {
+        "posts": 0,
+        "views": 0,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      },
+      "x": {
+        "posts": 0,
+        "views": 0,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0
+      }
+    },
+    "aggregate_7d": {
+      "postCount": 0,
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0
+    },
+    "aggregate_28d": {
+      "postCount": 0,
+      "reactions": 0,
+      "comments": 0,
+      "engagementRate": 0
+    },
+    "best_post": null,
+    "worst_post": null,
+    "analysis": {
+      "carousel_vs_short": "insufficient data (0 posts)",
+      "best_times": "needs >=10 posts per format",
+      "top_openings": [],
+      "top_hashtag_sets": [],
+      "site_clicks": "report files not reachable"
+    }
+  },
+  "posts": []
+}
