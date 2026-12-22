@@ -914,15 +914,6 @@
   ],
   "carts": [
    {
-    "store": "MotoGolf",
-    "name": "Robera Pro AI Follow/Remote Electric Golf Caddy",
-    "type": "Electric",
-    "now": 1599.0,
-    "was": 2499.0,
-    "url": "https://motogolf.com/products/robera-pro-follow-remote-electric-golf-caddy",
-    "first_seen": "2026-12-20"
-   },
-   {
     "store": "NAVEE",
     "name": "NAVEE Birdie 3 Remote Electric Golf Push Cart",
     "type": "Electric",
