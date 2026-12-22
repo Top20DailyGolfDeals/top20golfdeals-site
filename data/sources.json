@@ -1,5 +1,5 @@
 {
- "note": "Sale pages the 6:17 AM job reads with WebFetch. Ask each for brand + product name, one sale price, one original price, absolute product URL. Skip price ranges, used items, 'see price in cart'. status: ready = read daily; watch = retry weekly, don't count on it. Budget: WebFetch allows about 100 pages an hour. Read one sale page per store first (best stores first: Worldwide Golf Shops, PGA TOUR Superstore, Carl's Golfland, Puetz Golf, Golfio, TGW, Golf Galaxy), then the rest, then open product pages only for deals likely to make a top 20, to confirm price and stock. Stock moves fast; drop a deal whose product page no longer shows the sale price.",
+ "note": "Sale pages the 6:17 AM job reads with WebFetch. Ask each for brand + product name, one sale price, one original price, absolute product URL. Skip price ranges, used items, 'see price in cart'. status: ready = read daily; watch = retry weekly, don't count on it. Budget: WebFetch allows about 100 pages an hour. Read one sale page per store first (best stores first: Worldwide Golf Shops, PGA TOUR Superstore, Carl's Golfland, Puetz Golf, Golfio, TGW, Golf Galaxy), then the rest, then open product pages only for deals likely to make a top 20, to confirm price and stock. Stock moves fast; drop a deal whose product page no longer shows the sale price. PRICE CHECK (12/22): a store's 'regular' price can be inflated (MotoGolf listed the Robera Pro at was $2,499 while its maker launched it at $1,999 and another store's regular price is $1,799). For any item over $300, check the regular price against the maker's site or another store; if the store's 'was' is more than 10% above both, use the highest regular price you can confirm elsewhere, or skip the item.",
  "updated": "2026-12-22",
  "sources": [
   {
@@ -126,7 +126,8 @@
     "carts": [
      "https://www.motogolf.com/collections/best-sellers"
     ]
-   }
+   },
+   "note": "Its compare-at prices on carts have run above the maker's price; check each cart's regular price elsewhere."
   },
   {
    "store": "Great Golf Deals",
