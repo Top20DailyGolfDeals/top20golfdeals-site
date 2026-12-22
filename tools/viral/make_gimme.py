@@ -1,4 +1,4 @@
-"""Skit: the friend who says "that's good" on every putt, never more than 10 feet out (DJ's limit), then Hi-Vis posts the score. Usage: python3 tools/viral/make_gimme.py OUT_DIR"""
+"""Skit: the friend who says "that's good" on every putt, never more than 10 feet out (DJ's limit), then Hi-Vis posts the score. Usage: python3 tools/viral/make_gimme.py OUT_DIR [POST_DATE]"""
 import pathlib, re, sys
 import kit
 bh, rig, INK, np = kit.bh, kit.rig, kit.INK, kit.np
@@ -57,7 +57,8 @@ def holding():
             f'<path d="M2,-18 H45 M0,4 H46 M2,25 H42" fill="none" {INK} stroke-width="5"/></g>')
 
 
-def build(out):
+def build(out, post=None):
+    rig.dress(post)
     sky, green = inner(bh.sky_svg()), re.sub(r'<ellipse[^>]*fill="(#1c2a1c|#000)"[^>]*/>', "", inner(bh.fairway_svg()))   # each scene places its own hole
     bg = f'<g>{sky}<g transform="translate(-60,0)">{inner(bh.hills_svg())}</g><g transform="translate(-120,0)">{inner(bh.trees_svg())}</g>{green}</g>'
     scenes = [
@@ -97,4 +98,4 @@ def build(out):
 
 
 if __name__ == "__main__":
-    build(pathlib.Path(sys.argv[1]))
+    build(pathlib.Path(sys.argv[1]), *sys.argv[2:3])
