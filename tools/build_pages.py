@@ -256,7 +256,7 @@ def sitemap(data):
     today = data['date']
     fresh = [''] + [c['slug'] + '/' for c in CATS.values()] + [GUIDE + '/']
     rows = [f'  <url><loc>{SITE}/{p}</loc><lastmod>{today}</lastmod></url>' for p in fresh]
-    rows += [f'  <url><loc>{SITE}/{p}</loc></url>' for p in ('disclosure.html', 'privacy.html', 'contact.html')]
+    rows += [f'  <url><loc>{SITE}/{p}</loc></url>' for p in ('widget.html', 'disclosure.html', 'privacy.html', 'contact.html')]
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n')
 
 def feed(data):
