@@ -51,3 +51,24 @@ def right_arm(item=None):
     if item is None:
         return m.driver(100, 150, 8, 208) + arm
     return f'<g transform="rotate(18)"><g transform="translate(92,152) rotate(-34)">{item}</g>{arm}</g>'
+
+
+def swing_parts(length=262):
+    """Both arms and a driver for a real two-handed swing. Draw it in front of body(), include SWING_JS, then call swing(q)."""
+    limb = lambda i: f'<path id="sw{i}o" fill="none" {OUT} stroke-width="34"/><path id="sw{i}" fill="none" stroke="#f9bd05" stroke-width="23" stroke-linecap="round"/>'
+    fist = lambda i, fill, extra="": (f'<g id="sw{i}"><path d="M-30,-22 C-32,-38 26,-40 32,-24 C38,-8 38,16 30,26 C18,36 -20,36 -30,24 C-38,10 -38,-8 -30,-22Z" fill="{fill}" {OUT} stroke-width="7"/>'
+                                      f'<path d="M-2,-14 H31 M-4,2 H34 M-2,18 H30" fill="none" {OUT} stroke-width="5"/>{extra}</g>')
+    dots = "".join(f'<circle cx="{x}" cy="{y}" r="2" fill="#0b0b0b"/>' for x, y in ((-20, -12), (-12, -4), (-21, 4), (-13, 12)))
+    return (f'<g id="swing">{limb("T")}<g id="swC">{m.driver(0, -46, 0, length + 46)}</g>{limb("L")}{fist("Th", "#fbc707")}{fist("Lh", "#fff", dots)}</g>')
+
+
+# swing(q): q = 0 at address and impact, -1 at the top of the backswing, 1 at the finish. Seen from the front, he is a
+# right-handed golfer: DJ gave him a glove on his left hand, which leads and sits at the top of the grip.
+SWING_JS = """function swing(q){const M=Math,b=M.max(0,-q),f=M.max(0,q),p=q*(q<0?1.85:2.05),R=q<0?mix(178,235,b):mix(178,262,f),
+ gx=12*(1-M.abs(q))+M.sin(p)*R,gy=-404+M.cos(p)*178,th=-q*(q<0?168:150),c=M.cos(th*M.PI/180),s=M.sin(th*M.PI/180),
+ hand=d=>[gx-s*d,gy+c*d],set=(i,v)=>$(i).setAttribute('d',v),tr=(i,P)=>tf(i,`translate(${P[0]},${P[1]}) rotate(${th})`),
+ L=hand(-20),T=hand(26),sl=[mix(184,118,b),mix(-392,-322,b)],st=[mix(-187,-112,f),mix(-410,-322,f)],
+ arm=(i,a,h,k)=>{const d=`M${a[0]},${a[1]} Q${k[0]},${k[1]} ${h[0]},${h[1]}`;set(i,d);set(i+'o',d)};
+ tr('swC',[gx,gy]);tr('swLh',L);tr('swTh',T);
+ arm('swL',sl,L,[mix(mix(150,-40,b),330,f),mix(mix(-262,-226,b),-372,f)]);arm('swT',st,T,[mix(mix(-150,-335,b),40,f),mix(mix(-262,-352,b),-216,f)])}
+"""

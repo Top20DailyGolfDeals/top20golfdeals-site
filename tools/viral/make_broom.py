@@ -90,17 +90,19 @@ svg{{position:absolute;inset:0}}
 <rect id="dark" width="1080" height="1920" fill="#05070d" opacity="0"/>
 <g id="eyes" opacity="0"><ellipse cx="-42" cy="-6" rx="33" ry="42" fill="#fff"/><ellipse cx="33" cy="6" rx="33" ry="42" fill="#fff"/><circle cx="-34" cy="2" r="14" fill="#121212"/><circle cx="29" cy="14" r="14" fill="#121212"/></g>
 <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/></svg>
-<div class="cap" id="c0">They tried to hide my new driver.</div>
+<div class="cap" id="c0">They tried to hide Hi-Vis's new driver.</div>
 <div class="cap" id="c1">I have no idea what this could be.</div>
 <div class="cap y" id="c2">Act surprised...</div>
 <div class="cap" id="c3">It's a broom.</div>
 <div class="cap" id="c4">"For the garage."</div>
 <div class="cap" id="c5">Fine.</div>
 <div class="cap y" id="c6" style="top:560px">Still striped it.</div>
-<div id="end"><img src="data:image/png;base64,{logo}" style="width:400px;margin-top:430px">
-<div style="font:900 104px/1.02 A;margin-top:50px">Don't get<br>the broom.</div>
-<div style="display:inline-block;margin-top:46px;background:#db5538;border-radius:22px;padding:20px 40px;font:800 58px A">Golf deals: Link in Bio</div>
-<div style="font:600 40px A;margin-top:34px;color:#d5e5da">top20dailygolfdeals.com</div></div>
+<div id="end"><img src="data:image/png;base64,{logo}" style="width:330px;margin-top:200px">
+<div style="font:900 104px/1.02 A;margin-top:34px">Don't get Hi-Vis<br>the broom.</div>
+<div style="display:inline-block;margin-top:40px;background:#db5538;border-radius:22px;padding:20px 40px;font:800 58px A">Golf deals: Link in Bio</div>
+<div style="font:600 40px A;margin-top:28px;color:#d5e5da">top20dailygolfdeals.com</div>
+<svg viewBox="0 0 1080 1920" width="1080" height="1920"><g transform="translate(440,1810) scale(.9)">{rig.legs()}<g transform="translate({sl[0]},{sl[1]}) rotate({rig.L_DOWN})">{rig.left_arm()}</g>
+<g id="sweep">{rig.right_arm(broom())}</g>{rig.body("flat")}</g><g id="glass" fill="#d9f1fb" {INK}><path d="M0,0 l26,-30 l10,34z"/><path d="M52,4 l14,-22 l22,20z"/><path d="M104,0 l8,-34 l24,32z"/></g></svg></div>
 <script>
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>{{x=cl(x);return x*x*(3-2*x)}},
 back=x=>{{x=cl(x)-1;return 1+2.7*x*x*x+1.7*x*x}},mix=(a,b,p)=>a+(b-a)*p,op=(i,v)=>$(i).setAttribute('opacity',v),tf=(i,v)=>$(i).setAttribute('transform',v);
@@ -155,6 +157,7 @@ function draw(t){{
  const bl=[.55,.85,1.6].some(q=>Math.abs(t-T.dark-q)<.055)?.08:1;tf('eyes',`translate(${{FX}},${{FY-503}}) scale(1,${{bl}})`);
  op('flash',Math.max(t>=T.open?1-(t-T.open)/.18:0,t>=T.hit?.6-(t-T.hit)/.15:0,0));
  for(const[i,s,e]of caps){{const on=t>=s&&t<e,p=s<0?1:back((t-s)/.22);$(i).style.opacity=on?1:0;$(i).style.transform=`scale(${{.6+.4*p}})`}}
+ const sw=Math.sin((t-T.end)*7);tf('sweep',`translate({sr[0]},{sr[1]}) rotate(${{-28+13*sw}})`);tf('glass',`translate(${{875+14*cl(-sw)}},1806)`);   // sweeping up the broken bulbs
  const ep=t-T.end;$('end').style.opacity=cl(ep/.12);$('end').style.transform=`scale(${{.92+.08*back(ep/.35)}})`;
 }}
 window.draw=draw;document.fonts.ready.then(()=>{{draw(0);window.ready=1}});
