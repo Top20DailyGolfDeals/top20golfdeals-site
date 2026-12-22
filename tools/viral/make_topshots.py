@@ -125,7 +125,7 @@ def build(src, out, post_date):
             f'<div id="end"><img src="{kit.LOGO()}" class="el"><div class="e1">What\'s your<br>No. 1?</div><div class="e2">Tell us in the comments</div><div class="sub" id="sub">Subscribe</div>'
             f'<div class="e3">Link in Bio for All Today\'s Deals</div><div class="e4">top20dailygolfdeals.com</div><img src="{mascot}" id="em"></div>'
             '<div id="fl"></div>')
-    css = """#bug{position:absolute;left:36px;top:120px}#bug .lg{width:170px;display:block;float:left}#bug .ms{height:155px;margin:14px 0 0 4px;transform:scale(HATSCALE);transform-origin:50% 100%}
+    css = """body{background:#0f3b2a!important}#bug{position:absolute;left:36px;top:120px}#bug .lg{width:170px;display:block;float:left}#bug .ms{height:155px;margin:14px 0 0 4px;transform:scale(HATSCALE);transform-origin:50% 100%}
 #chips{position:absolute;right:40px;top:132px;width:600px;text-align:right}#chips i{display:inline-block;width:84px;height:84px;border-radius:50%;margin-left:12px;font:900 50px/84px A;text-align:center;background:rgba(10,30,20,.45);color:#fff}
 #chips b{display:block;font:700 36px A;margin-top:14px;text-shadow:0 2px 6px rgba(0,0,0,.55)}
 .h{position:absolute;left:40px;right:40px;top:312px;text-align:center;opacity:0}.no{font:900 128px/1 A;color:#ffd84a}.pl{font:900 86px/1.05 A;margin-top:4px}
