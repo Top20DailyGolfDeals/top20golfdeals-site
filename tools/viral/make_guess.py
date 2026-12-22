@@ -1,30 +1,28 @@
 """'Guess the price' video: three real deals from the day's list, three choices each, then the real price.
-Usage: python3 tools/viral/make_guess.py deals.json OUT_DIR [POST_DATE]   (then tools/viral/film.js; it prints the duration and the three deals)
+Usage: python3 tools/viral/make_guess.py deals.json OUT_DIR PHOTO_DIR [POST_DATE]   (then tools/viral/film.js; it prints the duration and the three deals)
+PHOTO_DIR holds one real product photo per deal and photos.json. Run it once to learn which photos are missing.
 """
-import datetime, html, json, pathlib, sys
+import base64, datetime, html, json, pathlib, sys
 import kit
-from make_drivers import driver
-INK = kit.INK
 ROUND, REVEAL, OUTRO = 5.2, 3.5, 2.6
 COLORS = ["#1f7ad1", "#c8372d", "#0f7a58"]
 
 
-def icon(kind):
-    if kind == "driver":
-        return driver("#ffd84a", 1.0)
-    g = {"shoe": '<path d="M60,250 C60,170 90,120 140,110 C180,150 240,150 270,120 C330,190 420,220 540,240 C620,256 640,300 636,340 L60,340Z" fill="#fff"/>'
-                 '<path d="M56,336 L640,336 L636,376 C634,390 620,396 606,396 L90,396 C66,396 56,376 56,336Z" fill="#26282b"/><path d="M300,160 L250,214 M350,186 L306,236 M402,206 L364,256" stroke-width="14"/>'
-                 '<path d="M90,300 C200,250 300,300 420,296" stroke="#e2452f" stroke-width="22" fill="none"/>',
-         "bag": '<path d="M300,120 L262,6 M350,120 L350,-10 M400,120 L438,6" stroke-width="20"/><path d="M232,-8 h56 v32 h-56z M322,-24 h56 v32 h-56z M412,-8 h56 v32 h-56z" fill="#cfd6da"/>'
-                '<path d="M400,170 L520,408 M400,170 L570,392" stroke-width="16"/>'
-                '<path d="M270,110 L430,110 L418,404 C390,418 310,418 282,404Z" fill="#26282b"/><rect x="256" y="92" width="188" height="42" rx="16" fill="#ffd84a"/><rect x="304" y="250" width="92" height="118" rx="16" fill="#ffd84a"/><path d="M276,176 H424" stroke="#ffd84a" stroke-width="12"/>',
-         "polo": '<path d="M230,60 L120,110 L50,240 L140,280 L180,220 L180,400 L520,400 L520,220 L560,280 L650,240 L580,110 L470,60 C420,100 280,100 230,60Z" fill="#fff"/>'
-                 '<path d="M230,60 L350,130 L300,176 L214,84Z M470,60 L350,130 L400,176 L486,84Z" fill="#ffd84a"/><path d="M350,130 L350,240"/><circle cx="350" cy="176" r="6"/><circle cx="350" cy="214" r="6"/><rect x="410" y="210" width="60" height="60" fill="none"/>'}[kind]
-    return f'<svg viewBox="0 0 700 420" width="700" height="420" overflow="visible"><g {INK} stroke-width="10" fill="none">{g}</g></svg>'
+def photo(name, photos):
+    """The real product picture, on a white card. DJ's rule: a photo from the maker or the store with the deal, never a drawing."""
+    f = photos / photos_index(photos)[name]["file"]
+    kind = {".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp"}[f.suffix.lower()]
+    return f'<img src="data:image/{kind};base64,{base64.b64encode(f.read_bytes()).decode()}">'
+
+
+def photos_index(photos):
+    """photos.json: {deal name: {"file", "source" (page it came from), "permission" (whose terms allow it, or "none found")}}"""
+    p = photos / "photos.json"
+    return json.loads(p.read_text()) if p.exists() else {}
 
 
 def pick(data, post=None):
-    """The best real markdown of each type we can draw, changing with the date so repeats are rare."""
+    """The best real markdown of each type, changing with the date so repeats are rare."""
     day = datetime.date.fromisoformat(post or data["date"]).toordinal()
     want = [("clubs", "driver", lambda d: d.get("type") == "Driver"), ("shoes", "shoe", lambda d: True), ("bags", "bag", lambda d: True), ("apparel", "polo", lambda d: d.get("type") == "Polo")]
     skip = 1 + day % 3                       # the driver always leads; one of the others sits out
@@ -45,19 +43,22 @@ def choices(d, seed):
     return opts, [1, 0, 2][seed % 3]
 
 
-def build(path, out, post=None):
+def build(path, out, photos, post=None):
     data = json.loads(pathlib.Path(path).read_text()); picks, day = pick(data, post)
+    missing = [d for _, d in picks if d["name"] not in photos_index(photos)]
+    if missing:
+        sys.exit("no photo yet for:\n" + "\n".join(f'{d["name"]}  {d["url"]}' for d in missing))
     date = datetime.date.fromisoformat(data["date"]).strftime("%m/%d/%Y")
     n = len(picks); dur = n * ROUND + OUTRO; money = lambda v: f"${v:,.2f}"
     rounds, meta = "", []
     for i, (kind, d) in enumerate(picks):
         opts, good = choices(d, day + i); off = round(100 * (1 - d["now"] / d["was"])); meta.append(good)
-        rounds += (f'<div class="r" id="r{i}" style="background:{COLORS[i]}"><div class="n">{i + 1} of {n}</div><div class="ic" id="ic{i}">{icon(kind)}</div>'
+        rounds += (f'<div class="r" id="r{i}" style="background:{COLORS[i]}"><div class="n">{i + 1} of {n}</div><div class="ic" id="ic{i}">{photo(d["name"], photos)}</div>'
                    f'<div class="nm"{" style=font-size:46px" if len(d["name"]) > 44 else ""}>{html.escape(d["name"])}</div><div class="was">Was {money(d["was"])}. Now?</div>'
                    + "".join(f'<div class="o" id="o{i}{k}"><b>{"ABC"[k]}</b>{money(v)}</div>' for k, v in enumerate(opts))
                    + f'<div class="bar"><i id="b{i}"></i></div><div class="off" id="f{i}">{off}% Off<small>at {html.escape(d["store"])}</small></div></div>')
     css = """.r,#end{position:absolute;inset:0;opacity:0;text-align:center}.h{position:absolute;left:0;right:0;top:170px;text-align:center;font:900 100px/1 A;color:#ffd84a}
-.n{position:absolute;left:0;right:0;top:272px;font:700 40px A}.ic{position:absolute;left:190px;top:370px}
+.n{position:absolute;left:0;right:0;top:272px;font:700 40px A}.ic{position:absolute;left:190px;top:350px;width:700px;height:440px;background:#fff;border:8px solid #121212;border-radius:36px;display:flex;align-items:center;justify-content:center}.ic img{max-width:630px;max-height:390px}
 .nm{position:absolute;left:70px;right:70px;top:810px;height:130px;display:flex;align-items:center;justify-content:center;font:800 58px/1.08 A}.was{position:absolute;left:0;right:0;top:952px;font:600 50px A}
 .o{position:absolute;left:150px;width:780px;height:130px;border-radius:26px;background:#fff;color:#121212;font:900 72px/130px A;border:8px solid #121212;line-height:114px}.o b{position:absolute;left:34px;color:#8b9590}
 .bar{position:absolute;left:150px;width:780px;top:1512px;height:22px;border-radius:11px;background:rgba(0,0,0,.3);overflow:hidden}.bar i{display:block;height:100%;background:#ffd84a}
@@ -69,7 +70,7 @@ def build(path, out, post=None):
     foot = f'<div class="foot" id="foot">Prices listed {date}; check the store. top20dailygolfdeals.com &nbsp;#ad</div>'
     js = f"""const N={n},R={ROUND},V={REVEAL},G={json.dumps(meta)};function draw(t){{const k=Math.min(N-1,Math.floor(t/R)),u=t-k*R,fin=t>=N*R;
  for(let i=0;i<N;i++){{$('r'+i).style.opacity=!fin&&i==k?1:0;if(i!=k)continue;const s=i==0&&t<.3?1:back(u/.3);
-  $('ic'+i).style.transform=`scale(${{.4+.6*s}}) rotate(${{3*Math.sin(t*4)}}deg)`;$('b'+i).style.width=100*cl(1-(u-.4)/(V-.4))+'%';$('b'+i).parentNode.style.opacity=u<V?1:0;
+  $('ic'+i).style.transform=`scale(${{.4+.6*s}}) rotate(${{1.2*Math.sin(t*4)}}deg)`;$('b'+i).style.width=100*cl(1-(u-.4)/(V-.4))+'%';$('b'+i).parentNode.style.opacity=u<V?1:0;
   for(let j=0;j<3;j++){{const e=$('o'+i+j),q=(i==0&&t<.3)?1:back((u-.15-.1*j)/.25),good=j==G[i],rv=u>=V;e.style.opacity=q>0.02?(rv&&!good?.28:1):0;
    e.style.background=rv&&good?'#ffd84a':'#fff';e.style.transform=`scale(${{(.7+.3*q)*(rv&&good?1+.1*back((u-V)/.25):1)}})`}}
   $('f'+i).style.opacity=u>=V?1:0;$('f'+i).style.transform=`scale(${{.5+.5*back((u-V)/.3)}})`}}
@@ -89,4 +90,4 @@ def build(path, out, post=None):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1], pathlib.Path(sys.argv[2]), *sys.argv[3:4])
+    build(sys.argv[1], pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3]), *sys.argv[4:5])

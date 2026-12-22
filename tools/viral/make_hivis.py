@@ -1,4 +1,4 @@
-"""Hi-Vis, the mascot, hits golf balls that turn into today's deals; the best one comes last.
+"""Hi-Vis, the mascot, swings with both hands and hits golf balls that turn into today's deals; the best one comes last.
 Usage: python3 tools/viral/make_hivis.py deals.json OUT_DIR [THEME] [POST_DATE]     then: node tools/viral/film.js OUT_DIR/page.html OUT_DIR/out.mp4 DURATION
 THEME: top (No. 1 in each category), under30, dollars, new, clubs. Without one, or with -, it follows the date. POST_DATE (YYYY-MM-DD) is when it
 runs if that isn't the list's date; the wording never says "today", so it holds up a day later. Prints the duration and the deals.
@@ -67,11 +67,10 @@ def build(path, out, theme=None, post=None):
         cards += (f'<div class="card{" top" if top else ""}" id="k{i}"><div class="lab">{last if top else html.escape(label)}</div><div class="off">{big}</div>'
                   f'<div class="nm">{html.escape(d["name"])}</div><div class="pr"><b>{money(d["now"])}</b><s>{money(d["was"])}</s></div><div class="st">at {html.escape(d["store"])}</div></div>')
     sl, sr = rig.SHOULDER_L, rig.SHOULDER_R
-    club = rig.right_arm(rig.m.driver(0, -70, 0, 380))
     scene = f'<g>{inner(bh.sky_svg())}<g transform="translate(-60,0)">{inner(bh.hills_svg())}</g><g transform="translate(-120,0)">{inner(bh.trees_svg())}</g>{inner(bh.fairway_svg())}</g>'
     body = (f'<svg class="full" viewBox="0 0 1080 1920" width="1080" height="1920"><defs>{rig.art()}</defs><g id="bg">{scene}</g><g id="bits"></g>'
-            f'<ellipse cx="345" cy="1742" rx="190" ry="24" fill="#000" opacity=".22"/>'
-            f'<g id="man">{rig.legs()}<g id="larm">{rig.left_arm()}</g><g id="armB">{club}</g><g id="head">{rig.body()}</g><g id="armF">{club}</g></g>'
+            f'<ellipse cx="360" cy="1727" rx="190" ry="24" fill="#000" opacity=".22"/>'
+            f'<g id="man">{rig.legs()}<g id="hi"><g id="larm">{rig.left_arm()}</g><g transform="translate({sr[0]},{sr[1]})">{rig.right_arm()}</g></g><g id="head">{rig.body()}</g>{rig.swing_parts()}</g>'
             f'<g id="ball"><circle r="26" fill="#fff" {INK}/><circle cx="-7" cy="-7" r="3" fill="#c9d2cd"/><circle cx="7" cy="-2" r="3" fill="#c9d2cd"/><circle cx="-1" cy="10" r="3" fill="#c9d2cd"/></g></svg>'
             f'<div class="cap ink" id="hook">{html.escape(head)}</div><div class="bub" id="hello">Hi, I\'m Hi-Vis.<br>Watch this.</div>{cards}'
             + "".join(f'<div class="bub q" id="q{i}">{"That one\'s<br>mine." if i == n - 1 else QUIPS[(i + day.toordinal()) % len(QUIPS)]}</div>' for i in range(n))
@@ -84,21 +83,20 @@ def build(path, out, theme=None, post=None):
 .card.top{background:#ffd84a}.lab{background:#0f3b2a;color:#fff;font:800 46px A;white-space:nowrap;padding:16px 36px;border-radius:0 0 26px 26px}.off{font:900 150px/1 A;color:#c8372d;white-space:nowrap}.nm{font:800 54px/1.1 A}
 .pr b{font:900 100px/1 A}.pr s{font:600 56px A;color:#6a6a62;margin-left:26px}.card.top .pr s{color:#5b4a00}.st{font:700 42px A;color:#33423a}
 .bub{position:absolute;background:#fff;color:#121212;border:8px solid #121212;border-radius:34px;padding:22px 34px;font:900 58px/1.12 A;text-align:center;left:560px;top:1130px;opacity:0;transform-origin:0 80%}
-.bub:after{content:"";position:absolute;left:-38px;bottom:34px;border:20px solid transparent;border-right-color:#121212}.bub.q{left:590px;top:1330px}
+.bub:after{content:"";position:absolute;left:-38px;bottom:34px;border:20px solid transparent;border-right-color:#121212}.bub.q{left:625px;top:1340px}
 .foot{position:absolute;left:0;right:0;bottom:52px;text-align:center;font:700 30px A;color:#fff;text-shadow:0 0 6px #0f3b2a,0 0 6px #0f3b2a}#end{position:absolute;inset:0;background:#0f3b2a;text-align:center;opacity:0}"""
-    js = f"""const H={json.dumps(hits)},E={end},N={n},FX=345,FY=1730,S=.85,OX=FX+620*S,NS='http://www.w3.org/2000/svg';
+    js = f"""const H={json.dumps(hits)},E={end},N={n},FX=360,FY=1715,S=.85,OX=FX+65*S,OY=FY+45*S,NS='http://www.w3.org/2000/svg';
 let rs=7;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
 const bits=[...Array(70)].map((_,i)=>{{const e=document.createElementNS(NS,'path');e.setAttribute('d','M-20,-12 L18,-18 L24,10 L-14,18Z');e.setAttribute('fill',['#ffd84a','#fff','#db5538','#3f97e8'][i%4]);e.setAttribute('stroke','#121212');e.setAttribute('stroke-width',4);$('bits').append(e);return{{e,x:rnd()*1080,d:rnd()*1.2,v:500+rnd()*500,r:rnd()*600-300}}}});
 function draw(t){{let k=-1;while(k<N-1&&t>=H[k+1])k++;const u=k<0?-1:t-H[k],nx=k<N-1?H[k+1]-t:99,big=k==N-1&&t>=H[N-1]+.3;
- let a=-28;                                              // arm: address, backswing, strike, follow-through
- if(nx<.12)a=mix(62,-28,Math.pow(1-nx/.12,1.5));else if(nx<.6)a=mix(-28,62,ez((.6-nx)/.42));
- else if(k>=0)a=u<.22?mix(-28,-132,ez(u/.22)):(k==N-1?-132+6*Math.sin(t*9):mix(-132,-28,ez((u-EACH_+1.35)/.5)));
- const F=a>-40;op('armF',F?1:0);op('armB',F?0:1);for(const i of['armB','armF'])tf(i,`translate({sr[0]},{sr[1]}) rotate(${{a}})`);
+ let q=0;                                                // both hands on the club: 0 address and strike, -1 top, 1 finish
+ if(nx<.13)q=-1+Math.pow(1-nx/.13,1.5);else if(nx<.65)q=-ez((.65-nx)/.42);
+ else if(k>=0)q=u<.26?1-Math.pow(1-u/.26,2):(k==N-1?1-.03*(1+Math.sin(t*9)):1-ez((u-EACH_+1.35)/.5));
+ const hi=t<1.9;op('hi',hi?1:0);op('swing',hi?0:1);swing(q);tf('larm',`translate({sl[0]},{sl[1]}) rotate(${{13*Math.sin(t*13)}})`);
  const hop=big?Math.abs(Math.sin((t-H[N-1])*8))*36:0;
- tf('man',`translate(${{FX}},${{FY-hop}}) scale(${{S}})`);tf('head',`rotate(${{2*Math.sin(t*5)}} 0 -180)`);
- const hi=t<1.9||big;tf('larm',`translate({sl[0]},{sl[1]}) rotate(${{hi?13*Math.sin(t*13):mix(0,{rig.L_DOWN},t<H[0]?ez((t-1.9)/.3):1)}})`);
+ tf('man',`translate(${{FX}},${{FY-hop}}) scale(${{S}})`);tf('head',`rotate(${{(hi?2:.7)*Math.sin(t*5)}} 0 -180)`);
  // the ball flies from the club into the middle of the next card
- const f=u/.24;if(k>=0&&f<1)tf('ball',`translate(${{mix(OX,540,f)}},${{mix(FY-24,600,f)}}) scale(${{1+.8*f}})`);else tf('ball',`translate(${{OX}},${{FY-24}}) scale(${{k<0?1:back((u-EACH_+1.5)/.25)}})`);
+ const f=u/.24;if(k>=0&&f<1)tf('ball',`translate(${{mix(OX,540,f)}},${{mix(OY,600,f)}}) scale(${{1+.8*f}})`);else tf('ball',`translate(${{OX}},${{OY}}) scale(${{k<0?1:back((u-EACH_+1.5)/.25)}})`);
  op('ball',(k>=0&&f<1)||k<0||(k<N-1&&u>EACH_-1.5)?1:0);
  for(let i=0;i<N;i++){{const on=t-H[i]-.2,out=i<N-1?t-H[i+1]-.12:-1,e=$('k'+i),s=back(on/.28);
   e.style.opacity=on>0&&out<.18?1:0;e.style.transform=out>0?`translateY(${{-1200*Math.pow(out/.18,2)}}px)`:`scale(${{.3+.7*s}}) rotate(${{(1-cl(on/.28))*-8+(i==N-1?Math.sin(t*6)*.8:0)}}deg)`;
@@ -107,7 +105,7 @@ function draw(t){{let k=-1;while(k<N-1&&t>=H[k+1])k++;const u=k<0?-1:t-H[k],nx=k
  const c=t-H[N-1]-.2;bits.forEach(b=>{{const q=c-b.d;b.e.setAttribute('opacity',q>0?1:0);tf_(b.e,`translate(${{b.x}},${{-30+b.v*q}}) rotate(${{b.r*q}})`)}});
  const sh=u>=0&&u<.2?(1-u/.2)*12:0;tf('bg',`translate(540,960) scale(1.03) translate(${{-540+sh*Math.sin(t*90)}},${{-960+sh*Math.cos(t*80)}})`);
  tf('wave',`translate({sl[0]},{sl[1]}) rotate(${{14*Math.sin(t*12)}})`);$('end').style.opacity=t>=E?1:0;$('end').style.transform=`scale(${{.92+.08*back((t-E)/.3)}})`}}
-const tf_=(e,v)=>e.setAttribute('transform',v);""".replace("EACH_", str(EACH))
+const tf_=(e,v)=>e.setAttribute('transform',v);""".replace("EACH_", str(EACH)) + rig.SWING_JS
     out.mkdir(parents=True, exist_ok=True); (out / "page.html").write_text(kit.shell(css, body, js))
     s = kit.Synth(dur); s.groove(0, end, .2); s.groove(end, dur - .6, .2, (48, 43))
     for i, t in enumerate(hits):
