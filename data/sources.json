@@ -1,5 +1,5 @@
 {
- "note": "Sale pages the 6:17 AM job reads with WebFetch. Ask each for brand + product name, one sale price, one original price, absolute product URL. Skip price ranges, used items, 'see price in cart'. status: ready = read daily; watch = retry weekly, don't count on it.",
+ "note": "Sale pages the 6:17 AM job reads with WebFetch. Ask each for brand + product name, one sale price, one original price, absolute product URL. Skip price ranges, used items, 'see price in cart'. status: ready = read daily; watch = retry weekly, don't count on it. Budget: WebFetch allows about 100 pages an hour. Read one sale page per store first (best stores first: Worldwide Golf Shops, PGA TOUR Superstore, Carl's Golfland, Puetz Golf, Golfio, TGW, Golf Galaxy), then the rest, then open product pages only for deals likely to make a top 20, to confirm price and stock. Stock moves fast; drop a deal whose product page no longer shows the sale price.",
  "updated": "2026-12-22",
  "sources": [
   {
@@ -191,6 +191,109 @@
     ]
    },
    "note": "Blocks automated browsers (403, 12/22). Don't work around it. Golf Galaxy covers most of its golf deals; an affiliate feed is the proper source."
+  },
+  {
+   "store": "Puetz Golf",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "shoes": [
+     "https://www.puetzgolf.com/closeout/sale-golf-shoes"
+    ],
+    "apparel": [
+     "https://www.puetzgolf.com/closeout/sale-apparel/sale-mens/sale-polos-shirts"
+    ],
+    "bags": [
+     "https://www.puetzgolf.com/closeout/sale-golf-bags"
+    ]
+   },
+   "note": "Skip any item that shows only one price. Same reader also lists /closeout/sale-clubs, sale-golf-bags, sale-carts, sale-accessories and sale-golf-balls; those are being checked."
+  },
+  {
+   "store": "Golf4Her",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "shoes": [
+     "https://golf4her.com/collections/sale-shoes"
+    ]
+   },
+   "note": "Women's shoes, often one size left. Say the size limit or skip."
+  },
+  {
+   "store": "Saint Bernard",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "apparel": [
+     "https://www.saintbernard.com/collections/mens-polos-sale?page=2"
+    ]
+   },
+   "note": "Golf polos only; it is a general clothing store. General clothing store. Keep only golf polos; the product page breadcrumb shows Golf > Polos."
+  },
+  {
+   "store": "FootJoy",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "shoes": [
+     "https://www.footjoy.com/shoes/sale/"
+    ]
+   },
+   "note": "The reader returns only a few of the 37 shoes. Discounts are 20-35%."
+  },
+  {
+   "store": "Motocaddy USA",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "mixed": [
+     "https://www.motocaddy.us/outlet"
+    ]
+   },
+   "note": "Skip items marked pre-order. Skip every item marked pre-order. MSRP is the regular price."
+  },
+  {
+   "store": "Fairway Jockey",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "clubs": [
+     "https://fairwayjockey.com/collections/fairway-jockey-warehouse-sale?page=1"
+    ]
+   },
+   "note": "Custom builds; the page also has shafts and balls. Read the product page before listing: some heads are down to one or two lofts."
+  },
+  {
+   "store": "Pins & Aces",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "accessories": [
+     "https://pinsandaces.com/collections/headcovers?page=4",
+     "https://pinsandaces.com/collections/bundle-headcovers?page=8"
+    ]
+   },
+   "note": "Most items are only 10% off; keep the 35%+ ones. Read the product page for stock."
+  },
+  {
+   "store": "Rain or Shine Golf",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "accessories": [
+     "https://rainorshinegolf.com/collections/sale"
+    ]
+   },
+   "note": "Use nets and mats only. Launch monitor regular prices are not confirmed, and bundle regular prices are a sum of parts."
   }
  ]
 }
