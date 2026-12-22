@@ -121,29 +121,42 @@ def render(deals_path, out_dir):
             pg.wait_for_timeout(150)
             pg.screenshot(path=str(out / name))
         b.close()
-    cap = [f"Today's Top Golf Deals \u2013 {date}", "", "The No. 1 deal in each list (swipe for the top 5):"]
-    for key, title in LISTS:
-        top = lists.get(key, [])[:1]
-        if top:
-            d = top[0]
-            off = round((1 - d["now"] / d["was"]) * 100) if d.get("was") else 0
-            cap.append(f"\u2022 {title}: {d['name']}, {money(d['now'])}" + (f" ({off}% Off)" if off > 0 else "") + f" at {d['store']}")
-    cap += ["", f"Link in Bio for All Today's Deals ({SITE}), updated every morning",
-            "Prices change fast; check the store before you buy.", "",
-            "#ad We may earn a commission from links, at no cost to you.", "",
-            "#golf #golfdeals #golfgear #golfclubs #golfsale #golfshoes #golfbag"]
-    (out / "caption.txt").write_text("\n".join(cap))
-    # X makes caption links clickable, so its post carries the full address (counted as 23 characters by X; cap 280)
+    # SEO checklist (/mnt/project-files/growth/post-seo-checklist.md, DJ 12/22/2026): lead with the
+    # search phrase, name real products, platform hashtag limits, specific alt text, no engagement bait.
+    def off_of(d):
+        return round((1 - d["now"] / d["was"]) * 100) if d.get("was") else 0
+    tops = [(key, title, lists[key][0]) for key, title in LISTS if lists.get(key)]
+    best = max((t for t in tops), key=lambda t: off_of(t[2]), default=None)
+    lead = f"Golf deals for {date}: the biggest markdowns on golf clubs, clothing, shoes, accessories, bags and carts."
+    body = ["", "The No. 1 deal in each list (swipe for the top 5):"]
+    for key, title, d in tops:
+        off = off_of(d)
+        body.append(f"\u2022 {title}: {d['name']}, {money(d['now'])}" + (f" ({off}% Off)" if off > 0 else "") + f" at {d['store']}")
+    body += ["", "Shopping for a golfer this week? Which of these would you grab first?", "",
+             f"Link in Bio for All Today's Deals ({SITE}), updated every morning",
+             "Prices change fast; check the store before you buy.", "",
+             "#ad We may earn a commission from links, at no cost to you."]
+    # Instagram/TikTok: 5 hashtags max (#ad counts). Facebook: 1-3.
+    (out / "caption.txt").write_text("\n".join([lead] + body + ["", "#golfdeals #golf #golfgear #golfgifts"]))
+    (out / "caption-fb.txt").write_text("\n".join([lead] + body + ["", "#golfdeals"]))
+    # Alt text per slide, naming the top deals
+    alts = {"01-cover.png": f"Hi-Vis, our yellow golf ball mascot, next to the Top 20 Daily Golf Deals logo: golf deals for {date}"
+            + (f", led by {best[2]['name']} at {off_of(best[2])}% off" if best else "") + "."}
+    for i, (key, title) in enumerate(LISTS, start=2):
+        rows = lists.get(key, [])[:5]
+        if rows:
+            d = rows[0]
+            more = len(rows) - 1
+            alts[f"{i:02d}-{key}.png"] = (f"{title} deals for {date}: {d['name']} at {d['store']}, {money(d['now'])}"
+                                         + (f", {off_of(d)}% off" if off_of(d) > 0 else "") + (f", and {more} more." if more else "."))
+    (out / "alt.json").write_text(json.dumps(alts, indent=1))
+    # X: phrase inside the sentence, 2 hashtags max (#ad + #golfdeals), tracked link (counted as 23 characters; cap 280)
     url = f"https://{SITE}/?utm_source=x&utm_medium=daily&utm_campaign=base-daily"
-    xs = [f"Today's Top Golf Deals \u2013 {date}", ""]
-    for key, title in LISTS:
-        top = lists.get(key, [])[:1]
-        if top:
-            d = top[0]
-            off = round((1 - d["now"] / d["was"]) * 100) if d.get("was") else 0
-            if off > 0:
-                xs.append(f"{title}: {off}% off")
-    tail = ["", f"Link in Bio for All Today's Deals, or tap: {url}", "#ad #golf #golfdeals"]
+    xs = [f"Golf deals for {date}:", ""]
+    for key, title, d in tops:
+        if off_of(d) > 0:
+            xs.append(f"{title}: {off_of(d)}% off")
+    tail = ["", f"Link in Bio for All Today's Deals, or tap: {url}", "#ad #golfdeals"]
 
     def xlen(lines):
         t = "\n".join(lines)
@@ -151,7 +164,24 @@ def render(deals_path, out_dir):
     while len(xs) > 2 and xlen(xs + tail) > 280:
         xs.pop()
     (out / "caption-x.txt").write_text("\n".join(xs + tail))
-    return [str(out / n) for n, _ in slides] + [str(out / "caption.txt"), str(out / "caption-x.txt")]
+    # Deals Short text for each platform, plus the video title (Buffer shows "Untitled Video" otherwise)
+    hook = (f"{best[2]['name']}, {off_of(best[2])}% off" if best else "today's best golf markdowns")
+    yurl = f"https://{SITE}/?utm_source=youtube&utm_medium=daily&utm_campaign=base-daily"
+    xurl = url
+    short = {
+        "video_title": f"Golf deals for {date}: No. 1 deal in each list",
+        "instagram": f"Golf deals for {date}: the No. 1 deal in every list, starting with {hook}.\nShopping for a golfer this week?\nLink in Bio for All Today's Deals.\n#ad #golfdeals #golf #golfgifts #golfgear",
+        "tiktok": f"Golf deals for {date}: the No. 1 deal in every list, starting with {hook}.\nWhich one would you grab?\nLink in Bio for All Today's Deals.\n#ad #golfdeals #golftok #golf #golfgifts",
+        "tiktok_title": f"Golf deals for {date}",
+        "facebook": f"Golf deals for {date}: the No. 1 deal in every list, starting with {hook}.\nShopping for a golfer this week?\nLink in Bio for All Today's Deals. #ad #golfdeals",
+        "x": f"Golf deals for {date}: No. 1 deal in each list, led by {hook}. Link in Bio for All Today's Deals, or tap: {xurl} #ad #golfdeals",
+        "youtube_title": f"Golf Deals {date}: No. 1 Deal in Every List #shorts",
+        "youtube_description": f"Golf deals for {date}: the No. 1 deal in each of our six lists (golf clubs, clothing, shoes, accessories, bags and carts), starting with {hook}. All Today's Deals: {yurl} (or the link on our channel page). #ad #golfdeals #golf",
+    }
+    if len(short["x"]) - len(xurl) + 23 > 280:
+        short["x"] = f"Golf deals for {date}: No. 1 deal in each list. Link in Bio for All Today's Deals, or tap: {xurl} #ad #golfdeals"
+    (out / "short-captions.json").write_text(json.dumps(short, indent=1, ensure_ascii=False))
+    return [str(out / n) for n, _ in slides] + [str(out / f) for f in ("caption.txt", "caption-fb.txt", "caption-x.txt", "alt.json", "short-captions.json")]
 
 
 if __name__ == "__main__":
