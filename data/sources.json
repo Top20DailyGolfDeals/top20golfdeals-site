@@ -392,6 +392,96 @@
    "added": "2026-12-22",
    "pages": {},
    "note": "Deepest deals sold out on product pages (12/22)."
+  },
+  {
+   "store": "PAYNTR Golf",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "shoes": [
+     "https://payntrgolf.com/collections/seasonal-sale"
+    ]
+   },
+   "note": "Skip Sold out items. Most are final sale."
+  },
+  {
+   "store": "Royal Albartross",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "shoes": [
+     "https://us.albartross.com/collections/mens-outlet"
+    ]
+   },
+   "note": "No sizes shown and copies can be old: confirm on the product page. Sizes in stock are not shown to the reader, and copies can be old. Confirm the price on the product page."
+  },
+  {
+   "store": "Linksoul",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "apparel": [
+     "https://linksoul.com/collections/sale-polos"
+    ]
+   },
+   "note": "Final sale items; say so if listed. The reader sees about 5 of 19 polos. Final sale. Sizes in stock are not shown."
+  },
+  {
+   "store": "Cart Tek",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "carts": [
+     "https://www.carttek.com/"
+    ]
+   },
+   "note": "Deals are on the homepage. Use the homepage. The discount applies on its own, no code."
+  },
+  {
+   "store": "NAVEE",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "carts": [
+     "https://naveetech.us/collections/electric-golf-push-cart"
+    ]
+   },
+   "note": "List only items with a regular price (Birdie 3 yes; auto-follow 3X has none). The $899.99 price is the Birdie 3 (remote). The auto-follow 3X is $1,199.99 with no regular price, so don't use $899.99 for it."
+  },
+  {
+   "store": "Wide World of Golf",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "bags": [
+     "https://www.wwgolf.com/close-out-golf-bags/"
+    ],
+    "clubs": [
+     "https://www.wwgolf.com/mizuno-wedge-sale/"
+    ],
+    "carts": [
+     "https://www.wwgolf.com/carts-1/"
+    ]
+   },
+   "note": "No stock by color shown. Only the Clicgear 4.5 is marked down."
+  },
+  {
+   "store": "Bag Boy",
+   "status": "ready",
+   "added": "2026-12-22",
+   "found_by": "scouting",
+   "pages": {
+    "carts": [
+     "https://bagboy.com/collections/2026-holiday-golf-gifts"
+    ]
+   },
+   "note": "Nitron sale price is for the prior-generation Black/Red color only; name the color. The Nitron sale price is for the prior-generation Black/Red color only. The T-720 travel cover belongs under bags."
   }
  ]
 }
