@@ -1,11 +1,11 @@
-"""Shared pieces for the viral videos: the ball-head character, page shell and a small sound maker."""
+"""Shared pieces for the viral videos: the mascot, page shell and a small sound maker."""
 import base64, wave
 import numpy as np
 import make_broom as mb   # also makes make_short_ballhead importable without the Python renderer
 
 bh, ROOT, INK, SR = mb.bh, mb.ROOT, mb.INK, mb.SR
 b64 = lambda p: base64.b64encode((ROOT / p).read_bytes()).decode()
-HAPPY, FLAT = mb.heads()
+rig = mb.rig
 LOGO = lambda: f'data:image/png;base64,{b64("img/top20-logo.png")}'
 
 JS = """const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)},

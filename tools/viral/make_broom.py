@@ -1,4 +1,4 @@
-"""Christmas skit Short: the ball-head golfer gets a suspiciously driver-shaped present. It's a broom.
+"""Christmas skit Short: the mascot gets a suspiciously driver-shaped present. It's a broom.
 
 Everything is drawn here and all sound is synthesized (the tune is Jingle Bells, public domain).
 Usage: python3 tools/viral/make_broom.py OUT_DIR   -> OUT_DIR/page.html and OUT_DIR/audio.wav
@@ -17,6 +17,7 @@ except ImportError:             # only the artwork is needed from these modules,
     m = types.ModuleType("playwright.sync_api"); m.sync_playwright = None
     sys.modules["playwright.sync_api"] = m
 import make_short_ballhead as bh  # noqa: E402
+import rig  # noqa: E402
 
 DUR = 17.0
 T_OPEN, T_FACE, T_GARAGE, T_SETUP, T_HIT, T_DARK, T_END = 6.5, 7.5, 8.9, 10.5, 12.3, 12.75, 14.7
@@ -25,29 +26,6 @@ SR = 44100
 
 
 # ---------------------------------------------------------------- artwork
-def heads():
-    """Happy head from the daily Short, plus a flat 'it's a broom' version of it."""
-    s = bh.head_svg(0, 0)
-    a = s.rindex("<path", 0, s.index("#7a1f1f"))
-    b = s.index("/>", s.index("#ff8b8b")) + 2
-    happy = s
-    flat_mouth = f'<path d="M-20,-56 C0,-60 40,-60 58,-54" stroke="#121212" stroke-width="9" fill="none" stroke-linecap="round"/>'
-    lids = ''.join(f'<path d="M{x - 31},-130 A31,41 0 0 1 {x + 31},-130 Z" fill="#dfe6e8" {INK}/>' for x in (-16, 54))
-    flat = s[:a] + flat_mouth + s[b:]
-    flat = flat.replace("<g transform=\"rotate(8", lids + "<g transform=\"rotate(8", 1).replace('id="hc"', 'id="hc2"').replace("url(#hc)", "url(#hc2)")
-    return happy, flat
-
-
-def arm(item):
-    """Right arm hanging from its shoulder at (0,0); the item sits along the arm, below the hand at (48,168)."""
-    return (f'<g transform="translate(48,168) rotate(-16)">{item}</g>'
-            f'<path d="M-26,-14 C6,-26 40,10 44,60 L6,70 C-4,40 -20,14 -26,-14Z" fill="{bh.SHIRT}" {INK}/>'
-            f'<path d="M14,64 L40,58 L60,148 L34,154Z" fill="#fbfcfc" {INK}/>'
-            f'<path d="M22,142 C26,124 70,122 76,142 L78,182 C74,202 26,202 22,182Z" fill="#fff" {INK}/>'
-            f'<path d="M24,154 L76,152" stroke="#1b7a4a" stroke-width="9"/>'
-            f'<path d="M34,174 L66,174 M34,186 L64,186" stroke="#121212" stroke-width="3"/>')
-
-
 def gift():
     p = "M-15,-60 L15,-60 L20,220 C70,214 118,236 120,282 C120,324 70,336 20,332 C-16,330 -30,300 -24,262 Z"
     dots = ''.join(f'<circle cx="{x}" cy="{y}" r="7" fill="#fff"/>' for x, y in
@@ -90,11 +68,9 @@ def room():
 
 
 def page():
-    happy, flat = heads()
     logo = base64.b64encode((ROOT / "img/top20-logo.png").read_bytes()).decode()
     font = lambda f: base64.b64encode((ROOT / "tools/fonts" / f).read_bytes()).decode()
-    body = bh.body_svg(0, 0)
-    sl = bh.SHOULDER_L; sr = bh.SHOULDER_R
+    sl, sr = rig.SHOULDER_L, rig.SHOULDER_R
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:A;src:url(data:font/ttf;base64,{font("Archivo.ttf")});font-weight:100 900}}
 *{{margin:0;padding:0}}body{{width:1080px;height:1920px;overflow:hidden;background:#000;position:relative}}
@@ -107,13 +83,13 @@ svg{{position:absolute;inset:0}}
 <g id="cam">{room()}
  <ellipse id="shadow" cx="400" cy="1642" rx="170" ry="24" fill="#000" opacity=".28"/>
  <g id="orn"><circle r="26" fill="#ffd84a" {INK}/><circle cx="-7" cy="-9" r="6" fill="#fff"/><rect x="-8" y="-36" width="16" height="12" fill="#cfcfcf" {INK}/></g>
- <g id="man"><g id="larm" transform="translate({sl[0]},{sl[1]})">{bh.wave_arm_svg(0, 0)}</g>{body}
-  <g id="head" ><g id="happy">{happy}</g><g id="flat">{flat}</g></g>
-  <g id="armG">{arm(gift())}</g><g id="armB">{arm(broom())}</g></g>
+ <g id="man">{rig.legs()}<g id="larm">{rig.left_arm()}</g>
+  <g id="head">{rig.ball()}<g id="happy">{rig.face("happy")}</g><g id="flat">{rig.face("flat")}</g>{rig.cap()}</g>
+  <g id="armG">{rig.right_arm(gift())}</g><g id="armB">{rig.right_arm(broom())}</g></g>
  <g id="bits"></g>
 </g>
 <rect id="dark" width="1080" height="1920" fill="#05070d" opacity="0"/>
-<g id="eyes" opacity="0"><ellipse cx="-36" cy="0" rx="36" ry="48" fill="#fff"/><ellipse cx="50" cy="0" rx="36" ry="48" fill="#fff"/><circle cx="-28" cy="4" r="15" fill="#121212"/><circle cx="58" cy="4" r="15" fill="#121212"/></g>
+<g id="eyes" opacity="0"><ellipse cx="-34" cy="0" rx="36" ry="48" fill="#fff"/><ellipse cx="70" cy="0" rx="36" ry="48" fill="#fff"/><circle cx="-24" cy="6" r="15" fill="#121212"/><circle cx="80" cy="6" r="15" fill="#121212"/></g>
 <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/></svg>
 <div class="cap" id="c0">They tried to hide my new driver.</div>
 <div class="cap" id="c1">I have no idea what this could be.</div>
@@ -129,7 +105,7 @@ svg{{position:absolute;inset:0}}
 <script>
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>{{x=cl(x);return x*x*(3-2*x)}},
 back=x=>{{x=cl(x)-1;return 1+2.7*x*x*x+1.7*x*x}},mix=(a,b,p)=>a+(b-a)*p,op=(i,v)=>$(i).setAttribute('opacity',v),tf=(i,v)=>$(i).setAttribute('transform',v);
-const S=1.08,FX=360,FY=1640,NS='http://www.w3.org/2000/svg';
+const S=1,FX=335,FY=1640,NS='http://www.w3.org/2000/svg';
 let rs=7;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
 const bits=[...Array(46)].map((_,i)=>{{const e=document.createElementNS(NS,'path');e.setAttribute('d','M-22,-14 L20,-20 L26,12 L-16,20Z');
  e.setAttribute('fill',['#c8242b','#fff','#ffd84a'][i%3]);e.setAttribute('stroke','#121212');e.setAttribute('stroke-width',4);$('bits').append(e);
@@ -153,20 +129,20 @@ function draw(t){{
  const sad=t>=T.face-.35;op('happy',sad?0:1);op('flat',sad?1:0);
  const hop=t<2.4?Math.abs(Math.sin(t*6))*26:0,shk=(t>5.1&&t<T.open)?Math.sin(t*75)*6*cl((t-5.1)/1.2):0;
  tf('man',`translate(${{FX+shk}},${{FY-hop}}) scale(${{S}})`);tf('shadow',`translate(${{FX-400}},0)`);
- tf('head',`translate(0,-330) rotate(${{sad?4*ez((t-T.face)/.6):4*Math.sin(t*6)}})`);
- tf('larm',`translate({sl[0]},{sl[1]}) rotate(${{t<2.4?100+18*Math.sin(t*12):sad?0:20}})`);
+ tf('head',`rotate(${{sad?2.5*ez((t-T.face)/.6):2*Math.sin(t*6)}} 0 -180)`);
+ tf('larm',`translate({sl[0]},{sl[1]}) rotate(${{t<2.4?12*Math.sin(t*12):{rig.L_DOWN}+(sad?0:10)}})`);
  // ornament used as a golf ball
- const ox=FX+(105+462*Math.sin(.768+.10))*S+72;
+ const ox=FX+(180+462*Math.sin(.768+.10))*S+60;
  op('orn',t>T.set+.1?1:0);
  if(t<T.hit){{const p=ez((t-T.set-.1)/.7);tf('orn',`translate(${{mix(1120,ox,p)}},${{FY-22}}) rotate(${{mix(500,0,p)}})`)}}
  else{{const u=(t-T.hit)/.32;tf('orn',`translate(${{ox+u*260}},${{FY-22-u*620}}) rotate(${{u*700}})`)}}
  // paper burst
- const bt=t-T.open,bx=FX+190*S,by=FY-760*S;
+ const bt=t-T.open,bx=FX+290*S,by=FY-760*S;
  bits.forEach(b=>{{b.e.setAttribute('opacity',bt>0&&bt<1.6?cl((1.6-bt)*3):0);if(bt>0)b.e.setAttribute('transform',`translate(${{bx+Math.cos(b.a)*b.v*bt}},${{by+Math.sin(b.a)*b.v*bt+900*bt*bt}}) rotate(${{b.r*bt}})`)}});
  snow.forEach(s=>{{s.e.setAttribute('cx',s.x+8*Math.sin(t+s.x));s.e.setAttribute('cy',628+(s.y+s.v*t)%304)}});
  document.querySelectorAll('.bulb').forEach((b,i)=>b.setAttribute('opacity',(Math.floor(t*2.2)+i)%2?1:.35));
  // camera
- const hx=FX+10,hy=FY-470*S;let z=1,cx=540,cy=960;
+ const hx=FX+10,hy=FY-420*S;let z=1,cx=540,cy=960;
  if(t>4.9&&t<T.open){{const p=ez((t-4.9)/1.5);z=mix(1,1.22,p);cx=mix(540,470,p);cy=mix(960,1010,p)}}
  if(t>=T.open&&t<T.set){{const q=t<T.face?ez((t-T.open)/.12):1;z=mix(1.22,1,q);
   if(t>T.face){{const p=ez((t-T.face)/.18);z=mix(1,1.55,p)+.07*(t-T.face);cx=mix(540,hx+60,p);cy=mix(960,hy+30,p)}}}}
@@ -177,7 +153,7 @@ function draw(t){{
  // lights out, two eyes blinking
  const dk=t>=T.dark;op('dark',dk?((t-T.dark<.09||(t-T.dark>.16&&t-T.dark<.24))?.35:1):0);
  op('eyes',dk&&t-T.dark>.3?1:0);
- const bl=[.55,.85,1.6].some(q=>Math.abs(t-T.dark-q)<.055)?.08:1;tf('eyes',`translate(${{FX+20}},${{FY-(330+130)*S}}) scale(1.08,${{1.08*bl}})`);
+ const bl=[.55,.85,1.6].some(q=>Math.abs(t-T.dark-q)<.055)?.08:1;tf('eyes',`translate(${{FX}},${{FY-396}}) scale(1,${{bl}})`);
  op('flash',Math.max(t>=T.open?1-(t-T.open)/.18:0,t>=T.hit?.6-(t-T.hit)/.15:0,0));
  for(const[i,s,e]of caps){{const on=t>=s&&t<e,p=s<0?1:back((t-s)/.22);$(i).style.opacity=on?1:0;$(i).style.transform=`scale(${{.6+.4*p}})`}}
  const ep=t-T.end;$('end').style.opacity=cl(ep/.12);$('end').style.transform=`scale(${{.92+.08*back(ep/.35)}})`;
