@@ -105,45 +105,58 @@ def _brow(x0, y0, x1, y1, lift):
     return (f'<path d="M{x0},{y0} Q{mx:.0f},{my - 8:.0f} {x1},{y1} Q{mx:.0f},{my + 6:.0f} {x0},{y0 + 6}Z" fill="#121212" stroke="#121212" stroke-width="7" stroke-linejoin="round"/>')
 
 
-def face(mood="happy", look=18):
-    """Expressions: happy (default), excited, wink, surprised, flat (unimpressed)."""
+def _toon_eye(ex, ey, rx, ry, px, py, lid=0.0):
+    """Classic cartoon eye: tall white oval, heavy outline, solid black pupil with one shine dot."""
+    g = (f'<ellipse cx="{ex}" cy="{ey}" rx="{rx}" ry="{ry}" fill="#fff" stroke="#121212" stroke-width="10"/>'
+         f'<ellipse cx="{ex + px}" cy="{ey + py}" rx="{rx * .42:.0f}" ry="{ry * .4:.0f}" fill="#121212"/>'
+         f'<circle cx="{ex + px + rx * .14:.0f}" cy="{ey + py - ry * .16:.0f}" r="{rx * .12:.0f}" fill="#fff"/>')
+    if lid:
+        edge = ey - ry + 2 * ry * lid
+        g += (f'<clipPath id="tl{ex}"><ellipse cx="{ex}" cy="{ey}" rx="{rx - 4}" ry="{ry - 4}"/></clipPath>'
+              f'<rect x="{ex - rx}" y="{ey - ry}" width="{2 * rx}" height="{edge - ey + ry:.0f}" fill="#e9edef" clip-path="url(#tl{ex})"/>'
+              f'<path d="M{ex - rx + 2},{edge:.0f} L{ex + rx - 2},{edge:.0f}" stroke="#121212" stroke-width="9" stroke-linecap="round"/>')
+    return g
+
+
+def _toon_brow(x0, y0, x1, y1, lift):
+    mx, my = (x0 + x1) / 2, min(y0, y1) - lift
+    return f'<path d="M{x0},{y0} Q{mx:.0f},{my:.0f} {x1},{y1}" stroke="#121212" stroke-width="16" fill="none" stroke-linecap="round"/>'
+
+
+def face(mood="happy", look=30):
+    """Simple bold cartoon face. Expressions: happy (default), excited, wink, surprised, flat (unimpressed).
+    Eyes sit close together and high, turned toward the viewer's right; brows are thick arcs; the mouth is a wide open grin."""
     f, cx, cy = look, CX, CY
-    L, Rr = cx - 52 + f, cx + 52 + f
-    g = [f'<ellipse cx="{cx - 104 + f}" cy="{cy + 38}" rx="34" ry="22" fill="url(#blush)"/><ellipse cx="{cx + 110 + f}" cy="{cy + 34}" rx="34" ry="22" fill="url(#blush)"/>']
+    L, Rr, ey = cx - 34 + f, cx + 42 + f, cy - 46
+    rx, ry = 30, 46
+    lift = {"happy": 22, "excited": 34, "wink": 22, "surprised": 40, "flat": 2}.get(mood, 22)
+    by = ey - ry - 18
+    g = [_toon_brow(L - 34, by + 6, L + 22, by, lift), _toon_brow(Rr - 22, by, Rr + 36, by + 8, lift)]
     if mood == "flat":
-        g += [_brow(L - 40, cy - 76, L + 34, cy - 72, 0), _brow(Rr - 34, cy - 72, Rr + 40, cy - 76, 0),
-              _eye(L, cy - 20, 36, 40, (10, 10), .48), _eye(Rr, cy - 20, 36, 40, (12, 10), .48),
-              f'<path d="M{cx - 54 + f},{cy + 74} Q{cx + 2 + f},{cy + 68} {cx + 58 + f},{cy + 70}" stroke="#121212" stroke-width="10" fill="none" stroke-linecap="round"/>',
-              f'<path d="M{cx + 50 + f},{cy + 62} q12,6 10,18" stroke="#121212" stroke-width="6" fill="none" stroke-linecap="round"/>']
+        g += [_toon_eye(L, ey, rx, ry, 8, 14, .5), _toon_eye(Rr, ey, rx, ry, 10, 14, .5),
+              f'<path d="M{cx - 50 + f},{cy + 60} L{cx + 56 + f},{cy + 56}" stroke="#121212" stroke-width="12" stroke-linecap="round"/>']
         return ''.join(g)
-    big = mood in ("excited", "surprised")
-    lift = {"happy": 14, "excited": 26, "wink": 14, "surprised": 30}.get(mood, 14)
-    ey = cy - 26 - (6 if big else 0)
-    ry = 54 if big else 48
-    g += [_brow(L - 42, cy - 88 - lift // 2, L + 34, cy - 92 - lift // 2, lift), _brow(Rr - 34, cy - 94 - lift // 2, Rr + 42, cy - 90 - lift // 2, lift)]
     if mood == "wink":
-        g += [_eye(L, ey, 36, ry, (12, 8)),
-              f'<path d="M{Rr - 36},{ey + 4} Q{Rr},{ey - 26} {Rr + 36},{ey + 4}" stroke="#121212" stroke-width="10" fill="none" stroke-linecap="round"/>'
-              f'<path d="M{Rr - 30},{ey + 16} Q{Rr},{ey + 6} {Rr + 30},{ey + 16}" stroke="#8d989e" stroke-width="4" fill="none" stroke-linecap="round"/>']
-    else:
-        g += [_eye(L, ey, 36, ry, (12, 8) if mood != "surprised" else (0, 0)), _eye(Rr, ey, 36, ry, (12, 8) if mood != "surprised" else (0, 0))]
-    if mood == "surprised":
-        g += [f'<ellipse cx="{cx + 4 + f}" cy="{cy + 82}" rx="30" ry="38" fill="url(#mouthg)" {INK}/>'
-              f'<ellipse cx="{cx + 4 + f}" cy="{cy + 100}" rx="18" ry="12" fill="url(#tongue)"/>']
+        g += [_toon_eye(L, ey, rx, ry, 8, 4),
+              f'<path d="M{Rr - 30},{ey + 6} Q{Rr},{ey - 22} {Rr + 30},{ey + 6}" stroke="#121212" stroke-width="12" fill="none" stroke-linecap="round"/>']
+    elif mood == "surprised":
+        g += [_toon_eye(L, ey - 6, rx + 4, ry + 6, 0, 0), _toon_eye(Rr, ey - 6, rx + 4, ry + 6, 0, 0),
+              f'<ellipse cx="{cx + 6 + f}" cy="{cy + 74}" rx="30" ry="40" fill="#5a0f12" stroke="#121212" stroke-width="10"/>'
+              f'<path d="M{cx - 14 + f},{cy + 100} Q{cx + 6 + f},{cy + 84} {cx + 26 + f},{cy + 100} Q{cx + 6 + f},{cy + 112} {cx - 14 + f},{cy + 100}Z" fill="#e8453c"/>']
         return ''.join(g)
-    drop = 28 if mood == "excited" else 0
-    m0, m1 = cx - 86 + f, cx + 92 + f
-    mouth = f'M{m0},{cy + 40} C{cx - 40 + f},{cy + 60} {cx + 50 + f},{cy + 60} {m1},{cy + 34} C{cx + 80 + f},{cy + 132 + drop} {cx - 76 + f},{cy + 136 + drop} {m0},{cy + 40}Z'
+    else:
+        g += [_toon_eye(L, ey, rx, ry, 8, 4), _toon_eye(Rr, ey, rx, ry, 10, 4)]
+    drop = 22 if mood == "excited" else 0
+    # wide open grin: flat-ish top lip curving up at the corners, deep round bottom, red tongue
+    m0, m1, top = cx - 96 + f, cx + 88 + f, cy + 18
+    mouth = (f'M{m0},{top} C{cx - 50 + f},{top + 34} {cx + 40 + f},{top + 34} {m1},{top - 6} '
+             f'C{cx + 80 + f},{top + 110 + drop} {cx - 20 + f},{top + 132 + drop} {cx - 56 + f},{top + 100 + drop} C{cx - 80 + f},{top + 80} {m0 - 4},{top + 30} {m0},{top}Z')
     g += [f'<clipPath id="mc"><path d="{mouth}"/></clipPath>',
-          f'<path d="{mouth}" fill="url(#mouthg)"/>',
-          f'<g clip-path="url(#mc)">'
-          f'<path d="M{m0},{cy + 30} C{cx - 30 + f},{cy + 58} {cx + 44 + f},{cy + 58} {m1},{cy + 26} L{m1},{cy + 58} C{cx + 40 + f},{cy + 82} {cx - 30 + f},{cy + 82} {m0},{cy + 62}Z" fill="#fff"/>'
-          f'<path d="M{m0},{cy + 62} C{cx - 30 + f},{cy + 82} {cx + 40 + f},{cy + 82} {m1},{cy + 58}" stroke="#c9d0d4" stroke-width="5" fill="none"/>'
-          + ''.join(f'<path d="M{cx + x + f},{cy + 54} L{cx + x + f},{cy + 76}" stroke="#d5dadd" stroke-width="3"/>' for x in (-40, -10, 22, 52)) +
-          f'<ellipse cx="{cx + 6 + f}" cy="{cy + 124 + drop}" rx="58" ry="{30 + drop // 3}" fill="url(#tongue)"/>'
-          f'<path d="M{cx + 6 + f},{cy + 104 + drop} L{cx + 6 + f},{cy + 128 + drop}" stroke="#c23f55" stroke-width="4" stroke-linecap="round"/></g>',
-          f'<path d="{mouth}" fill="none" {INK}/>',
-          f'<path d="M{m0 - 10},{cy + 30} q8,10 4,22 M{m1 + 10},{cy + 24} q-8,10 -4,22" stroke="#121212" stroke-width="6" fill="none" stroke-linecap="round"/>']
+          f'<path d="{mouth}" fill="#5a0f12"/>',
+          f'<g clip-path="url(#mc)"><ellipse cx="{cx - 4 + f}" cy="{top + 118 + drop}" rx="66" ry="{40 + drop // 2}" fill="#e8453c"/>'
+          f'<path d="M{cx - 70 + f},{top + 100 + drop} Q{cx - 4 + f},{top + 70 + drop} {cx + 62 + f},{top + 98 + drop}" stroke="#b8262a" stroke-width="5" fill="none"/></g>',
+          f'<path d="{mouth}" fill="none" stroke="#121212" stroke-width="10" stroke-linejoin="round"/>',
+          f'<path d="M{m0 - 12},{top - 10} Q{m0 - 4},{top + 2} {m0 + 2},{top - 2} M{m1 + 12},{top - 18} Q{m1 + 4},{top - 6} {m1 - 2},{top - 8}" stroke="#121212" stroke-width="8" fill="none" stroke-linecap="round"/>']
     return ''.join(g)
 
 

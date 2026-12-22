@@ -63,12 +63,12 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 .hero p{font-size:18px;max-width:34em;color:#e3efe6}
 .when{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.12);border-radius:999px;padding:8px 16px;font-weight:600;margin-top:8px}
 .when i{width:10px;height:10px;border-radius:50%;background:var(--red);display:block}
-.hero .art{position:relative;justify-self:center;width:min(100%,420px);padding:0 0 0 70px}
-.hero .mascot{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 26px rgba(0,0,0,.45));animation:wave 3.2s ease-in-out infinite;transform-origin:50% 100%}
-.hero .logo{position:absolute;left:0;bottom:4%;width:150px;height:auto;display:block;z-index:1;filter:drop-shadow(0 12px 28px rgba(0,0,0,.45))}
+.hero .art{position:relative;justify-self:center;width:min(100%,440px);padding:0 150px 20px 0}
+.hero .mascot{position:absolute;right:0;bottom:0;width:165px;height:auto;display:block;filter:drop-shadow(0 10px 20px rgba(0,0,0,.45));animation:wave 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.hero .logo{width:100%;max-width:330px;height:auto;display:block;filter:drop-shadow(0 12px 28px rgba(0,0,0,.45))}
 @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-2.5deg) translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.hero .mascot{animation:none}}
-@media(max-width:760px){.hero{background:linear-gradient(180deg,rgba(20,45,30,.55) 0%,rgba(20,45,30,.92) 55%),url(img/top20-background.jpg) center/cover no-repeat,var(--deep)}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{order:-1;width:240px;padding-left:46px}.hero .logo{width:96px}}
+@media(max-width:760px){.hero{background:linear-gradient(180deg,rgba(20,45,30,.55) 0%,rgba(20,45,30,.92) 55%),url(img/top20-background.jpg) center/cover no-repeat,var(--deep)}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{order:-1;width:260px;padding:0 96px 10px 0}.hero .mascot{width:100px}}
 </style>
 <header class="band hero"><div class="wrap">
   <div>
@@ -76,7 +76,7 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
     <p>The Top 20 biggest markdowns of the day across every category, plus six top-20 lists for clubs, clothing, shoes, accessories, bags and carts, ranked so you see the real savings first. A deal that sits on a list for more than a week is swapped out for a fresh one.</p>
     <div class="when"><i></i><span id="stamp">New lists every day at 8:00 AM Eastern</span></div>
   </div>
-  <div class="art"><img class="logo" src="img/top20-logo.png" alt="Top 20 Daily Golf Deals logo" width="340" height="340"><img class="mascot" src="img/mascot.png?v=3" alt="Our mascot: a smiling golf ball in a green T20 cap, waving and holding a driver" width="699" height="654"></div>
+  <div class="art"><img class="logo" src="img/top20-logo.png" alt="Top 20 Daily Golf Deals logo" width="340" height="340"><img class="mascot" src="img/mascot.png?v=4" alt="Our mascot: a smiling golf ball in a green T20 cap, waving and holding a driver" width="699" height="654"></div>
 </div></header>
 
 <style>
