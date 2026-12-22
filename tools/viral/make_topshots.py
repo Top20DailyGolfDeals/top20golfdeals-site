@@ -10,7 +10,8 @@ import html, json, pathlib, re, sys
 import kit
 bh, rig, INK, np = kit.bh, kit.rig, kit.INK, kit.np
 inner = lambda s: re.sub(r"^<svg[^>]*>|</svg>$", "", s)
-INTRO, OUTRO, HIT = 2.0, 4.0, .75
+INTRO, OUTRO, HIT = 4.0, 4.0, .75               # DJ: 4 seconds, so people can read the title
+TEE = 1.8                                        # he waggles this long before the title swing
 CUT = {"near": 1.7, "drive": 1.35, "holeout": 1.7, "dunk": 1.75, "putt": 2.9}       # when each shot moves to its second view
 LEN = {"near": 5.0, "drive": 5.2, "holeout": 5.0, "dunk": 4.6, "putt": 6.4}
 LAND = {"near": 2.75, "drive": 3.9, "holeout": 3.55, "dunk": 2.45, "putt": 4.75}    # when the result shows
@@ -137,7 +138,7 @@ def build(src, out, post_date):
 .fn{margin-top:12px;font:600 28px A;color:rgba(255,255,255,.92);text-shadow:0 1px 5px rgba(0,0,0,.7)}#fl{position:absolute;inset:0;background:#fff;opacity:0}"""
     css = css.replace("HATSCALE", "1.1" if rig.HAT == "santa" else "1")          # the Santa cap makes the picture taller
     cfg = [{**{k: s.get(k) for k in ("kind", "yards", "carry", "feet", "flip", "happy")}, "t0": T0[i], "len": LEN[s["kind"]], "cut": CUT[s["kind"]], "land": LAND[s["kind"]]} for i, s in enumerate(shots)]
-    js = f"""const BT=492,BX=474,BP=410,N={n},INTRO={INTRO},HIT={HIT},END={t},PX={PX},CX={CX},CY={CY},RX={RX},S={json.dumps(cfg)},SL='translate({rig.SHOULDER_L[0]},{rig.SHOULDER_L[1]})',LD={rig.L_DOWN};
+    js = f"""const TEE={TEE},BT=492,BX=474,BP=410,N={n},INTRO={INTRO},HIT={HIT},END={t},PX={PX},CX={CX},CY={CY},RX={RX},S={json.dumps(cfg)},SL='translate({rig.SHOULDER_L[0]},{rig.SHOULDER_L[1]})',LD={rig.L_DOWN};
 """ + r"""
 const show=(i,v)=>$(i).style.display=v?'':'none',css=(i,k,v)=>$(i).style[k]=v,lerp=mix;
 const bez=(p,a,b,c)=>[0,1].map(k=>(1-p)*(1-p)*a[k]+2*p*(1-p)*b[k]+p*p*c[k]);
@@ -166,8 +167,8 @@ function greenBall(i,s,u){let x,y,inC=false,f=null,q=0;const L=s.land;
 function draw(t){
  const end=t>=END,ti=t<INTRO;let k=-1;for(let i=0;i<N;i++)if(t>=S[i].t0&&!end)k=i;
  show('T',ti);css('ti','display',ti?'':'none');css('bug','display',end||ti?'none':'');css('chips','display',end||ti?'none':'');let fl=0,shake=0;
- if(ti){swing('t',t+.2);const f=q=>bez(q,[BT,1742],[830,560],[925,985]),p=cl((t+.2-HIT)/1.0),e=1-Math.pow(1-p,1.6),P=f(e);path('tt',f,t+.2>HIT?e:-1);tf('bt',`translate(${P[0]},${P[1]}) scale(${mix(1,.22,Math.pow(e,.6))})`);
-  tf('zt',`translate(540,1100) scale(${1+.03*t}) translate(-540,-1100)`)}
+ if(ti){const u=t-TEE;if(u<HIT-.66){const w=cl((HIT-.66-u)*4);swingAs('t',-.1*w*Math.abs(Math.sin(t*4)));tf('hdt',`rotate(${1.5*Math.sin(t*4)} 0 -180)`)}else swing('t',u);const f=q=>bez(q,[BT,1742],[830,560],[925,985]),p=cl((u-HIT)/1.0),e=1-Math.pow(1-p,1.6),P=f(e);path('tt',f,u>HIT?e:-1);tf('bt',`translate(${P[0]},${P[1]}) scale(${mix(1,.22,Math.pow(e,.6))})`);
+  tf('zt',`translate(540,1100) scale(${1+.015*t}) translate(-540,-1100)`)}
  for(let i=0;i<N;i++){const s=S[i],on=i==k,u=t-s.t0,B=on&&u>=s.cut;show('A'+i,on&&!B);show('B'+i,B);css('h'+i,'opacity',on?1:0);css('r'+i,'opacity',0);css('k'+i,'opacity',0);
   const c=$('p'+i);c.style.background=on?'#ffd84a':i<k?'#2f8f52':'rgba(10,30,20,.45)';c.style.color=on?'#121212':'#fff';c.style.transform=`scale(${on?1.12:1})`;if(!on)continue;
   css('h'+i,'transform',`scale(${.7+.3*back(u/.25)})`);
@@ -208,7 +209,7 @@ def sound(shots, T0, end, dur, path):
     def cup(t):
         for j in range(3):
             x = s.x(.09); s.put(np.sin(2 * np.pi * (520 - 60 * j) * x) * np.exp(-x / .025), t + j * .085, .5 / (j + 1))
-    crack(HIT - .2)
+    crack(TEE + HIT)
     for t0, sh in zip(T0, shots):
         k = sh["kind"]; land = t0 + LAND[k]
         s.put(s.noise(.25, 800, 7000) * np.sin(np.pi * s.x(.25) / .25), t0 - .14, .25)
