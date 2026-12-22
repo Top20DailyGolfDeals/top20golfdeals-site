@@ -234,7 +234,7 @@ def rot_sprite(spr, px, py, ang):
 def render(deals_path, out_dir, preview_times=None):
     data = json.loads(pathlib.Path(deals_path).read_text())
     date = ms.list_date(data)
-    total = sum(len(v) for v in data.get("lists", {}).values())
+    TH = ms.daily_theme.theme_for(data)
     L_ = data.get("lists", {})
     first = lambda k, f=lambda d: True: next((d for d in L_.get(k, []) if f(d) and d.get("was")), None)
     hx, hy = GX + HAND[0], STAND_Y + HAND[1]
@@ -268,9 +268,9 @@ top20dailygolfdeals.com · {html.escape(date)} · #ad</div>""", W, H, 1),
 <div style="display:inline-block;font:800 120px/1 A;color:#ffd84a;-webkit-text-stroke:8px #121212;transform:rotate(-6deg);text-shadow:0 10px 0 #121212">IN THE<br>HOLE!</div></div>""", W, H, 1),
         "outro": (f"""<div style="position:absolute;left:0;right:0;top:520px;text-align:center;color:#fff">
 <img src="{logo}" style="width:440px;height:440px;filter:drop-shadow(0 24px 60px rgba(0,0,0,.6))">
-<div style="font:800 92px/1.02 A;margin-top:46px">All {total} Deals</div>
-<div style="display:inline-block;margin-top:34px;background:#db5538;border-radius:22px;padding:22px 44px;font:800 58px A">Link in Bio</div>
-<div style="font:600 40px I;margin-top:26px;color:#ffd9cf">{html.escape(date)}</div>
+<div style="display:table;margin:46px auto 0;background:{TH["pop"]};border-radius:22px;padding:22px 44px;font:800 72px A">Link in Bio</div>
+<div style="font:800 70px/1.05 A;margin-top:30px;color:{TH["accent"]}">for All Today's Deals</div>
+<div style="font:600 40px I;margin-top:22px;color:#fff">{html.escape(date)}</div>
 <div style="font:500 32px I;margin-top:20px;color:#d5e5da">#ad · We may earn a commission from links.<br>Prices change fast; check the store before you buy.</div></div>""", W, H, 1),
     }
     for i, (tag, d, _, _) in enumerate(stops):
@@ -287,7 +287,7 @@ top20dailygolfdeals.com · {html.escape(date)} · #ad</div>""", W, H, 1),
             sp[k] = (spr, x0 - 540 * lv, y0 - GROUND * lv)   # offset of sprite from the feet point
         sp["ball"] = (LV[lv]["ball"], -40 * lv, -40 * lv)
         SPR[lv] = sp
-    end_bg = ms.background()
+    end_bg = ms.background(TH)
     eb_h, eb_w = end_bg.shape[:2]
     end_bg = cv2.resize(end_bg[(eb_h - H) // 2:(eb_h - H) // 2 + H, (eb_w - W) // 2:(eb_w - W) // 2 + W], (W, H))
 

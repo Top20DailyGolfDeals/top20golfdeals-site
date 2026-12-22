@@ -8,6 +8,8 @@ Usage: python3 tools/make_short.py [deals.json] [out_dir]
 Writes out_dir/short.mp4 (and short-music.wav).
 """
 import base64, html, json, math, pathlib, subprocess, sys, wave
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import daily_theme  # noqa: E402
 import numpy as np, cv2
 from playwright.sync_api import sync_playwright
 
@@ -73,7 +75,8 @@ def css():
 def layers(deals_path, tmp):
     data = json.loads(pathlib.Path(deals_path).read_text())
     date = list_date(data)
-    total = sum(len(v) for v in data.get("lists", {}).values())
+    t = daily_theme.theme_for(data)
+    dk, pop, ac = t["dark"], t["pop"], t["accent"]
     logo = "data:image/png;base64," + b64(ROOT / "img/top20-logo.png")
     items = []
     for key, title in LISTS:
@@ -83,16 +86,16 @@ def layers(deals_path, tmp):
     pages = {}
     pages["bg_text"] = f"""<div style="position:absolute;left:0;right:0;top:70px;display:flex;justify-content:center;align-items:center;gap:22px">
 <img src="{logo}" style="width:120px;height:120px"><div style="color:#fff;font:800 44px A;line-height:1.05">Top 20 Daily<br>Golf Deals</div></div>
-<div style="position:absolute;left:0;right:0;bottom:150px;text-align:center;color:#fff;font:700 38px A">Full Lists: Link in Bio</div>
+<div style="position:absolute;left:0;right:0;bottom:150px;text-align:center;color:#fff;font:700 38px A">Link in Bio for All Today's Deals</div>
 <div style="position:absolute;left:0;right:0;bottom:100px;text-align:center;color:#d5e5da;font:500 30px I">top20dailygolfdeals.com · {html.escape(date)} · #ad</div>"""
     pages["intro"] = f"""<div style="position:absolute;left:0;right:0;top:560px;text-align:center;color:#fff">
 <img src="{logo}" style="width:520px;height:520px;filter:drop-shadow(0 24px 60px rgba(0,0,0,.6))">
 <div style="font:800 96px/1.02 A;margin-top:50px">Today's #1<br>Golf Deals</div>
-<div style="font:600 40px I;margin-top:26px;color:#ffd9cf">{html.escape(date)} · One from Each List</div></div>"""
+<div style="font:600 40px I;margin-top:26px;color:{ac}">{html.escape(date)} · One from Each List</div></div>"""
     pages["outro"] = f"""<div style="position:absolute;left:0;right:0;top:520px;text-align:center;color:#fff">
 <img src="{logo}" style="width:440px;height:440px;filter:drop-shadow(0 24px 60px rgba(0,0,0,.6))">
-<div style="font:800 92px/1.02 A;margin-top:46px">All {total} Deals</div>
-<div style="display:inline-block;margin-top:34px;background:#db5538;border-radius:22px;padding:22px 44px;font:800 58px A">Link in Bio</div>
+<div style="display:table;margin:46px auto 0;background:{pop};border-radius:22px;padding:22px 44px;font:800 72px A">Link in Bio</div>
+<div style="font:800 70px/1.05 A;margin-top:30px;color:{ac}">for All Today's Deals</div>
 <div style="font:500 32px I;margin-top:30px;color:#d5e5da">#ad · We may earn a commission from links.<br>Prices change fast; check the store before you buy.</div></div>"""
     for i, (title, d) in enumerate(items):
         bx, by = BALL_C[0] - BALL_D // 2, BALL_C[1] - BALL_D // 2
@@ -103,16 +106,16 @@ radial-gradient(circle at 12px 12px,rgba(70,85,75,.16) 0 9px,rgba(255,255,255,0)
 radial-gradient(circle at 12px 12px,rgba(70,85,75,.16) 0 9px,rgba(255,255,255,0) 11px) 17px 17px/34px 34px,
 radial-gradient(circle at 32% 26%,#ffffff 0 18%,#eef1ee 48%,#d3d9d4 78%,#b7bfb9 100%);
 display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 150px">
-<div style="background:#1b3a27;color:#fff;border-radius:999px;padding:12px 28px;font:800 30px A">#1 in {html.escape(tc(title))}</div>
+<div style="background:{dk};color:#fff;border-radius:999px;padding:12px 28px;font:800 30px A">#1 in {html.escape(tc(title))}</div>
 <div style="font:800 62px/1.05 A;color:#13201a;margin-top:30px">{html.escape(d['name'])}</div>
 <div style="font:500 32px/1.3 I;color:#4d5e55;margin-top:18px">{html.escape(blurb(d))}</div>
 <div style="display:flex;align-items:baseline;gap:20px;margin-top:26px">
-<div style="font:800 92px A;color:#254d33">{money(d['now'])}</div>
+<div style="font:800 92px A;color:{dk}">{money(d['now'])}</div>
 <div style="font:500 42px I;color:#7a8a81;text-decoration:line-through">{money(d['was'])}</div></div>
 <div style="font:600 30px I;color:#4d5e55;margin-top:6px">at {html.escape(d['store'])}</div></div>"""
         off = round((1 - d["now"] / d["was"]) * 100)
         pages[f"badge{i}"] = f"""<div style="position:absolute;left:{BADGE_C[0]-140}px;top:{BADGE_C[1]-140}px;width:280px;height:280px;border-radius:50%;
-background:radial-gradient(circle at 35% 30%,#ff8a6b,#db5538 55%,#b83c22);border:10px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.35);
+background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%),{pop};border:10px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.35);
 display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transform:rotate(-8deg)">
 <div style="font:800 96px/0.9 A">{off}%</div><div style="font:800 46px A">Off</div></div>"""
     out = {}
@@ -153,14 +156,17 @@ def over(base, rgba, alpha=1.0, dx=0, dy=0, scale=1.0, center=None, angle=0.0):
     base += lay[:, :, :3].astype(np.float32) * a
 
 
-def background():
-    img = cv2.imread(str(ROOT / "img/top20-background.jpg"))
+def background(theme=None):
+    """Blurred, tinted backdrop: the day's golf scene (daily_theme) or, with no theme, the original photo."""
+    path = daily_theme.scene_jpeg(theme) if theme else ROOT / "img/top20-background.jpg"
+    img = cv2.imread(str(path))
     h, w = img.shape[:2]
     s = max(W * 1.15 / w, H * 1.15 / h)
     img = cv2.resize(img, (int(w * s), int(h * s)), interpolation=cv2.INTER_CUBIC)
     img = cv2.GaussianBlur(img, (0, 0), 6)
     grad = np.linspace(0.45, 0.92, img.shape[0])[:, None, None]
-    tint = np.array([39, 45, 20], np.float32)  # deep green (BGR)
+    hexc = (theme or {}).get("dark", "#142d27")
+    tint = np.array([int(hexc[5:7], 16), int(hexc[3:5], 16), int(hexc[1:3], 16)], np.float32) * 0.8  # BGR
     img = img.astype(np.float32) * (1 - grad) + tint * grad
     return img
 
@@ -428,7 +434,7 @@ def render(deals_path, out_dir, preview_times=None):
     L, n = layers(deals_path, tmp)
     dur = INTRO + n * ITEM + OUTRO
     starts = [INTRO + i * ITEM for i in range(n)]
-    bg = background()
+    bg = background(daily_theme.theme_for(json.loads(pathlib.Path(deals_path).read_text())))
     bh, bw = bg.shape[:2]
 
     def frame(tt):

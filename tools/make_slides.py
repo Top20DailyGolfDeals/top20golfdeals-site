@@ -7,6 +7,9 @@ Writes 01-cover.png ... 07-carts.png at 1080x1350 (4:5, fits Instagram, Facebook
 import base64, html, json, pathlib, sys
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import daily_theme  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LISTS = [("clubs", "Golf Clubs"), ("apparel", "Clothing & Accessories"), ("shoes", "Golf Shoes"),
          ("accessories", "Golf Accessories"), ("bags", "Golf Bags"), ("carts", "Golf Carts")]
@@ -41,35 +44,36 @@ def money(n):
     return f"${n:,.2f}" if isinstance(n, (int, float)) else html.escape(str(n))
 
 
-def page(body, logo, bg):
+def page(body, logo, bg, t):
+    dk, pop, ac = t["dark"], t["pop"], t["accent"]
     fa, fi = b64(ROOT / "tools/fonts/Archivo.ttf"), b64(ROOT / "tools/fonts/Inter.ttf")
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:A;src:url(data:font/ttf;base64,{fa});font-weight:100 900}}
 @font-face{{font-family:I;src:url(data:font/ttf;base64,{fi});font-weight:100 900}}
 *{{box-sizing:border-box;margin:0}}
 body{{width:1080px;height:1350px;font-family:I,sans-serif;color:#13201a;background:#f3f7f2;overflow:hidden}}
-.top{{background:#1b3a27;color:#fff;padding:44px 56px 36px;display:flex;align-items:center;gap:26px}}
+.top{{background:{dk};color:#fff;padding:44px 56px 36px;display:flex;align-items:center;gap:26px}}
 .top img{{width:118px;height:118px}}
 .top small{{display:block;font:600 26px I;opacity:.8;margin-bottom:6px}}
 .top h1{{font:800 60px/1.02 A}}
 .rows{{padding:26px 44px 0;display:grid;gap:16px}}
 .row{{background:#fff;border:2px solid #dbe6dd;border-radius:22px;padding:20px 26px;display:grid;grid-template-columns:78px 1fr auto;gap:4px 22px;align-items:center;height:178px}}
-.rk{{grid-row:span 2;font:800 64px A;color:#254d33;text-align:center}}
+.rk{{grid-row:span 2;font:800 64px A;color:{dk};text-align:center}}
 .nm{{font:700 33px/1.15 A;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 .st{{font:500 24px I;color:#4d5e55}}
 .pr{{grid-row:span 2;text-align:right}}
 .pr b{{display:block;font:800 40px A}}
 .pr s{{display:block;font:500 24px I;color:#4d5e55;margin:2px 0 8px}}
-.off{{display:inline-block;background:#db5538;color:#fff;font:800 26px A;border-radius:10px;padding:5px 14px}}
-.foot{{position:absolute;left:0;right:0;bottom:0;background:#254d33;color:#fff;padding:22px 56px;display:flex;justify-content:space-between;font:600 25px I}}
-.cover{{height:1350px;background:linear-gradient(180deg,rgba(20,45,30,.35),rgba(20,45,30,.93) 55%),url(data:image/jpeg;base64,{bg}) center/cover;color:#fff;padding:90px 70px;display:flex;flex-direction:column;align-items:center;text-align:center}}
+.off{{display:inline-block;background:{pop};color:#fff;font:800 26px A;border-radius:10px;padding:5px 14px}}
+.foot{{position:absolute;left:0;right:0;bottom:0;background:{dk};color:#fff;padding:22px 56px;display:flex;justify-content:space-between;font:600 25px I}}
+.cover{{height:1350px;background:linear-gradient(180deg,{dk}40,{dk}ee 58%),url(data:image/jpeg;base64,{bg}) center/cover;color:#fff;padding:90px 70px;display:flex;flex-direction:column;align-items:center;text-align:center}}
 .cover img{{width:400px;height:400px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.5))}}
-.cover h1{{font:800 86px/1.02 A;margin:46px 0 18px}}
-.cover .date{{font:800 64px A;letter-spacing:1px;background:rgba(0,0,0,.28);border:3px solid rgba(255,255,255,.7);border-radius:18px;padding:8px 30px;margin:0 0 22px}}
+.cover h1{{font:800 86px/1.02 A;margin:46px 0 18px;color:{ac};text-shadow:0 4px 18px rgba(0,0,0,.45)}}
+.cover .date{{font:800 64px A;letter-spacing:1px;color:{ac};background:rgba(0,0,0,.28);border:3px solid rgba(255,255,255,.7);border-radius:18px;padding:8px 30px;margin:0 0 22px}}
 .cover p{{font:500 36px/1.35 I;max-width:880px;opacity:.95}}
 .cover ul{{list-style:none;padding:0;margin:34px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:900px}}
-.cover li{{border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 22px;font:700 28px A}}
-.cover .cta{{margin-top:auto;background:#db5538;border-radius:16px;padding:18px 30px;font:800 34px A}}
+.cover li{{border:2px solid {ac};border-radius:999px;padding:10px 22px;font:700 28px A}}
+.cover .cta{{margin-top:auto;background:{pop};border-radius:16px;padding:18px 30px;font:800 34px A}}
 </style></head><body>{body}</body></html>"""
 
 
@@ -79,13 +83,14 @@ def render(deals_path, out_dir):
     date = list_date(data)
     total = sum(len(v) for v in data.get("lists", {}).values())
     logo = "data:image/png;base64," + b64(ROOT / "img/top20-logo.png")
-    bg = b64(ROOT / "img/top20-background.jpg")
+    theme = daily_theme.theme_for(data)
+    bg = b64(daily_theme.scene_jpeg(theme))
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     slides = []
     chips = "".join(f"<li>{html.escape(t)}</li>" for _, t in LISTS)
     slides.append(("01-cover.png", f"""<div class="cover"><img src="{logo}" alt="">
 <h1>Today's Top Golf Deals</h1><div class="date">{html.escape(date)}</div><p>The top 5 from each of our six lists. Swipe through.</p>
-<ul>{chips}</ul><div class="cta">All {total} deals: link in bio · {SITE}</div><p style="font-size:24px;margin-top:18px;opacity:.8">#ad · We may earn a commission from links.</p></div>"""))
+<ul>{chips}</ul><div class="cta">Link in Bio for All Today's Deals</div><p style="font-size:28px;margin-top:14px">{SITE}</p><p style="font-size:24px;margin-top:18px;opacity:.8">#ad · We may earn a commission from links.</p></div>"""))
     for i, (key, title) in enumerate(LISTS, start=2):
         rows = ""
         for r, d in enumerate(lists.get(key, [])[:5], start=1):
@@ -95,13 +100,13 @@ def render(deals_path, out_dir):
                      (f'<span class="off">{off}% Off</span>' if off > 0 else "") +
                      f'</div><div class="st">{html.escape(d["store"])}' + (f' · {html.escape(tc(d["type"]))}' if d.get("type") else "") + '</div></div>')
         body = (f'<div class="top"><img src="{logo}" alt=""><div><small>Top 5 of Today\'s Top 20</small><h1>{html.escape(title)}</h1></div></div>'
-                f'<div class="rows">{rows}</div><div class="foot"><span>Full list: link in bio · {SITE}</span><span>#ad · {html.escape(date)}</span></div>')
+                f'<div class="rows">{rows}</div><div class="foot"><span>Link in Bio for All Today&#39;s Deals</span><span>#ad · {html.escape(date)}</span></div>')
         slides.append((f"{i:02d}-{key}.png", body))
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
         for name, body in slides:
-            pg.set_content(page(body, logo, bg))
+            pg.set_content(page(body, logo, bg, theme))
             pg.wait_for_timeout(150)
             pg.screenshot(path=str(out / name))
         b.close()
@@ -112,7 +117,7 @@ def render(deals_path, out_dir):
             d = top[0]
             off = round((1 - d["now"] / d["was"]) * 100) if d.get("was") else 0
             cap.append(f"\u2022 {title}: {d['name']}, {money(d['now'])}" + (f" ({off}% Off)" if off > 0 else "") + f" at {d['store']}")
-    cap += ["", f"All {total} deals, updated every morning: link in bio ({SITE})",
+    cap += ["", f"Link in Bio for All Today's Deals ({SITE}), updated every morning",
             "Prices change fast; check the store before you buy.", "",
             "#ad We may earn a commission from links, at no cost to you.", "",
             "#golf #golfdeals #golfgear #golfclubs #golfsale #golfshoes #golfbag"]
@@ -127,7 +132,7 @@ def render(deals_path, out_dir):
             off = round((1 - d["now"] / d["was"]) * 100) if d.get("was") else 0
             if off > 0:
                 xs.append(f"{title}: {off}% off")
-    tail = ["", f"All {total} deals: {url}", "#ad #golf #golfdeals"]
+    tail = ["", f"Link in Bio for All Today's Deals, or tap: {url}", "#ad #golf #golfdeals"]
 
     def xlen(lines):
         t = "\n".join(lines)
