@@ -1,6 +1,7 @@
 """'Guess the price' video: three real deals from the day's list, three choices each, then the real price.
 Usage: python3 tools/viral/make_guess.py deals.json OUT_DIR PHOTO_DIR [POST_DATE]   (then tools/viral/film.js; it prints the duration and the three deals)
-PHOTO_DIR holds one real product photo per deal and photos.json. Run it once to learn which photos are missing.
+PHOTO_DIR holds one real product photo per deal and photos.json; the deals named there are the rounds, in that order.
+With fewer than three photos it suggests deals and stops, so you know which photos to look for.
 """
 import base64, datetime, html, json, pathlib, sys
 import kit
@@ -45,9 +46,11 @@ def choices(d, seed):
 
 def build(path, out, photos, post=None):
     data = json.loads(pathlib.Path(path).read_text()); picks, day = pick(data, post)
-    missing = [d for _, d in picks if d["name"] not in photos_index(photos)]
-    if missing:
-        sys.exit("no photo yet for:\n" + "\n".join(f'{d["name"]}  {d["url"]}' for d in missing))
+    have = photos_index(photos)
+    if len(have) < 3:
+        sys.exit("needs three product photos. Suggested deals:\n" + "\n".join(f'{d["name"]}  {d["url"]}' for _, d in picks))
+    by_name = {d["name"]: d for v in data["lists"].values() for d in v}
+    picks = [(None, by_name[n]) for n in have]           # a KeyError here means the deal has left the list
     date = datetime.date.fromisoformat(data["date"]).strftime("%m/%d/%Y")
     n = len(picks); dur = n * ROUND + OUTRO; money = lambda v: f"${v:,.2f}"
     rounds, meta = "", []
