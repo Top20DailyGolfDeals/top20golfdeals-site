@@ -17,19 +17,28 @@ PX = 13                                                                         
 
 
 def club(kind):
-    """Club hanging from the glove at (100,150), its head on the ground near (129,356)."""
-    if kind == "driver":
-        return rig.m.driver(100, 150, 8, 208)
-    shaft = ('<path d="M100,150 L128,350" stroke="#121212" stroke-width="16" stroke-linecap="round"/><path d="M100,150 L128,350" stroke="#c7cdd1" stroke-width="7" stroke-linecap="round"/>')
-    head = "M118,322 L142,330 C176,330 196,346 190,374 L122,378 C112,362 112,340 118,322Z" if kind == "iron" else "M88,350 H188 V376 H88Z"
+    """An iron or putter in place of the driver in rig.swing_parts(): grip at (0,-46), head on the ground near (0,262)."""
+    shaft = "".join(f'<path d="M0,-46 L0,{y}" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>' for c, w, y in (("#121212", 16, 250), ("#c7cdd1", 7, 250), ("#121212", 18, 14)))
+    head = "M-12,222 L14,230 C50,232 68,248 62,274 L-8,278 C-18,262 -18,242 -12,222Z" if kind == "iron" else "M-34,250 H60 V276 H-34Z"
     return shaft + f'<path d="{head}" fill="#dfe4e7" {INK}/>'
 
 
+def swinger(i, kind):
+    """rig's two-handed swing with ids of its own, since each scene has a golfer."""
+    g = rig.swing_parts().replace('id="sw', f'id="{i}sw')
+    if kind != "driver":
+        g = re.sub(rf'(<g id="{i}swC">).*?(</g><path id="{i}swLo")', lambda m: m[1] + club(kind) + m[2], g, flags=re.S)
+        assert g.count("#dfe4e7") == 1
+    return g
+
+
+# the same swing, for the golfer whose ids start with K
+SWING_JS = rig.SWING_JS.replace("function swing(q)", "function swingAs(K,q)").replace("$(i)", "$(K+i)").replace("tf(i,", "tf(K+i,")
+
+
 def golfer(i, kind, x, y, s):
-    arm = rig._limb(-14, -8, 0, 0) + rig._pic("arm_r", *rig.JOINT_R)
-    g = club(kind) + arm
-    return (f'<ellipse cx="{x}" cy="{y + 4}" rx="{210 * s:.0f}" ry="{26 * s:.0f}" opacity=".22"/><g id="m{i}" transform="translate({x},{y}) scale({s})"><g id="ab{i}">{g}</g>{rig.legs()}'
-            f'<g transform="translate({rig.SHOULDER_L[0]},{rig.SHOULDER_L[1]}) rotate({rig.L_DOWN})">{rig.left_arm()}</g><g id="hd{i}">{rig.body()}</g><g id="af{i}">{g}</g></g>')
+    return (f'<ellipse cx="{x}" cy="{y + 4}" rx="{210 * s:.0f}" ry="{26 * s:.0f}" opacity=".22"/><g id="m{i}" transform="translate({x},{y}) scale({s})">{rig.legs()}'
+            f'<g id="hd{i}">{rig.body()}</g>{swinger(i, kind)}</g>')
 
 
 def fan(i, x, y, s):
@@ -124,17 +133,17 @@ def build(src, out):
 .sub{display:table;margin:38px auto 0;background:#e02020;border-radius:60px;padding:24px 66px;font:900 66px A}.e3{font:800 54px A;margin-top:38px}.e4{font:600 42px A;margin-top:12px;color:#d5e5da}#em{width:560px;margin-top:34px}
 .fn{margin-top:12px;font:600 28px A;color:rgba(255,255,255,.92);text-shadow:0 1px 5px rgba(0,0,0,.7)}#fl{position:absolute;inset:0;background:#fff;opacity:0}"""
     cfg = [{**{k: s.get(k) for k in ("kind", "yards", "carry", "feet")}, "t0": T0[i], "len": LEN[s["kind"]], "cut": CUT[s["kind"]], "land": LAND[s["kind"]]} for i, s in enumerate(shots)]
-    js = f"""const N={n},INTRO={INTRO},HIT={HIT},END={t},PX={PX},CX={CX},CY={CY},RX={RX},S={json.dumps(cfg)},SR='translate({rig.SHOULDER_R[0]},{rig.SHOULDER_R[1]})',SL='translate({rig.SHOULDER_L[0]},{rig.SHOULDER_L[1]})',LD={rig.L_DOWN};
+    js = f"""const BT=492,BX=474,BP=410,N={n},INTRO={INTRO},HIT={HIT},END={t},PX={PX},CX={CX},CY={CY},RX={RX},S={json.dumps(cfg)},SL='translate({rig.SHOULDER_L[0]},{rig.SHOULDER_L[1]})',LD={rig.L_DOWN};
 """ + r"""
 const show=(i,v)=>$(i).style.display=v?'':'none',css=(i,k,v)=>$(i).style[k]=v,lerp=mix;
 const bez=(p,a,b,c)=>[0,1].map(k=>(1-p)*(1-p)*a[k]+2*p*(1-p)*b[k]+p*p*c[k]);
 const bits={};S.forEach((s,i)=>{if(!$('bits'+i))return;let r=11+i;const rnd=()=>(r=r*16807%2147483647)/2147483647;bits[i]=[...Array(44)].map((_,k)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');
  e.setAttribute('d','M-13,-9 L13,-11 L15,9 L-11,11Z');e.setAttribute('fill',['#ffd84a','#fff','#e2452f','#3f97e8'][k%4]);e.setAttribute('stroke','#121212');e.setAttribute('stroke-width',3);$('bits'+i).append(e);return{e,a:-Math.PI*rnd(),v:350+rnd()*950,r:rnd()*900-450}})});
 function path(id,f,p,from=0){let d='';for(let q=Math.max(0,from);q<=p+1e-6;q+=.025){const c=f(q);d+=(d?'L':'M')+c[0].toFixed(1)+','+c[1].toFixed(1)}$(id).setAttribute('d',d||'M0,0')}
-function swing(i,u,small){// u = seconds; contact at HIT with the arm at 0
- const B=small?26:112,F=small?-30:-150,back_=small?.45:.5;let a;
- if(u<HIT-.16)a=B*ez((u-(HIT-.16-back_))/(back_-.06));else if(u<HIT)a=B*(1-Math.pow((u-HIT+.16)/.16,1.6));else a=F*ez((u-HIT)/(small?.3:.24));
- const front=a>-12;show('af'+i,front);show('ab'+i,!front);for(const k of['af','ab'])tf(k+i,`${SR} rotate(${a})`);tf('hd'+i,`rotate(${-2.5*ez((u-HIT)/.3)} 0 -180)`)}
+function swing(i,u,small){// u = seconds; contact at HIT
+ const B=small?.17:1,F=small?.2:1,back_=small?.45:.5;let q;
+ if(u<HIT-.16)q=-B*ez((u-(HIT-.16-back_))/(back_-.06));else if(u<HIT)q=-B*(1-Math.pow((u-HIT+.16)/.16,1.6));else q=F*ez((u-HIT)/(small?.3:.28));
+ swingAs(i,q);tf('hd'+i,`rotate(${-2.5*ez((u-HIT)/.3)} 0 -180)`)}
 function flight(i,ti,u,a,b,c,L,s1){const p=cl((u-HIT)/L),e=1-Math.pow(1-p,1.7),f=q=>bez(q,a,b,c);const P=f(e);
  tf('b'+i,`translate(${P[0]},${P[1]}) scale(${lerp(1,s1,Math.pow(e,.6))})`);path(ti,f,u>HIT?e:-1)}
 function cheer(i,u,on,sad){const w=$('w'+i),h=on?Math.abs(Math.sin(u*9))*60:0;tf('w'+i,`translate(${w.dataset.x},${w.dataset.y-h}) scale(${w.dataset.s})`);tf('wl'+i,`${SL} rotate(${on?16*Math.sin(u*17):LD+(sad?0:8*Math.sin(u*5))})`);show('wh'+i,!sad);show('wf'+i,sad)}
@@ -152,15 +161,15 @@ function greenBall(i,s,u){let x,y,inC=false,f=null,q=0;const L=s.land;
 function draw(t){
  const end=t>=END,ti=t<INTRO;let k=-1;for(let i=0;i<N;i++)if(t>=S[i].t0&&!end)k=i;
  show('T',ti);css('ti','display',ti?'':'none');css('bug','display',end||ti?'none':'');css('chips','display',end||ti?'none':'');let fl=0,shake=0;
- if(ti){swing('t',t+.2);const f=q=>bez(q,[668,1676],[760,560],[925,985]),p=cl((t+.2-HIT)/1.0),e=1-Math.pow(1-p,1.6),P=f(e);path('tt',f,t+.2>HIT?e:-1);tf('bt',`translate(${P[0]},${P[1]}) scale(${mix(1,.22,Math.pow(e,.6))})`);
+ if(ti){swing('t',t+.2);const f=q=>bez(q,[BT,1742],[830,560],[925,985]),p=cl((t+.2-HIT)/1.0),e=1-Math.pow(1-p,1.6),P=f(e);path('tt',f,t+.2>HIT?e:-1);tf('bt',`translate(${P[0]},${P[1]}) scale(${mix(1,.22,Math.pow(e,.6))})`);
   tf('zt',`translate(540,1100) scale(${1+.03*t}) translate(-540,-1100)`)}
  for(let i=0;i<N;i++){const s=S[i],on=i==k,u=t-s.t0,B=on&&u>=s.cut;show('A'+i,on&&!B);show('B'+i,B);css('h'+i,'opacity',on?1:0);css('r'+i,'opacity',0);css('k'+i,'opacity',0);
   const c=$('p'+i);c.style.background=on?'#ffd84a':i<k?'#2f8f52':'rgba(10,30,20,.45)';c.style.color=on?'#121212':'#fff';c.style.transform=`scale(${on?1.12:1})`;if(!on)continue;
   css('h'+i,'transform',`scale(${.7+.3*back(u/.25)})`);
   const won=u>=s.land,q=u-s.land,putt=s.kind=='putt';
   if(!B){swing(i,u,putt);
-   if(putt){const f=p=>bez(p,[529,1694],[1010,1250],[752,960]),L=s.cut-HIT+.5,p=cl((u-HIT)/L),P=f(p);path('tr'+i,f,u>HIT?p:-1);tf('b'+i,`translate(${P[0]},${P[1]-8}) scale(${mix(1,.36,p)})`);const z=1+.35*ez((u-HIT)/L);tf('za'+i,`translate(540,1000) scale(${z}) translate(${-mix(540,680,(z-1)/.35)},-1000)`)}
-   else{const dr=s.kind=='drive';flight(i,'tr'+i,u,[628,1676],dr?[700,420]:[740,560],dr?[640,960]:[925,985],dr?1.0:1.15,.2);tf('za'+i,`translate(540,1100) scale(${1+.03*u}) translate(-540,-1100)`)}}
+   if(putt){const f=p=>bez(p,[BP,1740],[1010,1250],[752,960]),L=s.cut-HIT+.5,p=cl((u-HIT)/L),P=f(p);path('tr'+i,f,u>HIT?p:-1);tf('b'+i,`translate(${P[0]},${P[1]-8}) scale(${mix(1,.36,p)})`);const z=1+.35*ez((u-HIT)/L);tf('za'+i,`translate(540,1000) scale(${z}) translate(${-mix(540,680,(z-1)/.35)},-1000)`)}
+   else{const dr=s.kind=='drive';flight(i,'tr'+i,u,[BX,1742],dr?[760,420]:[800,560],dr?[640,960]:[925,985],dr?1.0:1.15,.2);tf('za'+i,`translate(540,1100) scale(${1+.03*u}) translate(-540,-1100)`)}}
   else if(s.kind=='drive'){const p=cl((u-s.cut)/(s.land-s.cut)),cf=s.carry/s.yards,air=.68,yd=p<air?s.carry*(.1+.9*p/air):s.carry+(s.yards-s.carry)*(1-Math.pow(1-(p-air)/(1-air),2.2)),hh=p<air?Math.sin(Math.PI*(.12+.88*p/air)):Math.abs(Math.sin((p-air)/(1-air)*Math.PI*3))*.1*(1-p);
    const bx=mix(470,690,Math.pow(p,.7)),by=1290;tf('sc'+i,`translate(0,${yd*PX-10})`);$('dl'+i).setAttribute('d',`M470,1300 L${bx},${1300-yd*PX}`);tf('ds'+i,`translate(${bx+14+hh*90},${by+18+hh*120}) scale(${1+hh*.4})`);tf('d'+i,`translate(${bx},${by}) scale(${1+hh*1.7})`);
    $('k'+i).textContent=Math.round(yd)+' yds';css('k'+i,'opacity',won?0:1)}
@@ -175,6 +184,7 @@ function draw(t){
  const ep=t-END;css('end','opacity',end?1:0);if(end){css('end','transform',`scale(${.94+.06*back(ep/.3)})`);const p=1+.07*Math.max(0,Math.sin(ep*6));css('sub','transform',`scale(${p})`);css('em','transform',`translateY(${-Math.abs(Math.sin(ep*5))*24}px) rotate(${3*Math.sin(ep*5)}deg)`)}
  css('fl','opacity',Math.max(0,fl))}
 """
+    js += SWING_JS
     out.mkdir(parents=True, exist_ok=True); (out / "page.html").write_text(kit.shell(css, body, js))
     sound(shots, T0, t, dur, out / "audio.wav"); print(round(dur, 2))
 
