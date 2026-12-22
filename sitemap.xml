@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://top20dailygolfdeals.com/</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://top20dailygolfdeals.com/disclosure.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://top20dailygolfdeals.com/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://top20dailygolfdeals.com/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://top20dailygolfdeals.com/widget.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://top20dailygolfdeals.com/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://top20dailygolfdeals.com/golf-club-deals/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://top20dailygolfdeals.com/golf-clothing-deals/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://top20dailygolfdeals.com/golf-shoe-deals/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://top20dailygolfdeals.com/golf-accessory-deals/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://top20dailygolfdeals.com/golf-bag-deals/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://top20dailygolfdeals.com/golf-push-cart-deals/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://top20dailygolfdeals.com/guides/2027-golf-drivers-buy-now-or-wait/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://top20dailygolfdeals.com/widget.html</loc></url>
+  <url><loc>https://top20dailygolfdeals.com/disclosure.html</loc></url>
+  <url><loc>https://top20dailygolfdeals.com/privacy.html</loc></url>
+  <url><loc>https://top20dailygolfdeals.com/contact.html</loc></url>
 </urlset>
