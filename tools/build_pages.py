@@ -63,6 +63,11 @@ def mdy(iso): y, m, d = iso.split('-'); return f'{m}/{d}/{y}'
 def safe(u): return u if str(u).startswith('https://') else SITE + '/'
 def jsonld(o): return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
+def owner():
+    """Business name, taken from the homepage footer so it is only kept in one place."""
+    m = re.search(r'<span id="yr">\d+</span> (.+?)\. All rights', (ROOT / 'index.html').read_text())
+    return html.unescape(m[1]) if m else 'Top 20 Daily Golf Deals'
+
 def page(path, title, desc, body, ld, og_type='website'):
     url = f'{SITE}/{path}/'
     links = ''.join(f'<a href="/{c["slug"]}/">{c["label"]}</a> · ' for c in CATS.values())
@@ -100,7 +105,7 @@ def page(path, title, desc, body, ld, og_type='website'):
 <p><strong>Affiliate Disclosure:</strong> Top 20 Daily Golf Deals earns a commission when you buy through some links on this site, at no extra cost to you. Prices change quickly; confirm the price on the store's site before you buy.</p>
 <p>{links}<a href="/{GUIDE}/">2027 Driver Guide</a></p>
 <p><a href="/disclosure.html">Affiliate Disclosure</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/contact.html">Contact</a></p>
-<p>© {datetime.date.today().year} Seas to Summit, LLC. All rights reserved.</p>
+<p>© {datetime.date.today().year} {E(owner())}. All rights reserved.</p>
 </div></footer>
 </body>
 </html>
