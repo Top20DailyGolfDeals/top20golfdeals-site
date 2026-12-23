@@ -1,5 +1,5 @@
 {
- "note": "Sale pages the 6:17 AM job reads with WebFetch. Ask each for brand + product name, one sale price, one original price, absolute product URL. Skip price ranges, used items, 'see price in cart'. status: ready = read daily; watch = retry weekly, don't count on it. Budget: WebFetch allows about 100 pages an hour. Read one sale page per store first (best stores first: Worldwide Golf Shops, PGA TOUR Superstore, Carl's Golfland, Puetz Golf, Golfio, TGW, Golf Galaxy), then the rest, then open product pages only for deals likely to make a top 20, to confirm price and stock. Stock moves fast; drop a deal whose product page no longer shows the sale price. PRICE CHECK (12/22): a store's 'regular' price can be inflated (MotoGolf listed the Robera Pro at was $2,499 while its maker launched it at $1,999 and another store's regular price is $1,799). For any item over $300, check the regular price against the maker's site or another store; if the store's 'was' is more than 10% above both, use the highest regular price you can confirm elsewhere, or skip the item.",
+ "note": "Sale pages the 6:17 AM job reads with WebFetch. Ask each for brand + product name, one sale price, one original price, absolute product URL. Skip price ranges, used items, 'see price in cart'. status: ready = read daily; watch = retry weekly, don't count on it. Budget: WebFetch allows about 100 pages an hour. Read one sale page per store first (best stores first: Worldwide Golf Shops, PGA TOUR Superstore, Carl's Golfland, Puetz Golf, Golfio, TGW, Golf Galaxy), then the rest, then open product pages only for deals likely to make a top 20, to confirm price and stock. Stock moves fast; drop a deal whose product page no longer shows the sale price. PRICE CHECK (12/22): a store's 'regular' price can be inflated (MotoGolf listed the Robera Pro at was $2,499 while its maker launched it at $1,999 and another store's regular price is $1,799). For any item over $300, check the regular price against the maker's site or another store; if the store's 'was' is more than 10% above both, use the highest regular price you can confirm elsewhere, or skip the item. CORRECTIONS 12/23/2026: TRENDYGOLF USA's sale page says its sale has ended, so drop any TRENDYGOLF deal unless the product page still shows a markdown today. Sun Mountain E-3.5 14-way and E-4.5 VLO are sold out in every color on sunmountain.com: never link those two to sunmountain.com. OGIO Woode cart bag: Wide World of Golf had it cheaper ($179.99); keep the lowest.",
  "updated": "2026-12-22",
  "sources": [
   {
@@ -491,6 +491,122 @@
    "found_by": "affiliate thread (CJ approval)",
    "pages": {},
    "note": "Affiliate approved on CJ (template in affiliate.json), but pinemeadowgolf.com answers 403 to automated reading (12/22/2026). Don't work around it. Recheck only if the store or CJ offers a product feed."
+  },
+  {
+   "store": "Austad's Golf",
+   "status": "ready",
+   "added": "2026-12-23",
+   "found_by": "scouting thread",
+   "pages": {
+    "shoes": [
+     "https://austads.com/collections/sale-golf-shoes-1/products.json?limit=6&page=1"
+    ],
+    "apparel": [
+     "https://austads.com/collections/mens-sale-apparel/products.json?limit=5&page=1"
+    ]
+   },
+   "note": "Shopify product feed: read 6 at a time and raise page=. The product link is https://austads.com/products/ plus the handle. Skip products with no available variant. Same as shoes, 5 at a time."
+  },
+  {
+   "store": "Golf Country Online",
+   "status": "ready",
+   "added": "2026-12-23",
+   "found_by": "scouting thread",
+   "pages": {
+    "shoes": [
+     "https://www.golfcountryonline.com/collections/golf-shoes-womens/sales",
+     "https://www.golfcountryonline.com/collections/golf-shoes-mens/sales"
+    ]
+   },
+   "note": "Mostly older styles. Skip Sold out items. Sizes in stock are not shown. This page returns no product links; use it only if a link can be found on the store."
+  },
+  {
+   "store": "Morton Golf Sales",
+   "status": "ready",
+   "added": "2026-12-23",
+   "found_by": "scouting thread",
+   "pages": {
+    "clubs": [
+     "https://www.mortongolfsales.com/clearance/clearance-clubs/",
+     "https://www.mortongolfsales.com/clearance/clearance-clubs/?page=2"
+    ],
+    "carts": [
+     "https://www.mortongolfsales.com/clearance/clearance-golf-bags-carts/"
+    ]
+   },
+   "note": "Skip price ranges."
+  },
+  {
+   "store": "Cobra Golf",
+   "status": "ready",
+   "added": "2026-12-23",
+   "found_by": "scouting thread",
+   "pages": {
+    "mixed": [
+     "https://www.cobragolf.com/collections/cobra-sale"
+    ]
+   },
+   "note": "Product pages don't say which lofts or shafts are left, and the DS-ADAPT X page shows a Sold out label. Skip 'From' prices."
+  },
+  {
+   "store": "OGIO",
+   "status": "ready",
+   "added": "2026-12-23",
+   "found_by": "scouting thread",
+   "pages": {
+    "bags": [
+     "https://www.ogio.com/outlet"
+    ]
+   },
+   "note": "Also lists non-golf bags; keep golf only."
+  },
+  {
+   "store": "Golftini",
+   "status": "ready",
+   "added": "2026-12-23",
+   "found_by": "scouting thread",
+   "pages": {
+    "apparel": [
+     "https://www.golftiniwear.com/collections/sale"
+    ]
+   },
+   "note": "Check sizes on the product page; the deepest cuts are final sale with few sizes left."
+  },
+  {
+   "store": "Cleveland Golf / Srixon (Dunlop Sports)",
+   "status": "ready",
+   "added": "2026-12-23",
+   "found_by": "scouting thread",
+   "pages": {
+    "clubs": [
+     "https://us.dunlopsports.com/cleveland-golf/sale/wedges"
+    ]
+   },
+   "note": "The Srixon and ASICS sale pages don't give usable prices to the reader."
+  },
+  {
+   "store": "Shot Scope",
+   "status": "ready",
+   "added": "2026-12-23",
+   "found_by": "scouting thread",
+   "pages": {
+    "accessories": [
+     "https://shotscope.com/us/shop/products/black-friday-golf-deals/"
+    ]
+   },
+   "note": "Skip Ex-Display and Refurbished items. Skip CONNEX: its $99.99 regular price is above Puetz Golf's $69.99."
+  },
+  {
+   "store": "Caddytek",
+   "status": "ready",
+   "added": "2026-12-23",
+   "found_by": "scouting thread",
+   "pages": {
+    "carts": [
+     "https://caddytek.com/collections/golf-push-pull-carts"
+    ]
+   },
+   "note": "Most carts show the same sale and regular price; skip those. caddyztekboutique.com is a different site using a near-identical name; don't use it."
   }
  ]
 }
