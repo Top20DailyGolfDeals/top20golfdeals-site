@@ -2,8 +2,8 @@
  "_how": "Per-store affiliate link templates. Key = store name exactly as used in deals.json. Value = template with {url} (product URL, URL-encoded) or {raw_url}. Empty = plain links.",
  "templates": {
   "Amazon": "{raw_url}?tag=top20golfdeal-20",
-  "Pinemeadow Golf": "https://www.anrdoezrs.net/links/101966064/type/dlg/{raw_url}"
+  "Pinemeadow Golf": "https://www.dpbolvw.net/click-101966064-15733297?url={url}"
  },
  "_amazon": "Amazon product URLs must be stored as https://www.amazon.com/dp/ASIN (no query) so the tag appends cleanly. Never put Amazon links in emails.",
- "_pinemeadow": "CJ deep link (approved 12/22/2026, website ID 101966064). Not test-clicked yet: check the first live link lands on the product page."
+ "_pinemeadow": "CJ deep link in the exact format from CJ's link tool (DJ, 12/22/2026). 15733297 is Pinemeadow's own link ID: don't reuse it for other CJ stores."
 }
