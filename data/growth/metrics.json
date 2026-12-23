@@ -1,113 +1,769 @@
 {
-  "summary": {
-    "as_of": "2026-12-21T22:43:57-05:00",
-    "status": "no_sent_posts_yet",
-    "note": "Buffer account created 12/20/2026; list_posts(status=sent, last 14 days) returned 0 posts; get_aggregated_post_metrics for last 7 and 28 days returned postCount 0, reactions 0, comments 0 (metricsUpdatedAt null). 15 posts are scheduled for 12/22-12/23 (10:30 AM and 5:30 PM ET slots from other threads). Using defaults.",
-    "last_24h": {
-      "instagram": {
-        "posts": 0,
-        "views": 0,
-        "reactions": 0,
-        "comments": 0,
-        "shares": 0,
-        "saves": 0
-      },
-      "facebook": {
-        "posts": 0,
-        "views": 0,
-        "reactions": 0,
-        "comments": 0,
-        "shares": 0,
-        "saves": 0
-      },
-      "tiktok": {
-        "posts": 0,
-        "views": 0,
-        "reactions": 0,
-        "comments": 0,
-        "shares": 0,
-        "saves": 0
-      },
-      "youtube": {
-        "posts": 0,
-        "views": 0,
-        "reactions": 0,
-        "comments": 0,
-        "shares": 0,
-        "saves": 0
-      },
-      "x": {
-        "posts": 0,
-        "views": 0,
-        "reactions": 0,
-        "comments": 0,
-        "shares": 0,
-        "saves": 0
-      }
-    },
-    "last_7d": {
-      "instagram": {
-        "posts": 0,
-        "views": 0,
-        "reactions": 0,
-        "comments": 0,
-        "shares": 0,
-        "saves": 0
-      },
-      "facebook": {
-        "posts": 0,
-        "views": 0,
-        "reactions": 0,
-        "comments": 0,
-        "shares": 0,
-        "saves": 0
-      },
-      "tiktok": {
-        "posts": 0,
-        "views": 0,
-        "reactions": 0,
-        "comments": 0,
-        "shares": 0,
-        "saves": 0
-      },
-      "youtube": {
-        "posts": 0,
-        "views": 0,
-        "reactions": 0,
-        "comments": 0,
-        "shares": 0,
-        "saves": 0
-      },
-      "x": {
-        "posts": 0,
-        "views": 0,
-        "reactions": 0,
-        "comments": 0,
-        "shares": 0,
-        "saves": 0
-      }
-    },
-    "aggregate_7d": {
-      "postCount": 0,
-      "reactions": 0,
-      "comments": 0,
-      "engagementRate": 0
-    },
-    "aggregate_28d": {
-      "postCount": 0,
-      "reactions": 0,
-      "comments": 0,
-      "engagementRate": 0
-    },
-    "best_post": null,
-    "worst_post": null,
-    "analysis": {
-      "carousel_vs_short": "insufficient data (0 posts)",
-      "best_times": "needs >=10 posts per format",
-      "top_openings": [],
-      "top_hashtag_sets": [],
-      "site_clicks": "report files not reachable"
-    }
+ "summary": {
+  "as_of": "2026-12-22T22:44:00-05:00",
+  "source": "Buffer list_posts(status=sent, last 14 days, includeMetrics) + get_aggregated_post_metrics",
+  "note": "First day of sent posts (12/22/2026). Metrics refresh about daily (metricsUpdatedAt 2026-12-23T01:03Z), so the 8:00 PM posts have no numbers yet. Instagram returned no metrics for 2 posts.",
+  "last_24h": {
+   "instagram": {
+    "posts": 4,
+    "views_or_impressions": 1,
+    "reach": 1,
+    "reactions": 2,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "clicks": 0
+   },
+   "facebook": {
+    "posts": 5,
+    "views_or_impressions": 6,
+    "reach": 4,
+    "reactions": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "clicks": 0
+   },
+   "tiktok": {
+    "posts": 4,
+    "views_or_impressions": 64,
+    "reach": 0,
+    "reactions": 0,
+    "comments": 0,
+    "shares": 1,
+    "saves": 0,
+    "clicks": 0
+   },
+   "youtube": {
+    "posts": 3,
+    "views_or_impressions": 1093,
+    "reach": 0,
+    "reactions": 8,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "clicks": 0
+   },
+   "x": {
+    "posts": 5,
+    "views_or_impressions": 1,
+    "reach": 0,
+    "reactions": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "clicks": 0
+   }
   },
-  "posts": []
+  "last_7d": {
+   "instagram": {
+    "posts": 4,
+    "views_or_impressions": 1,
+    "reach": 1,
+    "reactions": 2,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "clicks": 0
+   },
+   "facebook": {
+    "posts": 5,
+    "views_or_impressions": 6,
+    "reach": 4,
+    "reactions": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "clicks": 0
+   },
+   "tiktok": {
+    "posts": 4,
+    "views_or_impressions": 64,
+    "reach": 0,
+    "reactions": 0,
+    "comments": 0,
+    "shares": 1,
+    "saves": 0,
+    "clicks": 0
+   },
+   "youtube": {
+    "posts": 3,
+    "views_or_impressions": 1093,
+    "reach": 0,
+    "reactions": 8,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "clicks": 0
+   },
+   "x": {
+    "posts": 5,
+    "views_or_impressions": 1,
+    "reach": 0,
+    "reactions": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "clicks": 0
+   }
+  },
+  "aggregate_7d": {
+   "postCount": 17,
+   "reactions": 10,
+   "comments": 0,
+   "engagementRate": 0.86
+  },
+  "aggregate_28d": {
+   "postCount": 17,
+   "reactions": 10,
+   "comments": 0,
+   "engagementRate": 0.86
+  },
+  "best_post": {
+   "id": "6b2adc7da7f3c175858bf64e",
+   "channel": "youtube",
+   "first_line": "Winter golf, the Hi-Vis way: a nap on the couch while it snows, and a dream about 80 degre",
+   "views": 637
+  },
+  "worst_post": {
+   "id": "6b2a62f90a319e7d228e3578",
+   "channel": "x",
+   "first_line": "Today's Top Golf Deals \u2013 12/22/2026",
+   "views": 0,
+   "note": "0 views after 15 h; many posts tie at 0"
+  },
+  "analysis": {
+   "by_channel_format": {
+    "facebook/carousel": {
+     "posts": 1,
+     "views": 4,
+     "reactions": 0,
+     "shares": 0
+    },
+    "x/carousel": {
+     "posts": 1,
+     "views": 0,
+     "reactions": 0,
+     "shares": 0
+    },
+    "instagram/carousel": {
+     "posts": 1,
+     "views": 0,
+     "reactions": 1,
+     "shares": 0
+    },
+    "tiktok/carousel": {
+     "posts": 1,
+     "views": 63,
+     "reactions": 0,
+     "shares": 1
+    },
+    "youtube/other_video": {
+     "posts": 3,
+     "views": 1093,
+     "reactions": 8,
+     "shares": 0
+    },
+    "x/other_text": {
+     "posts": 1,
+     "views": 0,
+     "reactions": 0,
+     "shares": 0
+    },
+    "facebook/other_text": {
+     "posts": 1,
+     "views": 2,
+     "reactions": 0,
+     "shares": 0
+    },
+    "x/short": {
+     "posts": 1,
+     "views": 1,
+     "reactions": 0,
+     "shares": 0
+    },
+    "facebook/short": {
+     "posts": 1,
+     "views": 0,
+     "reactions": 0,
+     "shares": 0
+    },
+    "instagram/short": {
+     "posts": 1,
+     "views": 1,
+     "reactions": 1,
+     "shares": 0
+    },
+    "tiktok/short": {
+     "posts": 1,
+     "views": 1,
+     "reactions": 0,
+     "shares": 0
+    },
+    "facebook/other_video": {
+     "posts": 2,
+     "views": 0,
+     "reactions": 0,
+     "shares": 0
+    },
+    "x/other_video": {
+     "posts": 2,
+     "views": 0,
+     "reactions": 0,
+     "shares": 0
+    },
+    "tiktok/other_video": {
+     "posts": 2,
+     "views": 0,
+     "reactions": 0,
+     "shares": 0
+    }
+   },
+   "top5_by_views": [
+    {
+     "id": "6b2adc7da7f3c175858bf64e",
+     "channel": "youtube",
+     "time": "15:29",
+     "title_or_line": "Winter golf: what Hi-Vis dreams about when it snows",
+     "views": 637
+    },
+    {
+     "id": "6b29dd35b3fbd43a63a7bec0",
+     "channel": "youtube",
+     "time": "17:30",
+     "title_or_line": "Golf gift fail: Hi-Vis expected a new driver",
+     "views": 456
+    },
+    {
+     "id": "6b2a62f8c25139f5a6ee741a",
+     "channel": "tiktok",
+     "time": "08:02",
+     "title_or_line": "Last-Minute Golf Gifts: Today's Best Markdowns \u2013 12/22/2026",
+     "views": 63
+    },
+    {
+     "id": "6b2a62f70a319e7d228e3320",
+     "channel": "facebook",
+     "time": "08:00",
+     "title_or_line": "Last-Minute Golf Gifts: Today's Best Markdowns \u2013 12/22/2026",
+     "views": 4
+    },
+    {
+     "id": "6b29dd3463db521ce1165dfb",
+     "channel": "facebook",
+     "time": "10:31",
+     "title_or_line": "Golf gifts can go very wrong. What's the worst golf gift you've ever unwrapped?",
+     "views": 2
+    }
+   ],
+   "carousel_vs_short": "1 day only: carousel TikTok 63 views/1 share, Facebook 4 impressions, Instagram 0, X 0; 12:30 short 0-1 views on every channel. Too early to rank.",
+   "best_times": "needs >=10 posts per format (have 4 carousels, 4 shorts)",
+   "site_clicks": "report files not reachable; Buffer clicks 0 on Facebook and X"
+  }
+ },
+ "posts": [
+  {
+   "id": "6b2a62f70a319e7d228e3320",
+   "date": "2026-12-22",
+   "channel": "facebook",
+   "format": "carousel",
+   "posted_time_et": "08:00",
+   "first_line": "Last-Minute Golf Gifts: Today's Best Markdowns \u2013 12/22/2026",
+   "video_title": null,
+   "hashtags": [
+    "#ad",
+    "#golfdeals"
+   ],
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "impressions": 4,
+    "reach": 2,
+    "shares": 0,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-22T17:48:50.888Z"
+  },
+  {
+   "id": "6b2a62f90a319e7d228e3578",
+   "date": "2026-12-22",
+   "channel": "x",
+   "format": "carousel",
+   "posted_time_et": "08:00",
+   "first_line": "Today's Top Golf Deals \u2013 12/22/2026",
+   "video_title": null,
+   "hashtags": [
+    "#ad",
+    "#golf",
+    "#golfdeals"
+   ],
+   "utm_campaign": "base-daily",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "reposts": 0,
+    "impressions": 0,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-22T19:27:40.222Z"
+  },
+  {
+   "id": "6b2a62f60ae31c9840a73173",
+   "date": "2026-12-22",
+   "channel": "instagram",
+   "format": "carousel",
+   "posted_time_et": "08:01",
+   "first_line": "Last-Minute Golf Gifts: Today's Best Markdowns \u2013 12/22/2026",
+   "video_title": null,
+   "hashtags": [
+    "#ad",
+    "#golf",
+    "#golfdeals",
+    "#golfgifts",
+    "#golfgear"
+   ],
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 1,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 0,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0,
+    "reach": 0
+   },
+   "metrics_updated_at": "2026-12-22T20:13:15.225Z"
+  },
+  {
+   "id": "6b2a62f8c25139f5a6ee741a",
+   "date": "2026-12-22",
+   "channel": "tiktok",
+   "format": "carousel",
+   "posted_time_et": "08:02",
+   "first_line": "Last-Minute Golf Gifts: Today's Best Markdowns \u2013 12/22/2026",
+   "video_title": null,
+   "hashtags": [
+    "#ad",
+    "#golf",
+    "#golftok",
+    "#golfdeals",
+    "#golfgifts"
+   ],
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 1.59,
+    "views": 63,
+    "shares": 1,
+    "reach": 0,
+    "totalTimeWatched": 10.7,
+    "averageTimeWatched": 14.28
+   },
+   "metrics_updated_at": "2026-12-22T17:53:47.940Z"
+  },
+  {
+   "id": "6b2a7bcd14c60d827511f6c6",
+   "date": "2026-12-22",
+   "channel": "youtube",
+   "format": "other_video",
+   "posted_time_et": "08:31",
+   "first_line": "Meet Hi-Vis. He hits today's top golf deal in every category, then the biggest markdown overall. 12/22/2026",
+   "video_title": "Untitled Video",
+   "hashtags": [
+    "#ad",
+    "#golf",
+    "#golfdeals",
+    "#golfgifts"
+   ],
+   "utm_campaign": "viral-05",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 0
+   },
+   "metrics_updated_at": "2026-12-22T13:33:26.466Z"
+  },
+  {
+   "id": "6b29dd34b3fbd43a63a7beba",
+   "date": "2026-12-22",
+   "channel": "x",
+   "format": "other_text",
+   "posted_time_et": "10:30",
+   "first_line": "Golfers: what's the worst golf gift you've ever unwrapped?",
+   "video_title": null,
+   "hashtags": [],
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "reposts": 0,
+    "impressions": 0,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-22T19:27:40.222Z"
+  },
+  {
+   "id": "6b29dd3463db521ce1165dfb",
+   "date": "2026-12-22",
+   "channel": "facebook",
+   "format": "other_text",
+   "posted_time_et": "10:31",
+   "first_line": "Golf gifts can go very wrong. What's the worst golf gift you've ever unwrapped?",
+   "video_title": null,
+   "hashtags": [],
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "impressions": 2,
+    "reach": 2,
+    "shares": 0,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-22T17:48:50.888Z"
+  },
+  {
+   "id": "6b2a630a706b0a79808b3444",
+   "date": "2026-12-22",
+   "channel": "x",
+   "format": "short",
+   "posted_time_et": "12:30",
+   "first_line": "Golf deals for 12/22/2026: the No. 1 deal from each list. Link in Bio for All Today's Deals, or tap: https://top20dailygolfdeals.com/?utm_so",
+   "video_title": "Golf deals for 12/22/2026: No. 1 deal in each list",
+   "hashtags": [
+    "#ad",
+    "#golfdeals"
+   ],
+   "utm_campaign": "base-daily",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "reposts": 0,
+    "impressions": 1,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-22T19:27:40.222Z"
+  },
+  {
+   "id": "6b2a6309706b0a79808b32ef",
+   "date": "2026-12-22",
+   "channel": "facebook",
+   "format": "short",
+   "posted_time_et": "12:31",
+   "first_line": "Golf deals for 12/22/2026: last-minute golf gifts, already marked down.",
+   "video_title": "Golf deals for 12/22/2026: No. 1 deal in each list",
+   "hashtags": [
+    "#ad",
+    "#golfdeals"
+   ],
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "impressions": 0,
+    "reach": 0,
+    "shares": 0,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-22T17:48:50.888Z"
+  },
+  {
+   "id": "6b2a63080a319e7d228e38d7",
+   "date": "2026-12-22",
+   "channel": "instagram",
+   "format": "short",
+   "posted_time_et": "12:31",
+   "first_line": "Golf deals for 12/22/2026: last-minute golf gifts, already marked down.",
+   "video_title": "Golf deals for 12/22/2026: No. 1 deal in each list",
+   "hashtags": [
+    "#ad",
+    "#golfdeals",
+    "#golf",
+    "#golfgifts",
+    "#golfgear"
+   ],
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 1,
+    "comments": 0,
+    "engagementRate": 100,
+    "views": 1,
+    "shares": 0,
+    "saves": 0,
+    "totalTimeWatched": 0.05,
+    "averageTimeWatched": 2.85,
+    "reach": 1
+   },
+   "metrics_updated_at": "2026-12-22T20:13:15.229Z"
+  },
+  {
+   "id": "6b2a6309450091ed15047a64",
+   "date": "2026-12-22",
+   "channel": "tiktok",
+   "format": "short",
+   "posted_time_et": "12:31",
+   "first_line": "Golf deals for 12/22/2026: last-minute golf gifts, already marked down.",
+   "video_title": "Golf deals for 12/22/2026: No. 1 deal in each list",
+   "hashtags": [
+    "#ad",
+    "#golfdeals",
+    "#golftok",
+    "#golf",
+    "#golfgifts"
+   ],
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 1,
+    "shares": 0,
+    "reach": 0,
+    "totalTimeWatched": 0,
+    "averageTimeWatched": 0
+   },
+   "metrics_updated_at": "2026-12-22T17:53:47.939Z"
+  },
+  {
+   "id": "6b2adc7da7f3c175858bf64e",
+   "date": "2026-12-22",
+   "channel": "youtube",
+   "format": "other_video",
+   "posted_time_et": "15:29",
+   "first_line": "Winter golf, the Hi-Vis way: a nap on the couch while it snows, and a dream about 80 degrees, no wind and top golf deals from XXIO, Skechers",
+   "video_title": "Winter golf: what Hi-Vis dreams about when it snows",
+   "hashtags": [
+    "#ad",
+    "#golf",
+    "#golfdeals"
+   ],
+   "utm_campaign": "viral-06",
+   "metrics": {
+    "reactions": 4,
+    "comments": 0,
+    "engagementRate": 0.63,
+    "views": 637
+   },
+   "metrics_updated_at": "2026-12-23T00:06:25.903Z"
+  },
+  {
+   "id": "6b29dd3663db521ce1165e81",
+   "date": "2026-12-22",
+   "channel": "facebook",
+   "format": "other_video",
+   "posted_time_et": "17:30",
+   "first_line": "Golf gifts are hard to wrap, and a driver is the hardest to hide. Hi-Vis was sure this one was a new driver. What's the hardest golf gift yo",
+   "video_title": "Golf gift fail: Hi-Vis expected a new driver",
+   "hashtags": [
+    "#golfgifts",
+    "#golfhumor"
+   ],
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "impressions": 0,
+    "reach": 0,
+    "shares": 0,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-22T22:32:17.001Z"
+  },
+  {
+   "id": "6b29dd34b73269c56614a77d",
+   "date": "2026-12-22",
+   "channel": "x",
+   "format": "other_video",
+   "posted_time_et": "17:30",
+   "first_line": "Golf gifts, ranked: new driver, sleeve of balls, whatever this is.",
+   "video_title": "Golf gift fail: Hi-Vis expected a new driver",
+   "hashtags": [
+    "#golf"
+   ],
+   "utm_campaign": "viral-01",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "reposts": 0,
+    "impressions": 0,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-22T22:31:00.623Z"
+  },
+  {
+   "id": "6b29dd35b3fbd43a63a7bec0",
+   "date": "2026-12-22",
+   "channel": "youtube",
+   "format": "other_video",
+   "posted_time_et": "17:30",
+   "first_line": "A golf gift that looked exactly like a new driver. Hi-Vis, our golf ball mascot, was sure of it. What's the worst golf gift you've ever unwr",
+   "video_title": "Golf gift fail: Hi-Vis expected a new driver",
+   "hashtags": [
+    "#golf",
+    "#golfhumor",
+    "#golfgifts"
+   ],
+   "utm_campaign": "viral-01",
+   "metrics": {
+    "reactions": 4,
+    "comments": 0,
+    "engagementRate": 0.88,
+    "views": 456
+   },
+   "metrics_updated_at": "2026-12-23T00:06:25.903Z"
+  },
+  {
+   "id": "6b29dd35b3fbd43a63a7bec2",
+   "date": "2026-12-22",
+   "channel": "instagram",
+   "format": "other_video",
+   "posted_time_et": "17:31",
+   "first_line": "Golf gifts for Christmas: it looked like a new driver, it was wrapped like a new driver, and Hi-Vis had the surprised face ready.",
+   "video_title": "Golf gift fail: Hi-Vis expected a new driver",
+   "hashtags": [
+    "#golf",
+    "#golfhumor",
+    "#golfgifts",
+    "#golflife",
+    "#christmas"
+   ],
+   "utm_campaign": null,
+   "metrics": {},
+   "metrics_updated_at": "2026-12-22T02:15:17.942Z"
+  },
+  {
+   "id": "6b29dd358ce2727aa113cf12",
+   "date": "2026-12-22",
+   "channel": "tiktok",
+   "format": "other_video",
+   "posted_time_et": "17:31",
+   "first_line": "Golf gift fail: Hi-Vis was sure it was a new driver. What's the worst golf gift you've ever opened? #golf #golftok #golfhumor #golfgifts #ch",
+   "video_title": "Golf gift fail: Hi-Vis expected a new driver",
+   "hashtags": [
+    "#golf",
+    "#golftok",
+    "#golfhumor",
+    "#golfgifts",
+    "#christmas"
+   ],
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 0,
+    "shares": 0,
+    "reach": 0,
+    "totalTimeWatched": 0,
+    "averageTimeWatched": 0
+   },
+   "metrics_updated_at": "2026-12-22T02:15:17.576Z"
+  },
+  {
+   "id": "6b2a7c0792043bee71c636e6",
+   "date": "2026-12-22",
+   "channel": "facebook",
+   "format": "other_video",
+   "posted_time_et": "20:01",
+   "first_line": "Golf deals for 12/22/2026, with a twist: you guess the price first. Cobra AIR-X irons, PUMA golf shoes and a Bushnell GPS speaker. How close",
+   "video_title": "Guess the golf deal price: irons, shoes and a GPS speaker",
+   "hashtags": [
+    "#ad",
+    "#golfdeals"
+   ],
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "impressions": 0,
+    "reach": 0,
+    "shares": 0,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-23T01:03:08.593Z"
+  },
+  {
+   "id": "6b2a7c06ccfad1b20c619da5",
+   "date": "2026-12-22",
+   "channel": "x",
+   "format": "other_video",
+   "posted_time_et": "20:01",
+   "first_line": "Guess the golf deal price: Cobra AIR-X irons, PUMA Ignite Elevate shoes and the Bushnell Wingman 2. How many of the 3 did you get?",
+   "video_title": "Guess the golf deal price: irons, shoes and a GPS speaker",
+   "hashtags": [
+    "#ad",
+    "#golfdeals"
+   ],
+   "utm_campaign": "viral-04",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "reposts": 0,
+    "impressions": 0,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-23T01:01:34.692Z"
+  },
+  {
+   "id": "6b2a7c07cd5d97e09bc04812",
+   "date": "2026-12-22",
+   "channel": "instagram",
+   "format": "other_video",
+   "posted_time_et": "20:03",
+   "first_line": "Golf deals for 12/22/2026: can you guess all 3 prices?",
+   "video_title": "Guess the golf deal price: irons, shoes and a GPS speaker",
+   "hashtags": [
+    "#ad",
+    "#golf",
+    "#golfdeals",
+    "#golfgear",
+    "#golfclubs"
+   ],
+   "utm_campaign": null,
+   "metrics": {},
+   "metrics_updated_at": "2026-12-22T13:32:55.418Z"
+  },
+  {
+   "id": "6b2a7c06cd5d97e09bc046f8",
+   "date": "2026-12-22",
+   "channel": "tiktok",
+   "format": "other_video",
+   "posted_time_et": "20:03",
+   "first_line": "Golf deals, guess the price: Cobra AIR-X irons, PUMA golf shoes and a Bushnell Wingman 2 speaker. Did you get all 3? Deals from 12/22/2026. ",
+   "video_title": "Guess the golf deal price: irons, shoes and a GPS speaker",
+   "hashtags": [
+    "#ad",
+    "#golf",
+    "#golftok",
+    "#golfdeals",
+    "#guesstheprice"
+   ],
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 0,
+    "shares": 0,
+    "reach": 0,
+    "totalTimeWatched": 0,
+    "averageTimeWatched": 0
+   },
+   "metrics_updated_at": "2026-12-22T13:32:54.993Z"
+  }
+ ]
 }

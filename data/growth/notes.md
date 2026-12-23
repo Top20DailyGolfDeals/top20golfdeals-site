@@ -12,3 +12,17 @@
 - Reply to every comment in the first hour after the 8:00 AM carousel and 12:30 PM short; a brand-new account needs that early engagement signal most.
 - Share the 12:30 PM Reel to your Instagram Story with a link sticker to the site, since Instagram ranks on sends and Story shares.
 - Check the bio link on Instagram and TikTok goes to the site with a tag (e.g. ?utm_source=instagram&utm_medium=bio) so the reports can count bio clicks.
+
+## 12/22/2026
+- Report scores source: neither reachable (no data/growth/history.csv or data/growth/reports/ in the repo; /mnt/project-files/growth/ not mounted in this cloud run). Site clicks by utm not used; Buffer reports 0 link clicks on Facebook and X.
+- Measured (Buffer, first day with sent posts): 21 sent posts; aggregate 7d = 17 posts, 10 reactions, 0 comments, 0.86% engagement (28d the same). Top: YouTube "Winter golf: what Hi-Vis dreams about when it snows" 637 views (6b2adc7da7f3c175858bf64e), YouTube "Golf gift fail: Hi-Vis expected a new driver" 456 views, TikTok 8:00 AM carousel 63 views / 1 share. Instagram, Facebook and X: 0-4 views per post. YouTube 8:30 AM deal walkthrough: 0 views. 8:00 PM posts have no metrics yet.
+- Problem: the 8:00 PM YouTube post on 12/22 failed with Buffer's daily posting limit. Buffer caps YouTube Shorts at 3 per channel per 24 h on paid plans (1 on Free). 12/23 has 4 YouTube posts scheduled (9:00 AM, 12:00 PM, 2:30 PM short, 8:00 PM), so one will likely fail.
+- Plan for 12/23/2026: theme "Golf gift ideas two days before Christmas"; opening "Golf Gift Ideas on Sale Today, Two Days Before Christmas"; times kept at 08:00 / 14:30; removed "send this to" from the short caption (engagement bait); #golfgifts on all platforms.
+- Research: YouTube Shorts lean on freshness (under ~30 days) and search; clear keywords and a year in titles help (TunePocket, 12/09/2025, unconfirmed by YouTube). TikTok photo carousels get more saves and keep gaining views for 5-7 days; 5-6 slides and keyword text on slides do best (TT Calculator, 02/2026). Coming: after-Christmas sales from 12/26; Tour Edge Exotics HB / Max 2.0 / Lite irons on pre-order, in stores 01/15/2027 (Plugged In Golf, 12/15/2026).
+- SEO suggestion: YouTube titles that start with a search phrase ("Golf gift fail", "Winter golf") got views; deal-list titles did not. Suggest Short titles like "Golf gifts under $50 for 12/23/2026" or "Golf deals today: ..." with the brand named.
+- Sources: support.buffer.com/articles/daily-posting-limits-kJ0JtpsdvD; tunepocket.com/youtube-shorts-algorithm-update-focus-on-freshness-and-search; ttcalculator.net/guides/growth/tiktok-photo-carousel-engagement; pluggedingolf.com/golf-news-december-15-2026
+
+### DJ to-do
+- Decide which YouTube post to drop or move on 12/23: Buffer allows only 3 YouTube Shorts a day, 4 are scheduled, and the 8:00 PM one already failed on 12/22. YouTube is where the views are, so the Hi-Vis story Shorts should keep their slots.
+- Make more Hi-Vis story Shorts like "Winter golf" and "Golf gift fail" (they got 637 and 456 views, while the deal walkthrough got 0).
+- Share the 8:00 AM carousel and the 2:30 PM Reel to your Instagram Story; Instagram and Facebook reach is near zero on the new account.
