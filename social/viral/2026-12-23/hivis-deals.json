@@ -6,6 +6,18 @@
   "store": "Worldwide Golf Shops"
  },
  {
+  "name": "PUMA Men's CLOUDSPUN Palm Golf Polo",
+  "now": 27.97,
+  "was": 80.0,
+  "store": "Golf Galaxy"
+ },
+ {
+  "name": "Bad Birdie Men's Go To The Garden Golf Polo",
+  "now": 27.58,
+  "was": 88.0,
+  "store": "Golf Galaxy"
+ },
+ {
   "name": "FootJoy Women's Flex Golf Shoes 95716 Heather Grey/White/Pink",
   "now": 29.99,
   "was": 99.99,
@@ -16,17 +28,5 @@
   "now": 29.99,
   "was": 109.99,
   "store": "Puetz Golf"
- },
- {
-  "name": "VRST Men's Golf Pivot Heather Polo",
-  "now": 17.07,
-  "was": 68.0,
-  "store": "Golf Galaxy"
- },
- {
-  "name": "Criquet Terrycloth Players Polo",
-  "now": 25.9,
-  "was": 104.0,
-  "store": "Saint Bernard"
  }
 ]
