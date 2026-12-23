@@ -1,0 +1,43 @@
+{
+ "theme": "dollars",
+ "duration": 20.7,
+ "date": "12/23/2026",
+ "hook": "This golf deal saves you $500",
+ "deals": [
+  [
+   "Accessories",
+   "CaddyTalk Minimi Rangefinder",
+   147.77,
+   349.99,
+   "Golfio"
+  ],
+  [
+   "Clubs",
+   "Cobra AIR-X Irons",
+   399.99,
+   699.0,
+   "Carl's Golfland"
+  ],
+  [
+   "Carts",
+   "MGI Zip Navigator AT Electric Caddy",
+   1439.2,
+   1799.0,
+   "Golf Galaxy"
+  ],
+  [
+   "Carts",
+   "Motocaddy 2026 M7 GPS Remote Electric Caddy",
+   1699.0,
+   2099.0,
+   "Golf Galaxy"
+  ],
+  [
+   "Clubs",
+   "TaylorMade Qi Gunmetal Edition Irons",
+   699.99,
+   1199.99,
+   "Carl's Golfland"
+  ]
+ ]
+}

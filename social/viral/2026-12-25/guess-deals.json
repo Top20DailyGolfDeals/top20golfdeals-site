@@ -1,0 +1,24 @@
+{
+ "duration": 18.200000000000003,
+ "date": "12/23/2026",
+ "deals": [
+  {
+   "name": "PUMA Men's Phantomcat Nitro Sport Golf Shoes",
+   "now": 74.99,
+   "was": 119.99,
+   "store": "TGW"
+  },
+  {
+   "name": "Callaway CB Wedge",
+   "now": 59.99,
+   "was": 159.99,
+   "store": "Carl's Golfland"
+  },
+  {
+   "name": "MGI Zip Navigator Electric Golf Caddy",
+   "now": 1279.2,
+   "was": 1599.0,
+   "store": "Golf Galaxy"
+  }
+ ]
+}

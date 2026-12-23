@@ -64,7 +64,7 @@ def build(path, out, theme=None, post=None):
     cards = ""
     for i, (label, d) in enumerate(ds):
         top = i == n - 1
-        big = f"Save {money(saved(d))}" if theme == "dollars" else f"{round(100 * off(d))}% Off"
+        big = f"Save {money(int(saved(d) + .005))}" if theme == "dollars" else f"{round(100 * off(d))}% Off"
         cards += (f'<div class="card{" top" if top else ""}" id="k{i}"><div class="lab">{last if top else html.escape(label)}</div><div class="off">{big}</div>'
                   f'<div class="nm">{html.escape(d["name"])}</div><div class="pr"><b>{money(d["now"])}</b><s>{money(d["was"])}</s></div><div class="st">at {html.escape(d["store"])}</div></div>')
     sl, sr = rig.SHOULDER_L, rig.SHOULDER_R

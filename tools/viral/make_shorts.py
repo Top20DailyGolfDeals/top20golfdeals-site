@@ -1,4 +1,4 @@
-"""Hi-Vis comedy Shorts. "gifts" shows real deals: list them in OUT_DIR/deals.json first (name, now, was, store, date) and check each at its store.  Usage: python3 tools/viral/make_shorts.py excuses|math|gifts OUT_DIR [POST_DATE]
+"""Hi-Vis comedy Shorts. "gifts" shows real deals: list them in OUT_DIR/deals.json first (name, now, was, store, date) and check each at its store.  Usage: python3 tools/viral/make_shorts.py excuses|math|gifts|christmas OUT_DIR [POST_DATE]
 Writes OUT_DIR/page.html ("Link in Bio" ending) and OUT_DIR/page-yt.html (site address ending), plus audio.wav. Prints the length for film.js.
 """
 import json, pathlib, sys
@@ -191,8 +191,50 @@ function draw(t){{let k=-1;while(k<2&&t>=T[k+1])k++;const u=k<0?-1:t-T[k],w=u-G,
     return body, js, "Give them what they want.", D, s
 
 
+# ------------------------------------------------------------------ 4. Christmas morning: one little swing indoors
+def christmas():
+    A, HIT, T3, E, D = 4.3, 6.8, 10.6, 14.0, 16.8
+    PTS = [(395, 1671, 0), (880, 728, .38), (235, 790, .8), (930, 1130, 1.2), (330, 1190, 1.6), (560, 1660, 2.0)]   # ball path and the time of each bounce
+    r = kit.mb.room(); i = r.index('<rect x="850" y="1335"'); j = r.index('<path d="M880,672'); k = r.index('/>', j) + 2
+    star = r[j:k]; r = r[:i] + '<g id="tree">' + r[i:j] + f'<g id="star">{star}</g></g>' + r[k:]
+    crack = ('<g id="crack"><path d="M235,790 L150,650 M235,790 L330,640 M235,790 L372,820 M235,790 L300,932 M235,790 L160,930 M235,790 L98,800 M190,716 L278,722 L312,808 L262,858 L196,860 L166,794Z" fill="none" stroke="#dff1ff" stroke-width="8"/>'
+             '<path d="M200,762 L240,748 L272,776 L264,822 L222,834 L196,806Z" fill="#0b1530" stroke="#dff1ff" stroke-width="6"/></g>')
+    burst = lambda i: f'<path id="p{i}" d="M0,-120 L26,-46 L96,-84 L56,-16 L124,14 L48,34 L62,108 L0,58 L-62,108 L-48,34 L-124,14 L-56,-16 L-96,-84 L-26,-46Z" fill="#fff36b" {INK}/>'
+    body = svg(f'<defs>{rig.art()}<clipPath id="win"><rect x="98" y="628" width="274" height="304"/></clipPath></defs><g id="bg">{r}{crack}</g><ellipse cx="330" cy="1642" rx="170" ry="24" fill="#000" opacity=".28"/>'
+               f'<g id="man">{rig.legs()}{faces()}{rig.swing_parts()}</g><g id="bits"></g><g id="fs">{star}</g>{"".join(burst(i) for i in range(1, 5))}'
+               f'<g id="ball"><circle r="24" fill="#fff" {INK}/><circle cx="-6" cy="-6" r="3" fill="#c9d2cd"/><circle cx="7" cy="2" r="3" fill="#c9d2cd"/></g>')
+    body += '<div class="cap ink" id="hook" style="top:220px;font-size:116px">Golfers on<br>Christmas<br>morning</div>'
+    body += "".join(f'<div class="tag" id="n{i}" style="top:236px"><b>{t}</b></div>' for i, t in enumerate(("7:01 AM", "7:02 AM", "7:03 AM")))
+    body += "".join(f'<div class="say" id="q{i}" style="top:{y}px"><span>{t}</span></div>' for i, (t, y) in enumerate((("New golf<br>balls!", 660), ("One little<br>swing.", 660), ("Santa<br>did it.", 660))))
+    js = JS + f"""const P={json.dumps(PTS)},A={A},HIT={HIT},T3={T3},E={E},FX=330,FY=1635,S=.8;
+const snow=[...Array(40)].map(()=>({{e:add('snow','circle',{{fill:'#fff',r:2+rnd()*4}}),x:98+rnd()*274,y:rnd()*304,v:40+rnd()*50}})),
+ gust=[...Array(60)].map(()=>({{e:add('bits','circle',{{fill:'#fff',r:5+rnd()*8,stroke:'#9db4c8','stroke-width':2}}),d:rnd()*1.6,vx:240+rnd()*420,vy:-60+rnd()*160,L:1.6}}));
+function draw(t){{const u=t-HIT;let q=0;if(u<0&&u>-.13)q=-1+Math.pow(1+u/.13,1.5);else if(u<=-.13&&u>-.75)q=-ez((u+.75)/.45);else if(u>=0)q=u<.26?1-Math.pow(1-u/.26,2):1-ez((u-1.7)/.35);
+ swing(q);const sad=u>1.55&&t<T3+.5;mood(sad);const cheer=t>2.2&&t<A-.3||t>T3+.6,hop=cheer?Math.abs(Math.sin(t*8))*30:0,b=u-1.6,sq=b>0&&b<.3?1-.13*Math.sin(b/.3*Math.PI):1;
+ tf('man',`translate(${{FX}},${{FY-hop}}) scale(${{S*(2-sq)}},${{S*sq}})`);tf('head',`rotate(${{sad?2.5:1.2*Math.sin(t*5)}} 0 -180)`);
+ let x=P[0][0],y=P[0][1];if(u>=0){{let i=0;while(i<P.length-2&&u>=P[i+1][2])i++;const a=P[i],c=P[i+1],v=(u-a[2])/(c[2]-a[2]),p=cl(v);x=mix(a[0],c[0],p);y=mix(a[1],c[1],p)-(i==4?180:30)*4*p*(1-p);if(v>1&&i==4){{x+=60*(1-Math.exp(-(v-1)*1.2))}}}}
+ op('ball',t>2.2?1:0);tf('ball',`translate(${{x}},${{y}}) rotate(${{u>0?Math.min(u,2.2)*900:0}}) scale(${{t<2.6?back((t-2.2)/.3):1}})`);
+ for(let i=1;i<5;i++){{const v=u-P[i][2];op('p'+i,v>=0&&v<.2?1:0);tf('p'+i,`translate(${{P[i][0]}},${{P[i][1]}}) scale(${{.6+v*3}}) rotate(${{i*20}})`)}}
+ const f=u-P[1][2];op('star',f>0?0:1);op('fs',f>0?1:0);{{const p=cl(f/1.1),X=mix(880,690,p),Y=mix(728,1660,p*p)-260*p*(1-p);tf('fs',`translate(${{X}},${{Y}}) rotate(${{p*-380}}) translate(-880,-728)`)}}
+ op('crack',u>P[2][2]?1:0);const g=u-P[2][2];gust.forEach(s=>{{const w=g-s.d,m=w%s.L;s.e.setAttribute('opacity',w>0&&t<E?1-m/s.L:0);tr(s.e,`translate(${{235+s.vx*m}},${{790+s.vy*m+170*m*m}})`)}});
+ const h=u-P[3][2],fall=cl((h-.7)/.75),wob=h>0&&h<.7?5*Math.sin(h*16)*(1-h):0,land=h-1.45,bo=land>0?-5*Math.exp(-land*4)*Math.abs(Math.sin(land*10)):0;tf('tree',`rotate(${{wob-66*fall*fall-bo}} 880 1420)`);
+ snow.forEach(s=>{{s.e.setAttribute('cx',s.x+8*Math.sin(t+s.x));s.e.setAttribute('cy',628+(s.y+s.v*t)%304)}});document.querySelectorAll('.bulb').forEach((b,i)=>b.setAttribute('opacity',land>0?(land<.5&&Math.floor(t*20+i)%2?1:.25):(Math.floor(t*2.2)+i)%2?1:.35));
+ $('hook').style.opacity=t<2.1?1:0;$('hook').style.transform=`scale(${{1+.02*Math.sin(t*6)}})`;
+ pop('n0',t>2.2&&t<A,t-2.2);pop('n1',t>A&&t<T3,t-A);pop('n2',t>T3&&t<E,t-T3);pop('q0',t>2.6&&t<A,t-2.6);pop('q1',t>A+.3&&t<HIT-.5,t-A-.3);pop('q2',t>T3+.6&&t<E,t-T3-.6);
+ let sh=0;for(const v of[u,u-P[1][2],u-P[2][2],u-P[3][2],u-P[4][2],land])if(v>0&&v<.2)sh=(1-v/.2)*(v==land?26:14);tf('bg',`translate(540,960) scale(1.03) translate(${{-540+sh*Math.sin(t*90)}},${{-960+sh*Math.cos(t*80)}})`);ending(t,E)}}
+""" + rig.SWING_JS
+    s = kit.Synth(D); f = fx(s); x = s.x
+    s.groove(0, HIT - .7, .2); s.groove(T3 + .6, E, .2); s.groove(E, D - .6, .2, (48, 43)); f["ding"](2.25); f["swing"](HIT); f["hit"](HIT)
+    b = [HIT + p[2] for p in PTS]; f["ding"](b[1]); f["hit"](b[2], .5); f["thud"](b[3], .4); f["hit"](b[4], .6); f["sad"](b[4] + .15); f["thud"](b[5], .3)
+    y = x(.8); s.put(s.noise(.8, 3500, 14000) * np.exp(-y / .16), b[2], .5)                                             # glass
+    for i, m in enumerate((96, 101, 93, 98)): s.bell(m, b[2] + .05 + i * .06, .14, .5)
+    land = b[3] + 1.45; f["thud"](land, .9); y = x(.9); s.put(s.noise(.9, 400, 6000) * np.exp(-y / .2), land, .4)          # tree
+    f["fanfare"](T3 + .65); f["fanfare"](E)
+    return body, js, "Merry Christmas, golfers.", D, s
+
+
 def build(name, out, post=None):
-    rig.dress(post); body, js, line, dur, s = {"excuses": excuses, "math": golfer_math, "gifts": lambda: gifts(json.loads((out / "deals.json").read_text()))}[name]()
+    rig.dress(post); body, js, line, dur, s = {"excuses": excuses, "math": golfer_math, "christmas": christmas, "gifts": lambda: gifts(json.loads((out / "deals.json").read_text()))}[name]()
     css = CSS + '.w{position:absolute;left:130px;right:130px;text-align:center;font-family:A;font-weight:900;line-height:1.05;white-space:nowrap;opacity:0}' + CARD
     out.mkdir(parents=True, exist_ok=True); s.save(out / "audio.wav")
     for f, yt in (("page.html", 0), ("page-yt.html", 1)):
