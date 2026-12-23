@@ -3,7 +3,8 @@
 The shots come from a JSON file (see topshots/men-2026.json), listed from last place to No. 1.
 kind is near (stops by the cup; "happy": true when that was the good part), drive, holeout, dunk (straight in) or putt; club is driver, iron or putter.
 Optional: "sand": true hits from a bunker, "water": true puts a pond in front, "flip": true brings the ball in from the right.
-Usage: python3 tools/viral/make_topshots.py SHOTS.json OUT_DIR POST_DATE   (YYYY-MM-DD, which picks his hat)
+Usage: python3 tools/viral/make_topshots.py SHOTS.json OUT_DIR POST_DATE [instagram]   (YYYY-MM-DD, which picks his hat;
+       instagram makes the end page say Follow and Link in Bio, since the default is worded for YouTube)
        node tools/viral/film.js OUT_DIR/page.html OUT_DIR/out.mp4 DURATION   (this script prints DURATION)
 """
 import html, json, pathlib, re, sys
@@ -99,7 +100,8 @@ def drive_view(i, s):
             f'<path id="dl{i}" stroke="#ffd84a" stroke-width="13" stroke-linecap="round" fill="none"/></g><ellipse id="ds{i}" rx="26" ry="20" opacity=".3"/>' + ball(f"d{i}", 28))
 
 
-def build(src, out, post_date):
+def build(src, out, post_date, site="youtube"):
+    follow, link = ("Follow", "Link in Bio for All Today's Deals") if site == "instagram" else ("Subscribe", "Tap our name for the link")
     rig.dress(post_date)
     global SKY, HILLS, TREES, BG
     data = json.loads(pathlib.Path(src).read_text()); shots = data["shots"]; n = len(shots); e = html.escape
@@ -123,8 +125,8 @@ def build(src, out, post_date):
     body = (f'<svg class="full" viewBox="0 0 1080 1920" width="1080" height="1920">{defs}<g id="T"><g id="zt">{BG}{flag(930, 1002, .24)}{trail("tt", 15)}{golfer("t", "driver", 380, 1700, .92)}{ball("bt", 26)}</g></g>{scenes}</svg>'
             f'<div id="bug"><img src="{kit.LOGO()}" class="lg"><img src="{mascot}" class="ms"></div><div id="chips">{chips}<b>top20dailygolfdeals.com</b></div>{heads}'
             f'<div id="ti"><div class="t1 ink">{"<br>".join(e(x) for x in data["title"])}</div><div class="t2">{e(data["tag"])}</div><div class="t3 ink">Would you pick the same No. 1?</div></div>'
-            f'<div id="end"><img src="{kit.LOGO()}" class="el"><div class="e1">What\'s your No. 1?</div><div class="e2">Tell us in the comments</div><div class="sub" id="sub">Subscribe</div>'
-            f'<div class="e4">top20daily<br>golfdeals.com</div><div class="e3">Tap our name for the link</div><img src="{mascot}" id="em"></div>'
+            f'<div id="end"><img src="{kit.LOGO()}" class="el"><div class="e1">What\'s your No. 1?</div><div class="e2">Tell us in the comments</div><div class="sub" id="sub">{follow}</div>'
+            f'<div class="e4">top20daily<br>golfdeals.com</div><div class="e3">{html.escape(link)}</div><img src="{mascot}" id="em"></div>'
             '<div id="fl"></div>')
     css = """body{background:#0f3b2a!important}#bug{position:absolute;left:36px;top:120px}#bug .lg{width:170px;display:block;float:left}#bug .ms{height:155px;margin:14px 0 0 4px;transform:scale(HATSCALE);transform-origin:50% 100%}
 #chips{position:absolute;right:40px;top:132px;width:600px;text-align:right}#chips i{display:inline-block;width:84px;height:84px;border-radius:50%;margin-left:12px;font:900 50px/84px A;text-align:center;background:rgba(10,30,20,.45);color:#fff}
@@ -134,7 +136,7 @@ def build(src, out, post_date):
 .res{position:absolute;left:20px;right:20px;top:760px;text-align:center;font:900 134px/1 A;color:#ffd84a;opacity:0}.ct{position:absolute;left:0;right:0;top:760px;text-align:center;font:900 134px/1 A;opacity:0}
 #ti{position:absolute;left:30px;right:30px;top:270px;text-align:center}.t1{font:900 150px/.98 A}.t2{display:table;margin:26px auto 0;background:#db5538;border-radius:18px;padding:12px 32px;font:800 56px A}.t3{font:900 58px A;color:#ffd84a;margin-top:26px}
 #end{position:absolute;inset:0;background:#0f3b2a;text-align:center;opacity:0}.el{width:260px;margin-top:150px}.e1{font:900 88px/1 A;margin-top:24px}.e2{font:700 52px A;color:#fff;margin-top:22px}
-.sub{display:table;margin:38px auto 0;background:#e02020;border-radius:60px;padding:24px 66px;font:900 66px A}.e3{font:800 60px A;margin-top:22px}.e4{font:900 124px/1 A;margin-top:44px;color:#ffd84a}#em{width:460px;margin-top:20px}
+.sub{display:table;margin:38px auto 0;background:#e02020;border-radius:60px;padding:24px 66px;font:900 66px A}.e3{font:800 52px A;margin-top:22px}.e4{font:900 124px/1 A;margin-top:44px;color:#ffd84a}#em{width:460px;margin-top:20px}
 .fn{margin-top:12px;font:600 28px A;color:rgba(255,255,255,.92);text-shadow:0 1px 5px rgba(0,0,0,.7)}#fl{position:absolute;inset:0;background:#fff;opacity:0}"""
     css = css.replace("HATSCALE", "1.1" if rig.HAT == "santa" else "1")          # the Santa cap makes the picture taller
     cfg = [{**{k: s.get(k) for k in ("kind", "yards", "carry", "feet", "flip", "happy")}, "t0": T0[i], "len": LEN[s["kind"]], "cut": CUT[s["kind"]], "land": LAND[s["kind"]]} for i, s in enumerate(shots)]
@@ -235,4 +237,4 @@ def sound(shots, T0, end, dur, path):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1], pathlib.Path(sys.argv[2]), sys.argv[3])
+    build(sys.argv[1], pathlib.Path(sys.argv[2]), *sys.argv[3:5])
