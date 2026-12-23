@@ -79,7 +79,7 @@ def build(path, out, post=None):
     rig.dress(post)
     ds = sorted(((n, max((d for d in data["lists"][k] if d.get("was")), key=off)) for k, n in LISTS.items()), key=lambda x: off(x[1])); N = len(ds)
     overall = max((d for v in data["lists"].values() for d in v if d.get("was")), key=off)
-    cards = "".join(f'<div class="card{" top" if d is overall else ""}" id="k{i}"><div class="lab">{"No. 1 Overall" if d is overall else "Top Deal in " + n}</div><div class="off">{round(100 * off(d))}% Off</div><div class="nm">{html.escape(d["name"])}</div>'
+    cards = "".join(f'<div class="card{" top" if d is overall else ""}" id="k{i}"><div class="lab">{"Dream Shot" if d is overall else n}</div><div class="off">{round(100 * off(d))}% Off</div><div class="nm">{html.escape(d["name"])}</div>'
                     f'<div class="pr"><b>{money(d["now"])}</b><s>{money(d["was"])}</s></div><div class="st">at {html.escape(d["store"])}</div></div>' for i, (n, d) in enumerate(ds))
     back, arms = room(); C = cloud()
     course = f'<g>{inner(bh.sky_svg())}{sun()}<g transform="translate(-60,0)">{inner(bh.hills_svg())}</g><g transform="translate(-120,0)">{inner(bh.trees_svg())}</g>{inner(bh.fairway_svg())}{palm(120, 1330, .95, 0)}{palm(905, 1350, 1.05, 1)}</g>'

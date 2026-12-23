@@ -34,16 +34,16 @@ def pick(data, theme):
         return f"This golf deal is {round(100 * off(ds[-1]))}% off", f"No. 1 Overall &amp; in {LISTS[ds[-1]["list"]]}", [(f"Top Deal in {LISTS[d['list']]}", d) for d in ds]
     if theme == "under30":
         ds = best([d for d in all_ if d["now"] <= 30], off, 5, 2)
-        head, last = f"{len(ds)} golf deals under $30", "Best Under $30"
+        head, last = f"{len(ds)} golf deals under $30", "Best of the Bunch"
     elif theme == "dollars":
         ds = best(all_, saved, 5, 2)
-        head, last = f"This golf deal saves you {money(saved(ds[-1]))}", "Biggest Savings"
+        head, last = f"This golf deal saves you {money(saved(ds[-1]))}", "Best of the Bunch"
     elif theme == "new":
         ds = best([d for d in all_ if d.get("first_seen") == data["date"]], off, 5, 1)
-        head, last = f"{len(ds)} new golf deals we just found", "Best New Deal"
+        head, last = f"{len(ds)} new golf deals we just found", "Best of the Bunch"
     else:
         ds = best([d for d in all_ if d["list"] == "clubs"], off, 5, 1, lambda d: d.get("type"))
-        head, last = f"Golf clubs up to {round(100 * off(ds[-1]))}% off", "Top Club Deal"
+        head, last = f"Golf clubs up to {round(100 * off(ds[-1]))}% off", "Best of the Bunch"
     label = (lambda d: d.get("type") or "Clubs") if theme == "clubs" else (lambda d: LISTS[d["list"]])
     return head, last, [(label(d), d) for d in ds]
 
