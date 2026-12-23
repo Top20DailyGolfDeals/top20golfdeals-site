@@ -1,4 +1,4 @@
-"""Hi-Vis comedy Shorts without prices.  Usage: python3 tools/viral/make_shorts.py excuses|math OUT_DIR [POST_DATE]
+"""Hi-Vis comedy Shorts. "gifts" shows real deals: list them in OUT_DIR/deals.json first (name, now, was, store, date) and check each at its store.  Usage: python3 tools/viral/make_shorts.py excuses|math|gifts OUT_DIR [POST_DATE]
 Writes OUT_DIR/page.html ("Link in Bio" ending) and OUT_DIR/page-yt.html (site address ending), plus audio.wav. Prints the length for film.js.
 """
 import json, pathlib, sys
@@ -14,6 +14,9 @@ CSS = """.cap{position:absolute;left:50px;right:50px;text-align:center;font:900 
 .say:after{content:"";position:absolute;left:330px;bottom:-58px;border:32px solid transparent;border-top-color:#121212}
 .tag{position:absolute;left:0;right:0;text-align:center;opacity:0}.tag b{display:inline-block;background:#0f3b2a;color:#fff;font:800 54px A;padding:16px 38px;border-radius:24px}
 #flash{position:absolute;inset:0;background:#fff;opacity:0}#end{position:absolute;inset:0;background:#0f3b2a;text-align:center;opacity:0}"""
+CARD = """.card{position:absolute;left:80px;width:920px;top:230px;background:#ffd84a;border:10px solid #121212;border-radius:44px;color:#121212;text-align:center;padding:0 44px 34px;opacity:0;height:730px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.lab{background:#0f3b2a;color:#fff;font:800 46px A;white-space:nowrap;padding:16px 36px;border-radius:0 0 26px 26px}.off{font:900 150px/1 A;color:#c8372d;white-space:nowrap}.nm{font:800 54px/1.1 A}
+.pr b{font:900 100px/1 A}.pr s{font:600 56px A;color:#5b4a00;margin-left:26px}.st{font:700 42px A;color:#33423a}.no b{background:#c8372d}.foot{position:absolute;left:0;right:0;bottom:146px;text-align:center;font:700 32px A;color:#fff;text-shadow:0 0 6px #121212,0 0 6px #121212}"""
 JS = f"""const tr=(e,v)=>e.setAttribute('transform',v),NS='http://www.w3.org/2000/svg';let rs=7;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
 const add=(p,n,a)=>{{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);$(p).append(e);return e}};
 const mood=f=>{{op('happy',f?0:1);op('flat',f?1:0)}};
@@ -149,9 +152,48 @@ function draw(t){{const L=B[9],bonk=t-L,sad=bonk>0;mood(sad);
     return body, js, "Real math: they're on sale.", D, s
 
 
+# ------------------------------------------------------------------ 3. golf gifts: what people give, what golfers want
+MUG = (f'<path d="M150,-90 C260,-110 260,90 140,80" fill="none" stroke="#121212" stroke-width="58"/><path d="M150,-90 C260,-110 260,90 140,80" fill="none" stroke="#fff" stroke-width="38"/><path d="M-170,-170 H170 V150 C170,190 140,200 110,200 H-110 C-140,200 -170,190 -170,150Z" fill="#fff" {INK}/>'
+       '<g text-anchor="middle" fill="#c8372d"><text y="-60" style="font:900 62px A">World\'s</text><text y="10" style="font:900 62px A">Okayest</text><text y="80" style="font:900 62px A">Golfer</text></g>')
+SOCK = lambda x: (f'<g transform="translate({x},0)"><path d="M-70,-220 H70 V60 C70,90 110,110 170,120 C220,130 220,200 170,205 H-10 C-60,205 -76,170 -74,120Z" fill="#6db84a" {INK}/><path d="M-76,-226 H76 V-170 H-76Z" fill="#fff" {INK}/>'
+                  + "".join(f'<circle cx="{a}" cy="{b}" r="21" fill="#fff" {INK}/>' for a, b in ((-28, -120), (32, -70), (-30, -14), (26, 50), (-26, 116), (70, 160), (140, 166))) + '</g>')
+BALL = (f'<circle r="190" fill="#e9e4d2" {INK}/>' + "".join(f'<circle cx="{x}" cy="{y}" r="11" fill="#c9c2a8"/>' for x, y in ((-90, -90), (-30, -110), (40, -100), (-120, -30), (110, -40), (-60, 100), (30, 120), (100, 70), (-110, 50)))
+        + '<path d="M-180,40 C-120,10 -60,90 0,60 C60,30 110,120 178,60 C150,160 80,190 0,190 C-90,190 -160,130 -180,40Z" fill="#7a4a2a" opacity=".85"/><path d="M60,-150 C100,-130 90,-90 130,-80" stroke="#121212" stroke-width="9" fill="none"/><text y="0" text-anchor="middle" style="font:900 58px A" fill="#3a5bbf">RANGE</text>')
+GIFTS = [(MUG, "A mug."), (SOCK(-120) + SOCK(120), "Novelty socks."), (BALL, "One used ball.")]
+
+
+def gifts(deals):
+    import html
+    from make_nap import money
+    date = deals[0]["date"]; T, G, W = [2.0, 6.6, 11.2], 1.7, 2.9; E, D = 15.8, 18.6
+    body = svg(f'<defs>{rig.art()}<clipPath id="win"><rect x="98" y="628" width="274" height="304"/></clipPath></defs><g id="bg">{kit.mb.room()}</g><ellipse cx="330" cy="1642" rx="170" ry="24" fill="#000" opacity=".28"/>'
+               f'<g id="man">{rig.legs()}<g id="larm">{rig.left_arm()}</g>{hang}{faces()}</g>' + "".join(f'<g id="g{i}">{a}</g>' for i, (a, _) in enumerate(GIFTS)) + '<g id="bits"></g>')
+    body += '<div class="cap ink" id="hook" style="top:270px;font-size:116px">Golf gifts:<br>what you give<br>vs. what<br>golfers want</div>'
+    for i, ((_, name), d) in enumerate(zip(GIFTS, deals)):
+        body += (f'<div class="tag no" id="n{i}" style="top:236px"><b>What you give</b></div><div class="cap ink" id="q{i}" style="top:870px;font-size:96px">{name}</div>'
+                 f'<div class="card" id="k{i}"><div class="lab">What golfers want</div><div class="off">{round(100 * (1 - d["now"] / d["was"]))}% Off</div><div class="nm">{html.escape(d["name"])}</div>'
+                 f'<div class="pr"><b>{money(d["now"])}</b><s>{money(d["was"])}</s></div><div class="st">at {html.escape(d["store"])}</div></div>')
+    body += f'<div id="flash"></div><div class="foot">Prices listed {date}; check the store. #ad</div>'
+    js = JS + confetti(60) + f"""const T={json.dumps(T)},G={G},E={E},FX=330,FY=1635,S=.8;
+const snow=[...Array(40)].map(()=>({{e:add('snow','circle',{{fill:'#fff',r:2+rnd()*4}}),x:98+rnd()*274,y:rnd()*304,v:40+rnd()*50}}));
+function draw(t){{let k=-1;while(k<2&&t>=T[k+1])k++;const u=k<0?-1:t-T[k],w=u-G,sad=k>=0&&w<0&&u>.35;mood(sad);
+ const hop=w>0?Math.abs(Math.sin(w*8))*34*cl(3-w):0;tf('man',`translate(${{FX}},${{FY-hop}}) scale(${{S}})`);tf('head',`rotate(${{sad?2.5:1.5*Math.sin(t*5)}} 0 -180)`);
+ tf('larm',`translate({SL[0]},{SL[1]}) rotate(${{sad?mix(0,{rig.L_DOWN},ez((u-.35)/.3)):w>0||k<0||u<.35?13*Math.sin(t*13):0}})`);
+ for(let i=0;i<3;i++){{const v=t-T[i],x=v-G,on=v>0&&x<.25;pop('n'+i,v>0&&x<0,v);pop('q'+i,v>.35&&x<0,v-.35);
+  op('g'+i,on?1:0);const p=back(v/.3),f=cl(x/.25);tf('g'+i,`translate(${{540+f*900}},${{600-f*500}}) rotate(${{4*Math.sin(t*4)+f*260}}) scale(${{Math.max(.001,p*1.05)}})`);
+  const e=$('k'+i),s=back(x/.28);e.style.opacity=x>0&&t<(i<2?T[i+1]:E)?1:0;e.style.transform=`scale(${{.3+.7*s}}) rotate(${{(1-cl(x/.28))*-8}}deg)`}}
+ snow.forEach(s=>{{s.e.setAttribute('cx',s.x+8*Math.sin(t+s.x));s.e.setAttribute('cy',628+(s.y+s.v*t)%304)}});document.querySelectorAll('.bulb').forEach((b,i)=>b.setAttribute('opacity',(Math.floor(t*2.2)+i)%2?1:.35));
+ $('hook').style.opacity=t<T[0]?1:0;$('hook').style.transform=`scale(${{1+.02*Math.sin(t*6)}})`;$('flash').style.opacity=w>0&&w<.12?.7*(1-w/.12):0;rain(k==2?w-.1:-1);ending(t,E)}}"""
+    s = kit.Synth(D); f = fx(s); s.groove(0, E, .2); s.groove(E, D - .6, .2, (48, 43))
+    for t in T:
+        f["thud"](t + .02, .4); f["sad"](t + .4); f["swing"](t + G + .1); f["ding"](t + G + .05)
+    f["fanfare"](T[2] + G + .1); f["fanfare"](E)
+    return body, js, "Give them what they want.", D, s
+
+
 def build(name, out, post=None):
-    rig.dress(post); body, js, line, dur, s = {"excuses": excuses, "math": golfer_math}[name]()
-    css = CSS + '.w{position:absolute;left:130px;right:130px;text-align:center;font-family:A;font-weight:900;line-height:1.05;white-space:nowrap;opacity:0}'
+    rig.dress(post); body, js, line, dur, s = {"excuses": excuses, "math": golfer_math, "gifts": lambda: gifts(json.loads((out / "deals.json").read_text()))}[name]()
+    css = CSS + '.w{position:absolute;left:130px;right:130px;text-align:center;font-family:A;font-weight:900;line-height:1.05;white-space:nowrap;opacity:0}' + CARD
     out.mkdir(parents=True, exist_ok=True); s.save(out / "audio.wav")
     for f, yt in (("page.html", 0), ("page-yt.html", 1)):
         (out / f).write_text(kit.shell(css, body + end_card(line, yt), js))
