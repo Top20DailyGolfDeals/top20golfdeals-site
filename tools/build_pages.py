@@ -126,6 +126,10 @@ def crumbs(*pairs):
 def update_log(data):
     f = ROOT / 'data/price-log.json'
     log = json.loads(f.read_text()) if f.exists() else {}
+    # Start today's prices over, so a deal pulled later in the day leaves no price behind.
+    for prices in log.values():
+        prices.pop(data['date'], None)
+    log = {url: prices for url, prices in log.items() if prices}
     for deals in data['lists'].values():
         for d in deals:
             if isinstance(d.get('now'), (int, float)):
