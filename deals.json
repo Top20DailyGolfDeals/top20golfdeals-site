@@ -186,39 +186,12 @@
   ],
   "apparel": [
    {
-    "store": "TGW",
-    "name": "366 Golf Women's Sleeveless Blade Collar Zip Golf Polo",
-    "type": "Polo",
-    "now": 4.99,
-    "was": 37.95,
-    "url": "https://www.tgw.com/p/366-golf-womens-sleeveless-blade-collar-zip-golf-polo/-/YT0xMDExODA5",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "Callaway Women's V-Placket Color Block Sleeveless Golf Polo",
-    "type": "Polo",
-    "now": 17.99,
-    "was": 64.0,
-    "url": "https://www.tgw.com/p/callaway-womens-v-placket-color-block-sleeveless-golf-polo/-/YT0xMDA4ODE5",
-    "first_seen": "2026-12-23"
-   },
-   {
     "store": "Golf Galaxy",
     "name": "PUMA Men's Clubhouse Striped Golf Polo",
     "type": "Polo",
     "now": 23.97,
     "was": 85.0,
     "url": "https://www.golfgalaxy.com/p/puma-mens-clubhouse-striped-golf-polo-25pummgolfcbhsstrpcii",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "Callaway Men's Swing Tec Foulard Print Golf Polo",
-    "type": "Polo",
-    "now": 19.99,
-    "was": 70.0,
-    "url": "https://www.tgw.com/p/callaway-mens-swing-tec-foulard-print-golf-polo/-/YT0xMDEwNjA1",
     "first_seen": "2026-12-23"
    },
    {
@@ -237,15 +210,6 @@
     "now": 39.98,
     "was": 130.0,
     "url": "https://www.golfgalaxy.com/p/original-penguin-mens-golf-tournament-course-jacquard-long-sleeve-golf-sweater-26orimgolfv7ujsbyjhdu",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "Callaway Men's Chevron Print Golf Polo",
-    "type": "Polo",
-    "now": 24.99,
-    "was": 80.0,
-    "url": "https://www.tgw.com/p/callaway-mens-chevron-print-golf-polo/-/YT0xMDExNDc4",
     "first_seen": "2026-12-23"
    },
    {
@@ -276,30 +240,12 @@
     "first_seen": "2026-12-23"
    },
    {
-    "store": "TGW",
-    "name": "Greg Norman Men's ML75 Microlux 5 Pocket 9\" Golf Shorts",
-    "type": "Shorts",
-    "now": 19.99,
-    "was": 59.95,
-    "url": "https://www.tgw.com/p/greg-norman-mens-ml75-microlux-5-pocket-9-golf-shorts/-/YT0xMDA5NzQx",
-    "first_seen": "2026-12-23"
-   },
-   {
     "store": "Golf Galaxy",
     "name": "PUMA Men's CLOUDSPUN Palm Golf Polo",
     "type": "Polo",
     "now": 27.97,
     "was": 80.0,
     "url": "https://www.golfgalaxy.com/p/puma-mens-cloudspun-palm-golf-polo-25pummgolfcldspnpluao/25pummgolfcldspnpluao",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "Callaway Men's Flat Front Classic Golf Pants",
-    "type": "Pants",
-    "now": 29.99,
-    "was": 85.0,
-    "url": "https://www.tgw.com/p/callaway-mens-flat-front-classic-golf-pants/-/YT0xMDA4MTMy",
     "first_seen": "2026-12-23"
    },
    {
@@ -321,21 +267,21 @@
     "first_seen": "2026-12-23"
    },
    {
+    "store": "TGW",
+    "name": "Greg Norman Men's ML75 Microlux 5 Pocket 9\" Golf Shorts",
+    "type": "Shorts",
+    "now": 19.99,
+    "was": 49.95,
+    "url": "https://www.tgw.com/p/greg-norman-mens-ml75-microlux-5-pocket-9-golf-shorts/-/YT0xMDA5NzQx",
+    "first_seen": "2026-12-23"
+   },
+   {
     "store": "Golf Galaxy",
     "name": "Bad Birdie Men's The Boys Core Performance Golf Polo",
     "type": "Polo",
     "now": 35.97,
     "was": 88.0,
     "url": "https://www.golfgalaxy.com/p/bad-birdie-mens-the-boys-core-performance-golf-polo-25badmgolfcrplxxxxrlc/25badmgolfcrplxxxxrlc",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "Greg Norman Women's Pearl Studded 1/4 Zip Golf Pullover",
-    "type": "Layer",
-    "now": 34.99,
-    "was": 79.95,
-    "url": "https://www.tgw.com/p/greg-norman-womens-pearl-studded-1-4-zip-golf-pullover/-/YT0xMDEyNTY1",
     "first_seen": "2026-12-23"
    },
    {
@@ -349,51 +295,69 @@
    },
    {
     "store": "TGW",
+    "name": "Greg Norman Women's Pearl Studded 1/4 Zip Golf Pullover",
+    "type": "Layer",
+    "now": 34.99,
+    "was": 64.95,
+    "url": "https://www.tgw.com/p/greg-norman-womens-pearl-studded-1-4-zip-golf-pullover/-/YT0xMDEyNTY1",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
     "name": "Greg Norman Women's Rib Funnel Collar Golf Jacket",
     "type": "Outerwear",
     "now": 49.99,
-    "was": 99.95,
+    "was": 84.95,
     "url": "https://www.tgw.com/p/greg-norman-womens-rib-funnel-collar-golf-jacket/-/YT0xMDExNzM4",
     "first_seen": "2026-12-23"
    },
    {
     "store": "TGW",
-    "name": "adidas SP0023 5826X Golf Sunglasses",
-    "type": "Sunglasses",
-    "now": 49.97,
-    "was": 99.0,
-    "url": "https://www.tgw.com/p/adidas-sp0023-5826x-golf-sunglasses/-/YT0xMDEyOTAx",
+    "name": "Callaway Men's Chevron Print Golf Polo",
+    "type": "Polo",
+    "now": 24.99,
+    "was": 39.98,
+    "url": "https://www.tgw.com/p/callaway-mens-chevron-print-golf-polo/-/YT0xMDExNDc4",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "Callaway Men's Swing Tec Foulard Print Golf Polo",
+    "type": "Polo",
+    "now": 19.99,
+    "was": 29.98,
+    "url": "https://www.tgw.com/p/callaway-mens-swing-tec-foulard-print-golf-polo/-/YT0xMDEwNjA1",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "366 Golf Women's Sleeveless Blade Collar Zip Golf Polo",
+    "type": "Polo",
+    "now": 4.99,
+    "was": 5.99,
+    "url": "https://www.tgw.com/p/366-golf-womens-sleeveless-blade-collar-zip-golf-polo/-/YT0xMDExODA5",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "Callaway Men's Flat Front Classic Golf Pants",
+    "type": "Pants",
+    "now": 29.99,
+    "was": 34.95,
+    "url": "https://www.tgw.com/p/callaway-mens-flat-front-classic-golf-pants/-/YT0xMDA4MTMy",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "Callaway Women's V-Placket Color Block Sleeveless Golf Polo",
+    "type": "Polo",
+    "now": 17.99,
+    "was": 19.98,
+    "url": "https://www.tgw.com/p/callaway-womens-v-placket-color-block-sleeveless-golf-polo/-/YT0xMDA4ODE5",
     "first_seen": "2026-12-23"
    }
   ],
   "shoes": [
-   {
-    "store": "TGW",
-    "name": "FootJoy Women's Premier Series Issette (Prev Season)",
-    "type": "Golf shoe",
-    "now": 59.99,
-    "was": 189.95,
-    "url": "https://www.tgw.com/p/footjoy-womens-premier-series-issette-golf-shoes-previous-season-style/-/YT0xMDA4NzQ5",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "Skechers Women's Go Golf 600 Golf Sandals",
-    "type": "Golf shoe",
-    "now": 19.99,
-    "was": 59.99,
-    "url": "https://www.tgw.com/p/skechers-womens-go-golf-600-golf-sandals/-/YT0xMDA2MTk2",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "FootJoy Women's Premiere Series (Prev Season)",
-    "type": "Golf shoe",
-    "now": 59.99,
-    "was": 169.95,
-    "url": "https://www.tgw.com/p/footjoy-womens-premiere-series-golf-shoes-previous-season-style/-/YT0xMDA4NzQ4",
-    "first_seen": "2026-12-23"
-   },
    {
     "store": "Golf Galaxy",
     "name": "Nike Air Max 90 G Golf Shoes",
@@ -401,15 +365,6 @@
     "now": 54.97,
     "was": 144.99,
     "url": "https://www.golfgalaxy.com/p/nike-air-max-90-g-golf-shoes-24nikarmx90gblkwhgsh/24nikarmx90gblkwhgsh",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "FootJoy Women's Premiere Series Bel Air (Prev Season)",
-    "type": "Golf shoe",
-    "now": 79.99,
-    "was": 199.95,
-    "url": "https://www.tgw.com/p/footjoy-womens-premiere-series-bel-air-golf-shoes-previous-season-style/-/YT0xMDEwMTE3",
     "first_seen": "2026-12-23"
    },
    {
@@ -423,65 +378,11 @@
    },
    {
     "store": "TGW",
-    "name": "adidas Men's S2G 24 SL Golf Shoes",
-    "type": "Spikeless",
-    "now": 42.99,
-    "was": 99.99,
-    "url": "https://www.tgw.com/p/adidas-mens-s2g-24-sl-golf-shoes/-/YT0zMDI2NTE4",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "New Balance Women's Fresh Foam ROAV Golf Shoes",
-    "type": "Golf shoe",
-    "now": 39.99,
-    "was": 89.95,
-    "url": "https://www.tgw.com/p/new-balance-womens-fresh-foam-roav-golf-shoes/-/YT0xMDEwMTY0",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
     "name": "New Balance Women's Fresh Foam Contend v2",
     "type": "Golf shoe",
     "now": 44.99,
     "was": 99.95,
     "url": "https://www.tgw.com/p/new-balance-womens-fresh-foam-contend-v2-golf-shoes/-/YT0xMDEwMTYy",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "PUMA Men's Phantomcat Nitro Sport Golf Shoes",
-    "type": "Golf shoe",
-    "now": 74.99,
-    "was": 159.95,
-    "url": "https://www.tgw.com/p/puma-mens-phantomcat-nitro-sport-golf-shoes/-/YT0xMDEwNzgz",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "NIKE Victory Tour 4 NRG US Open Golf Shoes",
-    "type": "Golf shoe",
-    "now": 99.99,
-    "was": 209.99,
-    "url": "https://www.tgw.com/p/nike-victory-tour-4-nrg-limited-edition-us-open-golf-shoes/-/YT0xMDEyODky",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "adidas Men's MC Z-Traxion SL Golf Shoes",
-    "type": "Spikeless",
-    "now": 89.99,
-    "was": 179.99,
-    "url": "https://www.tgw.com/p/adidas-mens-mc-z-traxion-sl-golf-shoes/-/YT0xMDExNjAz",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "FootJoy Women's Traditions (Prev Season)",
-    "type": "Golf shoe",
-    "now": 59.99,
-    "was": 119.95,
-    "url": "https://www.tgw.com/p/footjoy-womens-traditions-golf-shoes-previous-season-style/-/YT0zMDI2NTkx",
     "first_seen": "2026-12-23"
    },
    {
@@ -545,6 +446,96 @@
     "now": 99.98,
     "was": 179.99,
     "url": "https://www.golfgalaxy.com/p/adidas-mc80-spikeless-golf-shoes-26adiagolfmc80whtsevm/26adiagolfmc80whtsevm",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "Skechers Women's Go Golf 600 Golf Sandals",
+    "type": "Golf shoe",
+    "now": 19.99,
+    "was": 34.99,
+    "url": "https://www.tgw.com/p/skechers-womens-go-golf-600-golf-sandals/-/YT0xMDA2MTk2",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "New Balance Women's Fresh Foam ROAV Golf Shoes",
+    "type": "Golf shoe",
+    "now": 39.99,
+    "was": 69.93,
+    "url": "https://www.tgw.com/p/new-balance-womens-fresh-foam-roav-golf-shoes/-/YT0xMDEwMTY0",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "PUMA Men's Phantomcat Nitro Sport Golf Shoes",
+    "type": "Golf shoe",
+    "now": 74.99,
+    "was": 119.99,
+    "url": "https://www.tgw.com/p/puma-mens-phantomcat-nitro-sport-golf-shoes/-/YT0xMDEwNzgz",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "adidas Men's S2G 24 SL Golf Shoes",
+    "type": "Spikeless",
+    "now": 42.99,
+    "was": 64.99,
+    "url": "https://www.tgw.com/p/adidas-mens-s2g-24-sl-golf-shoes/-/YT0zMDI2NTE4",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "NIKE Victory Tour 4 NRG US Open Golf Shoes",
+    "type": "Golf shoe",
+    "now": 99.99,
+    "was": 149.99,
+    "url": "https://www.tgw.com/p/nike-victory-tour-4-nrg-limited-edition-us-open-golf-shoes/-/YT0xMDEyODky",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "adidas Men's MC Z-Traxion SL Golf Shoes",
+    "type": "Spikeless",
+    "now": 89.99,
+    "was": 124.99,
+    "url": "https://www.tgw.com/p/adidas-mens-mc-z-traxion-sl-golf-shoes/-/YT0xMDExNjAz",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "FootJoy Women's Premier Series Issette (Prev Season)",
+    "type": "Golf shoe",
+    "now": 59.99,
+    "was": 79.95,
+    "url": "https://www.tgw.com/p/footjoy-womens-premier-series-issette-golf-shoes-previous-season-style/-/YT0xMDA4NzQ5",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "FootJoy Women's Premiere Series (Prev Season)",
+    "type": "Golf shoe",
+    "now": 59.99,
+    "was": 79.95,
+    "url": "https://www.tgw.com/p/footjoy-womens-premiere-series-golf-shoes-previous-season-style/-/YT0xMDA4NzQ4",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "FootJoy Women's Premiere Series Bel Air (Prev Season)",
+    "type": "Golf shoe",
+    "now": 79.99,
+    "was": 99.95,
+    "url": "https://www.tgw.com/p/footjoy-womens-premiere-series-bel-air-golf-shoes-previous-season-style/-/YT0xMDEwMTE3",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "FootJoy Women's Traditions (Prev Season)",
+    "type": "Golf shoe",
+    "now": 59.99,
+    "was": 69.95,
+    "url": "https://www.tgw.com/p/footjoy-womens-traditions-golf-shoes-previous-season-style/-/YT0zMDI2NTkx",
     "first_seen": "2026-12-23"
    }
   ],
@@ -640,24 +631,6 @@
     "first_seen": "2026-12-23"
    },
    {
-    "store": "TGW",
-    "name": "Wilson Men's Grip Plus Golf Glove",
-    "type": "Glove",
-    "now": 10.99,
-    "was": 15.99,
-    "url": "https://www.tgw.com/p/wilson-mens-grip-plus-golf-glove/-/YT0xMDEyNTI1",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "Mizuno Pro Men's 2026 Golf Glove",
-    "type": "Glove",
-    "now": 18.99,
-    "was": 25.95,
-    "url": "https://www.tgw.com/p/mizuno-pro-mens-2026-golf-glove/-/YT0xMDEzMTc2",
-    "first_seen": "2026-12-23"
-   },
-   {
     "store": "Golfio",
     "name": "FootJoy WeatherSof Golf Glove White/Black",
     "type": "Glove",
@@ -685,15 +658,6 @@
     "first_seen": "2026-12-23"
    },
    {
-    "store": "TGW",
-    "name": "TGW Alignment Stick 2-Pack",
-    "type": "Practice",
-    "now": 12.99,
-    "was": 15.99,
-    "url": "https://www.tgw.com/p/tgw-alignment-stick-2-pack/-/YT0xMDA2MDgw",
-    "first_seen": "2026-12-23"
-   },
-   {
     "store": "Golf Galaxy",
     "name": "Callaway Chrome Tour Happy Gilmore 2 Golf Balls",
     "type": "Golf balls",
@@ -714,24 +678,6 @@
   ],
   "bags": [
    {
-    "store": "TGW",
-    "name": "Sun Mountain 2025 Eclipse E-3.5 14-Way Stand Bag",
-    "type": "Stand",
-    "now": 189.99,
-    "was": 299.99,
-    "url": "https://www.tgw.com/p/sun-mountain-2025-eclipse-e-35-14-way-golf-stand-bag/-/YT0xMDExOTU5",
-    "first_seen": "2026-12-23"
-   },
-   {
-    "store": "TGW",
-    "name": "TaylorMade 2025 Cart Lite Cart Bag",
-    "type": "Cart",
-    "now": 195.49,
-    "was": 299.99,
-    "url": "https://www.tgw.com/p/taylormade-2025-cart-lite-golf-cart-bag/-/YT0xMDEwMzcz",
-    "first_seen": "2026-12-22"
-   },
-   {
     "store": "Golf Galaxy",
     "name": "Ghost Golf AWOL Golf Travel Bag",
     "type": "Travel",
@@ -741,21 +687,21 @@
     "first_seen": "2026-12-23"
    },
    {
-    "store": "TGW",
-    "name": "Sun Mountain 2025 C130 Cart Bag",
-    "type": "Cart",
-    "now": 224.99,
-    "was": 299.99,
-    "url": "https://www.tgw.com/p/sun-mountain-2025-c130-golf-cart-bag/-/YT0xMDExOTUw",
-    "first_seen": "2026-12-23"
-   },
-   {
     "store": "Golf Galaxy",
     "name": "Ghost Golf 2025 Anyday 14-Way Stand Bag",
     "type": "Stand",
     "now": 315.0,
     "was": 415.0,
     "url": "https://www.golfgalaxy.com/p/ghost-golf-2025-anyday-14-way-stand-bag-25ghoagolf2025nydybba",
+    "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "Sun Mountain 2025 Eclipse E-3.5 14-Way Stand Bag",
+    "type": "Stand",
+    "now": 189.99,
+    "was": 239.98,
+    "url": "https://www.tgw.com/p/sun-mountain-2025-eclipse-e-35-14-way-golf-stand-bag/-/YT0xMDExOTU5",
     "first_seen": "2026-12-23"
    },
    {
@@ -811,6 +757,15 @@
     "was": 309.99,
     "url": "https://www.golfgalaxy.com/p/callaway-2026-limited-edition-fairway-14-stand-bag-26calagolfnqtquornahu/26calagolfnqtquornahu",
     "first_seen": "2026-12-23"
+   },
+   {
+    "store": "TGW",
+    "name": "TaylorMade 2025 Cart Lite Cart Bag",
+    "type": "Cart",
+    "now": 195.49,
+    "was": 229.99,
+    "url": "https://www.tgw.com/p/taylormade-2025-cart-lite-golf-cart-bag/-/YT0xMDEwMzcz",
+    "first_seen": "2026-12-22"
    },
    {
     "store": "TGW",
@@ -915,21 +870,21 @@
    },
    {
     "store": "Golf Galaxy",
-    "name": "MGI Ai Navigator GPS+ Electric Golf Caddy",
-    "type": "Electric",
-    "now": 1516.0,
-    "was": 1895.0,
-    "url": "https://www.golfgalaxy.com/p/mgi-navigator-ai-gps-electric-golf-caddy-23vvzumgnvgtrxxxxcrt/23vvzumgnvgtrxxxxcrt",
-    "first_seen": "2026-12-22"
-   },
-   {
-    "store": "Golf Galaxy",
     "name": "MGI E-BOOST Push Cart",
     "type": "Electric",
     "now": 479.2,
     "was": 599.0,
     "url": "https://www.golfgalaxy.com/p/mgi-e-boost-push-cart-26mgiugolf2026mgbsvma/26mgiugolf2026mgbsvma",
     "first_seen": "2026-12-23"
+   },
+   {
+    "store": "Golf Galaxy",
+    "name": "MGI Ai Navigator GPS+ Electric Golf Caddy",
+    "type": "Electric",
+    "now": 1516.0,
+    "was": 1895.0,
+    "url": "https://www.golfgalaxy.com/p/mgi-navigator-ai-gps-electric-golf-caddy-23vvzumgnvgtrxxxxcrt/23vvzumgnvgtrxxxxcrt",
+    "first_seen": "2026-12-22"
    },
    {
     "store": "Golf Galaxy",
