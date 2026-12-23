@@ -1,0 +1,6 @@
+{
+ "_how": "Labeled partner offers shown below a category's ranked list, outside the ranking. Shown when start <= list date <= end. Text states only the store's own claim. Links are affiliate links (rel=sponsored).",
+ "offers": [
+  {"category": "clubs", "store": "Pinemeadow Golf", "title": "Pinemeadow Site 1 Putter", "claim": "35% off, $32.47 (the store's offer)", "url": "https://www.dpbolvw.net/click-101966064-17388352", "start": "2026-12-22", "end": "2027-01-01", "source": "Pinemeadow's CJ offer link 17388352, scheduled 11/14/2026 to 1/1/2027; DJ test-clicked 12/22/2026"}
+ ]
+}

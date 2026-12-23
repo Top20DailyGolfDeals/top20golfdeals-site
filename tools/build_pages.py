@@ -44,7 +44,7 @@ GUIDE = 'guides/2027-golf-drivers-buy-now-or-wait'
 SALES = 'guides/after-christmas-golf-sales'
 BUDGET = {'clubs': 200, 'apparel': 50, 'shoes': 70, 'accessories': 25, 'bags': 150, 'carts': 300}  # the "under $X" line on each category page
 
-CSS = """:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a12);--ink:light-dark(#13201a,#eef3ee);--mute:light-dark(#4d5e55,#a9bcb0);--deep:#1b3a27;--green:light-dark(#254d33,#ffd23f);--red:#c2412a;--card:light-dark(#f3f7f2,#132519);--line:light-dark(#dbe6dd,#22392b)}
+CSS = """.partner{border:2px dashed var(--line);border-radius:12px;padding:12px 16px;margin:18px 0;background:var(--card)}.partner .tag{font-size:.85em;color:var(--mute);margin:0 0 4px}:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a12);--ink:light-dark(#13201a,#eef3ee);--mute:light-dark(#4d5e55,#a9bcb0);--deep:#1b3a27;--green:light-dark(#254d33,#ffd23f);--red:#c2412a;--card:light-dark(#f3f7f2,#132519);--line:light-dark(#dbe6dd,#22392b)}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
 a{color:inherit}.w{max-width:980px;margin:0 auto}
 header{background:var(--deep);color:#fff;padding:12px max(5vw,16px)}header a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;font:800 18px Archivo,sans-serif}header img{width:40px;height:40px}
@@ -171,6 +171,11 @@ def category(key, data, log):
             if deals else f'The biggest {c["noun"]} discounts, updated every morning.')
     lst = '\n'.join(card(i, d, price_note(d, log, today)) for i, d in enumerate(deals, 1))
     tips = ''.join(f'<h3>{E(a)}</h3><p>{E(b)}</p>' for a, b in c['tips'])
+    offers = [o for o in json.load(open(ROOT / 'data/partner-offers.json')).get('offers', [])
+              if o.get('category') == key and o.get('start', '') <= today <= o.get('end', '')] if (ROOT / 'data/partner-offers.json').exists() else []
+    partner = ''.join(f'''<aside class="partner"><p class="tag">#ad · Partner offer, not part of the ranked list</p>
+<p><strong>{E(o["title"])}</strong> at {E(o["store"])}: {E(o["claim"])}. Check the store for the current price.</p>
+<p><a href="{E(o["url"])}" rel="sponsored nofollow noopener" target="_blank">See the offer at {E(o["store"])}</a> · <a href="/disclosure.html">Affiliate Disclosure</a></p></aside>''' for o in offers)
     guide = f'<p>Thinking about a new driver? Read <a href="/{GUIDE}/">2027 golf drivers: buy now or wait?</a></p>' if key == 'clubs' else ''
     stores = ', '.join(sorted({d['store'] for d in deals}))
     under = (f'<p><strong>{len(cheap)} under ${BUDGET[key]}:</strong> ' + '; '.join(f'{E(d["name"])} ({money(d["now"])})' for d in sorted(cheap, key=lambda d: d['now'])[:6]) + '.</p>') if len(cheap) > 1 else ''
@@ -184,6 +189,7 @@ def category(key, data, log):
 <ol class="list">
 {lst}
 </ol>
+{partner}
 <h2>Before You Buy</h2>
 {tips}
 {guide}
