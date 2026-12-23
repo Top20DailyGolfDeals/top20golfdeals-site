@@ -2,7 +2,9 @@
 
 The shots come from a JSON file (see topshots/men-2026.json), listed from last place to No. 1.
 kind is near (stops by the cup; "happy": true when that was the good part), drive, holeout, dunk (straight in) or putt; club is driver, iron or putter.
-Optional: "sand": true hits from a bunker, "water": true puts a pond in front, "dry": true drops the water beside a drive, "flip": true brings the ball in from the right.
+Optional: "sand": true hits from a bunker, "water": true puts a pond in front, "dry": true drops the water beside a drive,
+"skip": true skips the ball across the pond (use it with water), "bank": true sends a holeout in off another ball. A putt with an iron and no feet is a chip from beside the green.
+The file can also hold "end", two lines for the end page in place of the question, "flip": true brings the ball in from the right.
 Usage: python3 tools/viral/make_topshots.py SHOTS.json OUT_DIR POST_DATE [instagram]   (YYYY-MM-DD, which picks his hat;
        instagram makes the end page say Follow and Link in Bio, since the default is worded for YouTube)
        node tools/viral/film.js OUT_DIR/page.html OUT_DIR/out.mp4 DURATION   (this script prints DURATION)
@@ -72,7 +74,7 @@ def putt_view(i, s):
     return (f'{SKY}<g transform="translate(0,-160)">{HILLS}{TREES}</g><path d="M0,830 C300,800 760,800 1080,826 V1920 H0Z" fill="#4aa848"/>'
             '<path d="M-200,1920 C-80,1200 260,900 640,880 C960,870 1240,1100 1240,1920Z" fill="#8fdc6c" stroke="#5fb552" stroke-width="9"/>'
             '<path d="M120,1920 C200,1300 430,960 610,884 M620,1920 C640,1400 680,1000 690,880 M1010,1920 C960,1400 860,1020 770,884" stroke="#fff" stroke-width="30" opacity=".13" fill="none"/>'
-            f'<ellipse cx="760" cy="960" rx="26" ry="9" fill="#17311d"/>{flag(760, 960, .3)}' + trail(f"tr{i}", 10) + golfer(i, "putter", 300, 1720, .8) + ball(f"b{i}", 24))
+            f'<ellipse cx="760" cy="960" rx="26" ry="9" fill="#17311d"/>{flag(760, 960, .3)}' + trail(f"tr{i}", 10) + golfer(i, s["club"], 300, 1720, .8) + ball(f"b{i}", 24))
 
 
 def green_view(i, s):
@@ -84,7 +86,7 @@ def green_view(i, s):
     clip = f'<clipPath id="cp{i}"><path d="M-900,-900 H2200 V{CY} H{CX + RX} A{RX},{RY} 0 0 1 {CX - RX},{CY} H-900Z"/></clipPath>'
     return (f'<clipPath id="none{i}"><rect x="-900" y="-900" width="3400" height="3400"/></clipPath>{clip}{SKY}<g transform="translate(-140,40)">{TREES}</g><path d="M0,1010 C300,985 760,985 1080,1005 V1920 H0Z" fill="#4aa848"/>'
             '<ellipse cx="560" cy="1420" rx="860" ry="350" fill="#8fdc6c" stroke="#5fb552" stroke-width="9"/><path d="M-160,1290 H1240 M-240,1450 H1300 M-160,1610 H1240" stroke="#fff" stroke-width="44" opacity=".12"/>'
-            + fan(i, 285 if s.get("flip") else 835, 1400, .46) + cup + flag(CX, CY, .62) + mark + f'<g id="cg{i}">{ball(f"g{i}", 36)}</g><g id="bits{i}"></g>')
+            + fan(i, 285 if s.get("flip") else 835, 1400, .46) + cup + flag(CX, CY, .62) + mark + (ball(f"o{i}", 36) if s.get("bank") else "") + f'<g id="cg{i}">{ball(f"g{i}", 36)}</g><g id="bits{i}"></g>')
 
 
 def drive_view(i, s):
@@ -106,6 +108,7 @@ def build(src, out, post_date, site="youtube"):
     rig.dress(post_date)
     global SKY, HILLS, TREES, BG
     data = json.loads(pathlib.Path(src).read_text()); shots = data["shots"]; n = len(shots); e = html.escape
+    ask, ask2 = data.get("end", ("What's your No. 1?", "Tell us in the comments"))
     SKY = '<rect width="1080" height="1920" fill="url(#sky)"/>'
     HILLS, TREES = f'<g transform="translate(-60,0)">{inner(bh.hills_svg())}</g>', f'<g transform="translate(-120,0)">{inner(bh.trees_svg())}</g>'
     BG = '<use href="#bg"/>'
@@ -126,7 +129,7 @@ def build(src, out, post_date, site="youtube"):
     body = (f'<svg class="full" viewBox="0 0 1080 1920" width="1080" height="1920">{defs}<g id="T"><g id="zt">{BG}{flag(930, 1002, .24)}{trail("tt", 15)}{golfer("t", "driver", 380, 1700, .92)}{ball("bt", 26)}</g></g>{scenes}</svg>'
             f'<div id="bug"><img src="{kit.LOGO()}" class="lg"><img src="{mascot}" class="ms"></div><div id="chips">{chips}<b>top20dailygolfdeals.com</b></div>{heads}'
             f'<div id="ti"><div class="t1 ink">{"<br>".join(e(x) for x in data["title"])}</div><div class="t2">{e(data["tag"])}</div><div class="t3 ink">Would you pick the same No. 1?</div></div>'
-            f'<div id="end"><img src="{kit.LOGO()}" class="el"><div class="e1">What\'s your No. 1?</div><div class="e2">Tell us in the comments</div><div class="sub" id="sub">{follow}</div>'
+            f'<div id="end"><img src="{kit.LOGO()}" class="el"><div class="e1">{e(ask)}</div><div class="e2">{e(ask2)}</div><div class="sub" id="sub">{follow}</div>'
             f'<div class="e4">top20daily<br>golfdeals.com</div><div class="e3">{html.escape(link)}</div><img src="{mascot}" id="em"></div>'
             '<div id="fl"></div>')
     css = """body{background:#0f3b2a!important}#bug{position:absolute;left:36px;top:120px}#bug .lg{width:170px;display:block;float:left}#bug .ms{height:155px;margin:14px 0 0 4px;transform:scale(HATSCALE);transform-origin:50% 100%}
@@ -140,7 +143,7 @@ def build(src, out, post_date, site="youtube"):
 .sub{display:table;margin:38px auto 0;background:#e02020;border-radius:60px;padding:24px 66px;font:900 66px A}.e3{font:800 52px A;margin-top:22px}.e4{font:900 124px/1 A;margin-top:44px;color:#ffd84a}#em{width:460px;margin-top:20px}
 .fn{margin-top:12px;font:600 28px A;color:rgba(255,255,255,.92);text-shadow:0 1px 5px rgba(0,0,0,.7)}#fl{position:absolute;inset:0;background:#fff;opacity:0}"""
     css = css.replace("HATSCALE", "1.1" if rig.HAT == "santa" else "1")          # the Santa cap makes the picture taller
-    cfg = [{**{k: s.get(k) for k in ("kind", "yards", "carry", "feet", "flip", "happy")}, "t0": T0[i], "len": LEN[s["kind"]], "cut": CUT[s["kind"]], "land": LAND[s["kind"]]} for i, s in enumerate(shots)]
+    cfg = [{**{k: s.get(k) for k in ("kind", "yards", "carry", "feet", "flip", "happy", "skip", "bank")}, "t0": T0[i], "len": LEN[s["kind"]], "cut": CUT[s["kind"]], "land": LAND[s["kind"]]} for i, s in enumerate(shots)]
     js = f"""const TEE={TEE},BT=492,BX=474,BP=410,N={n},INTRO={INTRO},HIT={HIT},END={t},PX={PX},CX={CX},CY={CY},RX={RX},S={json.dumps(cfg)},SL='translate({rig.SHOULDER_L[0]},{rig.SHOULDER_L[1]})',LD={rig.L_DOWN};
 """ + r"""
 const show=(i,v)=>$(i).style.display=v?'':'none',css=(i,k,v)=>$(i).style[k]=v,lerp=mix;
@@ -161,9 +164,10 @@ function greenBall(i,s,u){let x,y,inC=false,f=null,q=0;const L=s.land;
  if(s.kind=='dunk'){const t0=s.cut+.12;q=cl((u-t0)/(L-t0));f=p=>bez(p,[-60,420],[430,560],[CX-6,CY-20]);[x,y]=f(q);if(u>L){inC=true;y=CY-20+(u-L)*900}}
  else if(s.kind=='putt'){const t0=s.cut,p=cl((u-t0)/(L-t0)),e=1-Math.pow(1-p,1.55);x=lerp(-40,CX-6,e);y=lerp(G+120,G+6,Math.pow(e,.8));
   if(u>L){inC=true;y=G+6+Math.pow(u-L,2)*2600;x=CX-6+cl((u-L)*5)*10}}
- else{const td=s.cut+.55,stop=s.kind=='near'?CX-RX-(s.happy?150:46):CX-6,xl=170;
-  if(u<td){q=cl((u-s.cut)/(td-s.cut));f=p=>bez(p,[-80,480],[60,700],[xl,G]);[x,y]=f(q)}
-  else{const p=cl((u-td)/(L-td)),e=1-Math.pow(1-p,2.1);x=lerp(xl,stop,e);y=G-Math.abs(Math.sin(cl(p/.62)*Math.PI*2))*(p<.31?150:52)*(p<.62?1:0);f=k=>bez(k,[-80,480],[60,700],[xl,G]);q=1}
+ else{const td=s.cut+.55,stop=s.kind=='near'?CX-RX-(s.happy?150:46):CX-6,xl=170,lo=s.skip?[[-80,G-90],[40,G-130]]:[[-80,480],[60,700]];
+  if(u<td){q=cl((u-s.cut)/(td-s.cut));f=p=>bez(p,...lo,[xl,G]);[x,y]=f(q)}
+  else{const p=cl((u-td)/(L-td)),e=1-Math.pow(1-p,2.1);x=lerp(xl,stop,e);y=G-Math.abs(Math.sin(cl(p/.62)*Math.PI*2))*(p<.31?150:52)*(p<.62?1:0);f=k=>bez(k,...lo,[xl,G]);q=1}
+  if(s.bank){const ox=CX-RX-44,k=cl((x-ox+62)/90);tf('o'+i,`translate(${ox-70*ez(k)},${G-24-46*ez(k)})`);if(x>ox-62)y+=16*Math.sin(Math.PI*cl((x-ox+62)/(CX-ox+56)))}
   if(s.kind=='holeout'&&u>L){inC=true;y=G+Math.pow(u-L,2)*2600}}
  if(s.flip){x=2*CX-x;const g=f;f=p=>{const c=g(p);return[2*CX-c[0],c[1]]}}
  sink(i,x,y,inC);if(s.kind!='putt'){path('tl'+i,f,q);$('tl'+i).setAttribute('opacity',cl(1-(u-L)/.4))}else $('tl'+i).setAttribute('opacity',0);return x}
@@ -178,6 +182,7 @@ function draw(t){
   const won=u>=s.land,q=u-s.land,putt=s.kind=='putt';
   if(!B){swing(i,u,putt);
    if(putt){const f=p=>bez(p,[BP,1740],[1010,1250],[752,960]),L=s.cut-HIT+.5,p=cl((u-HIT)/L),P=f(p);path('tr'+i,f,u>HIT?p:-1);tf('b'+i,`translate(${P[0]},${P[1]-8}) scale(${mix(1,.36,p)})`);const z=1+.35*ez((u-HIT)/L);tf('za'+i,`translate(540,1000) scale(${z}) translate(${-mix(540,680,(z-1)/.35)},-1000)`)}
+   else if(s.skip){const p=cl((u-HIT)/1.15),f=q=>[mix(BX,925,q),mix(1742,985,Math.pow(q,.8))-(q<.45?150*Math.sin(Math.PI*q/.45):q<.85?55*Math.abs(Math.sin(Math.PI*(q-.45)/.1333)):40*Math.sin(Math.PI*(q-.85)/.15))],P=f(p);tf('b'+i,`translate(${P[0]},${P[1]}) scale(${mix(1,.2,Math.pow(p,.6))})`);path('tr'+i,f,u>HIT?p:-1);tf('za'+i,`translate(540,1100) scale(${1+.03*u}) translate(-540,-1100)`)}
    else{const dr=s.kind=='drive';flight(i,'tr'+i,u,[BX,1742],dr?[760,420]:[800,560],dr?[640,960]:[925,985],dr?1.0:1.15,.2);tf('za'+i,`translate(540,1100) scale(${1+.03*u}) translate(-540,-1100)`)}}
   else if(s.kind=='drive'){const p=cl((u-s.cut)/(s.land-s.cut)),cf=s.carry/s.yards,air=.68,yd=p<air?s.carry*(.1+.9*p/air):s.carry+(s.yards-s.carry)*(1-Math.pow(1-(p-air)/(1-air),2.2)),hh=p<air?Math.sin(Math.PI*(.12+.88*p/air)):Math.abs(Math.sin((p-air)/(1-air)*Math.PI*3))*.1*(1-p);
    const bx=mix(470,690,Math.pow(p,.7)),by=1290;tf('sc'+i,`translate(0,${yd*PX-10})`);$('dl'+i).setAttribute('d',`M470,1300 L${bx},${1300-yd*PX}`);tf('ds'+i,`translate(${bx+14+hh*90},${by+18+hh*120}) scale(${1+hh*.4})`);tf('d'+i,`translate(${bx},${by}) scale(${1+hh*1.7})`);
@@ -186,7 +191,7 @@ function draw(t){
    const zoom=soft||putt?1+.32*ez((u-s.cut)/(s.land-s.cut)):1+.1*ez((u-s.cut)/2);if(won&&s.kind=='dunk')shake=q<.35?(1-q/.35)*26:0;
    tf('zb'+i,`translate(${540+shake*Math.sin(t*97)},${1330+shake*Math.cos(t*83)}) scale(${zoom}) translate(${-mix(540,s.flip?510:610,(zoom-1)/.32)},-1330)`);
    bits[i].forEach(b=>{const v=won&&!soft&&q<1.8;b.e.setAttribute('opacity',v?cl((1.8-q)*3):0);if(v)b.e.setAttribute('transform',`translate(${CX+Math.cos(b.a)*b.v*q},${CY-20+Math.sin(b.a)*b.v*q*1.3+900*q*q}) rotate(${b.r*q})`)})}
-  if(putt&&!won){const near=s.feet*.1,ft=Math.round(B?near*Math.pow(1-cl((u-s.cut)/(s.land-s.cut)),1.55):mix(s.feet,near,cl((u-HIT)/(s.cut-HIT))));$('k'+i).textContent=ft+' ft';css('k'+i,'opacity',u>HIT?1:0)}
+  if(putt&&s.feet&&!won){const near=s.feet*.1,ft=Math.round(B?near*Math.pow(1-cl((u-s.cut)/(s.land-s.cut)),1.55):mix(s.feet,near,cl((u-HIT)/(s.cut-HIT))));$('k'+i).textContent=ft+' ft';css('k'+i,'opacity',u>HIT?1:0)}
   if(won){css('r'+i,'opacity',1);css('r'+i,'transform',`scale(${.5+.5*back(q/.22)}) rotate(${-3*back(q/.3)}deg)`);if(s.kind!='near')fl=Math.max(fl,.7-q/.16)}
   if(u>=HIT&&u<HIT+.1)fl=Math.max(fl,.35-(u-HIT)*3.5);
  }

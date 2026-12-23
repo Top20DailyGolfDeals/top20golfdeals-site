@@ -1,0 +1,77 @@
+{
+ "title": [
+  "Top 5",
+  "hole outs"
+ ],
+ "tag": "Real shots, acted out by Hi-Vis",
+ "end": [
+  "Check out our top 20!",
+  "Golf deals, new list every day"
+ ],
+ "shots": [
+  {
+   "kind": "holeout",
+   "sand": true,
+   "club": "iron",
+   "player": "Jordan Spieth",
+   "where": "Travelers Championship 2017, playoff",
+   "line": "Greenside bunker, one shot to win",
+   "result": "In for the win!",
+   "sources": [
+    "https://www.golfdigest.com/story/jordan-spieth-wins-travelers-championship-with-amazing-hole-out-becomes-second-fastest-to-10-tour-wins"
+   ]
+  },
+  {
+   "kind": "holeout",
+   "flip": true,
+   "club": "iron",
+   "player": "Sei Young Kim",
+   "where": "Lotte Championship 2015, playoff",
+   "line": "154 yards, 8-iron, over water",
+   "result": "Walk-off eagle!",
+   "sources": [
+    "https://www.golfchannel.com/news/article-associated-press-sei-young-kim-holes-out-eagle-win-hawaii-playoff",
+    "https://www.heraldnet.com/sports/kim-holes-out-from-154-yards-for-eagle-to-win-lpga-tour-lotte-title"
+   ],
+   "water": true
+  },
+  {
+   "kind": "holeout",
+   "bank": true,
+   "club": "iron",
+   "player": "Mimi Rhodes",
+   "where": "AIG Women's Open 2025, final round",
+   "line": "Off her playing partner's ball, 5th hole",
+   "result": "Bank shot ace!",
+   "sources": [
+    "https://www.cbssports.com/golf/news/watch-mimi-rhodes-banks-in-hole-in-one-off-playing-partners-ball-at-the-aig-womens-open"
+   ]
+  },
+  {
+   "kind": "holeout",
+   "water": true,
+   "skip": true,
+   "club": "iron",
+   "player": "Jon Rahm",
+   "where": "Masters 2020, practice round, 16th hole",
+   "line": "Skipped three times across the pond",
+   "result": "Hole-in-one!",
+   "sources": [
+    "https://arizonasports.com/uncategorized/jon-rahm-triple-skips-an-ace-over-water-in-practice-round-at-the-masters",
+    "https://www.nbcsports.com/golf/news/watch-jon-rahm-his-birthday-skips-ball-across-pond-hole-no-16-2020-masters"
+   ]
+  },
+  {
+   "kind": "putt",
+   "club": "iron",
+   "player": "Tiger Woods",
+   "where": "Masters 2005, final round, 16th hole",
+   "line": "Chip from behind the green",
+   "result": "In for birdie!",
+   "sources": [
+    "https://www.golfdigest.com/story/an-iconic-tiger-woods-shot-a-surprisingly-good-duel-and-a-shocking-near-collapse-made-the-2005-masters-an-instant-classic",
+    "https://www.si.com/golf/tiger-woods-iconic-2005-masters-chip-lives-alongside-worst-high-five-ever"
+   ]
+  }
+ ]
+}
