@@ -2,7 +2,7 @@
 
 The shots come from a JSON file (see topshots/men-2026.json), listed from last place to No. 1.
 kind is near (stops by the cup; "happy": true when that was the good part), drive, holeout, dunk (straight in) or putt; club is driver, iron or putter.
-Optional: "sand": true hits from a bunker, "water": true puts a pond in front, "flip": true brings the ball in from the right.
+Optional: "sand": true hits from a bunker, "water": true puts a pond in front, "dry": true drops the water beside a drive, "flip": true brings the ball in from the right.
 Usage: python3 tools/viral/make_topshots.py SHOTS.json OUT_DIR POST_DATE [instagram]   (YYYY-MM-DD, which picks his hat;
        instagram makes the end page say Follow and Link in Bio, since the default is worded for YouTube)
        node tools/viral/film.js OUT_DIR/page.html OUT_DIR/out.mp4 DURATION   (this script prints DURATION)
@@ -62,7 +62,7 @@ CX, CY, RX, RY = 560, 1330, 82, 27                                              
 
 def tee_view(i, s):
     pond = f'<path d="M-20,1130 C200,1090 760,1100 1100,1120 L1100,1270 C760,1300 300,1310 -20,1280Z" fill="#4fb0e6" stroke="#2b7fb3" stroke-width="7"/><path d="M160,1190 h150 M560,1170 h190 M330,1240 h130 M820,1230 h120" stroke="#d6f1ff" stroke-width="9" stroke-linecap="round"/>' if s.get("water") else ""
-    side = '<path d="M-10,1010 C140,1090 120,1400 -10,1920Z" fill="#4fb0e6" stroke="#2b7fb3" stroke-width="7"/>' if s["kind"] == "drive" else ""
+    side = '<path d="M-10,1010 C140,1090 120,1400 -10,1920Z" fill="#4fb0e6" stroke="#2b7fb3" stroke-width="7"/>' if s["kind"] == "drive" and not s.get("dry") else ""
     pin = "" if s["kind"] == "drive" else flag(930, 1002, .24)
     sand = '<path d="M-40,1690 C120,1600 640,1600 820,1700 C880,1790 720,1850 400,1850 C80,1850 -80,1790 -40,1690Z" fill="#efe1b5" stroke="#c9b67c" stroke-width="10"/>' if s.get("sand") else ""
     return BG + pond + side + sand + pin + trail(f"tr{i}", 13) + golfer(i, s["club"], 360, 1700, .86) + ball(f"b{i}", 24)
@@ -95,8 +95,9 @@ def drive_view(i, s):
     marks = "".join(f'<path d="M330,{yard(v)} H660" stroke="#fff" stroke-width="7" stroke-dasharray="26 20" opacity=".75"/><text x="676" y="{yard(v) + 18}" font-family="A" font-weight="900" font-size="58" fill="#fff">{v}</text>' for v in range(50, far, 50))
     trees = "".join(f'<circle cx="{980 + 50 * ((k * 7) % 3 - 1)}" cy="{y}" r="{84 + 14 * (k % 3)}" fill="{("#2f6b3a", "#3a7a45", "#2b6235")[k % 3]}" stroke="#1d3d24" stroke-width="6"/>' for k, y in enumerate(range(1900, int(top), -190)))
     water = "".join(f'<path d="M{40 + 60 * (k % 2)},{y} h80" stroke="#d6f1ff" stroke-width="9" stroke-linecap="round"/>' for k, y in enumerate(range(1900, int(top), -130)))
+    lake = "" if s.get("dry") else f'<polyline points="{wavy(60, 26)}" stroke="#e9dcae" stroke-width="370" fill="none"/><polyline points="{wavy(50, 26)}" stroke="#4fb0e6" stroke-width="350" fill="none"/>{water}'
     return (f'<rect width="1080" height="1920" fill="#4aa848"/><g id="sc{i}"><polyline points="{wavy(560, 26)}" stroke="#86cf5f" stroke-width="470" fill="none"/>'
-            f'<polyline points="{wavy(60, 26)}" stroke="#e9dcae" stroke-width="370" fill="none"/><polyline points="{wavy(50, 26)}" stroke="#4fb0e6" stroke-width="350" fill="none"/>{water}{marks}{trees}'
+            f'{lake}{marks}{trees}'
             f'<path id="dl{i}" stroke="#ffd84a" stroke-width="13" stroke-linecap="round" fill="none"/></g><ellipse id="ds{i}" rx="26" ry="20" opacity=".3"/>' + ball(f"d{i}", 28))
 
 

@@ -1,0 +1,76 @@
+{
+ "title": [
+  "Top 5",
+  "golf shots",
+  "of 2026"
+ ],
+ "tag": "Men's tour, part 2",
+ "shots": [
+  {
+   "kind": "near",
+   "happy": true,
+   "club": "iron",
+   "player": "J.T. Poston",
+   "where": "Memorial Tournament, 72nd hole",
+   "line": "8-iron, one shot behind",
+   "result": "7 feet away!",
+   "sources": [
+    "https://sports.yahoo.com/golf/articles/most-memorable-golf-shots-2026-172231208.html",
+    "https://www.golfchannel.com/pga-tour/news/memorial-tournament-2026-jt-poston-ryan-gerard-playoff-result-final-round-recap"
+   ]
+  },
+  {
+   "kind": "drive",
+   "dry": true,
+   "club": "driver",
+   "player": "Tiger Woods",
+   "where": "Hero World Challenge, round 1, 3rd hole",
+   "line": "Caught the slope on a par 5",
+   "yards": 361,
+   "carry": 300,
+   "result": "361 yards!",
+   "sources": [
+    "https://www.golfmagic.com/tour/pga-tour/tiger-woods-361-yard-bomb-steals-show-despite-difficult-start-hero-world-challenge",
+    "https://www.essentiallysports.com/golf-news-the-seven-pga-tour-moments-from-two-zero-two-six-well-still-be-talking-about-next-year/"
+   ]
+  },
+  {
+   "kind": "near",
+   "happy": true,
+   "club": "iron",
+   "player": "Matt Fitzpatrick",
+   "where": "RBC Heritage, playoff vs. Scheffler",
+   "line": "4-iron from 209 yards",
+   "result": "Sets up the win!",
+   "sources": [
+    "https://golf.com/news/with-4-iron-matt-fitzpatrick-scottie-scheffler-rbc-heritage/",
+    "https://sports.yahoo.com/golf/articles/most-memorable-golf-shots-2026-172231208.html"
+   ],
+   "flip": true
+  },
+  {
+   "kind": "holeout",
+   "club": "iron",
+   "player": "Danny Walker",
+   "where": "Cognizant Classic, round 3, 6th hole",
+   "line": "179 yards from the rough",
+   "result": "In for eagle!",
+   "sources": [
+    "https://www.pgatour.com/video/competition/6390153537112/danny-walker-hits-yard-eagle-approach-from-rough-at-cognizant-classic",
+    "https://www.golfchannel.com/watch/pga-tour/sky-walker-with-the-eagle-hole-out-at-cognizant"
+   ]
+  },
+  {
+   "kind": "holeout",
+   "flip": true,
+   "club": "iron",
+   "player": "Shane Lowry",
+   "where": "The Masters, round 3, 6th hole",
+   "line": "190 yards, 7-iron",
+   "result": "Hole-in-one!",
+   "sources": [
+    "https://www.pgatour.com/article/news/latest/2026/04/11/shane-lowry-makes-hole-in-one-2026-masters-augusta-national-major-third-round-sixth-hole-leaderboard"
+   ]
+  }
+ ]
+}

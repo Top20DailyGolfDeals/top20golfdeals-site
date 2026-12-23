@@ -1,0 +1,76 @@
+{
+ "title": [
+  "Top 5",
+  "golf shots",
+  "of 2026"
+ ],
+ "tag": "Women's tour, part 2",
+ "shots": [
+  {
+   "kind": "holeout",
+   "club": "iron",
+   "player": "Amanda Doherty",
+   "where": "KPMG Women's PGA, round 1, 17th hole",
+   "line": "161 yards, 8-iron",
+   "result": "Hole-in-one!",
+   "sources": [
+    "https://en.sedaily.com/sports/2026/06/26/tseng-makes-barefoot-birdie-doherty-aces-161-yard-hole",
+    "https://www.lpga.com/news/2026/amanda-doherty-aces-no-17-in-opening-round-of-kpmg-womens-pga-championship"
+   ]
+  },
+  {
+   "kind": "near",
+   "happy": true,
+   "club": "iron",
+   "player": "Nelly Korda",
+   "where": "Chevron Championship, final round, 13th hole",
+   "line": "Wedge at a tough pin, with the lead",
+   "result": "Tap-in birdie!",
+   "sources": [
+    "https://www.golfchannel.com/lpga/news/nelly-korda-2026-chevron-championship-victory",
+    "https://sports.yahoo.com/golf/articles/most-memorable-golf-shots-2026-172231208.html"
+   ],
+   "flip": true
+  },
+  {
+   "kind": "putt",
+   "club": "putter",
+   "player": "Hannah Green",
+   "where": "JM Eagle LA Championship, playoff",
+   "line": "12 feet, breaking right to left",
+   "feet": 12,
+   "result": "Playoff winner!",
+   "sources": [
+    "https://www.nbcsports.com/golf/news/hannah-green-rallies-to-win-the-jm-eagle-la-championship-for-the-3rd-time-in-4-years",
+    "https://www.golfmonthly.com/news/hannah-green-wins-jm-eagle-la-championship-playoff"
+   ]
+  },
+  {
+   "kind": "near",
+   "happy": true,
+   "club": "iron",
+   "player": "Yuri Yoshida",
+   "where": "BMW Ladies Championship, final round, 17th",
+   "line": "48 yards from a bunker, pitching wedge",
+   "result": "4 feet away!",
+   "sources": [
+    "https://sports.yahoo.com/golf/articles/most-memorable-golf-shots-2026-172231208.html",
+    "https://www.golfchannel.com/watch/golf-central/yuri-yoshidas-stunning-bunker-shot-leads-to-birdie-at-17"
+   ],
+   "sand": true
+  },
+  {
+   "kind": "holeout",
+   "flip": true,
+   "club": "iron",
+   "player": "Brooke Henderson",
+   "where": "Evian Championship, final round, 8th hole",
+   "line": "169 yards, chasing the lead",
+   "result": "Hole-in-one!",
+   "sources": [
+    "https://www.golfchannel.com/lpga/news/watch-brooke-henderson-makes-hole-in-one-in-final-round-of-amundi-evian",
+    "https://www.golfchannel.com/watch/lpga/ace-henderson-makes-hole-in-one-in-final-round-of-amundi-evian"
+   ]
+  }
+ ]
+}

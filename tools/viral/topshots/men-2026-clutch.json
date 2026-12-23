@@ -1,0 +1,75 @@
+{
+ "title": [
+  "Top 5",
+  "clutch shots",
+  "of 2026"
+ ],
+ "tag": "Men's golf",
+ "shots": [
+  {
+   "kind": "near",
+   "happy": true,
+   "club": "iron",
+   "player": "Marco Penge",
+   "where": "RSM Classic, four-man playoff",
+   "line": "Wedge to 4 feet on the first extra hole",
+   "result": "Sets up the win!",
+   "sources": [
+    "https://www.golfchannel.com/pga-tour/news/rsm-classic-2026-marco-penge-wins-first-pga-tour-title-in-dramatic-season-capping-playoff"
+   ]
+  },
+  {
+   "kind": "near",
+   "happy": true,
+   "club": "iron",
+   "player": "Wyndham Clark",
+   "where": "U.S. Open, final round, 10th hole",
+   "line": "Lob wedge from 61 yards",
+   "result": "4 feet away!",
+   "sources": [
+    "https://www.golfdigest.com/story/the-two-shots-that-saved-wyndham-clark",
+    "https://sports.yahoo.com/golf/articles/most-memorable-golf-shots-2026-172231208.html"
+   ],
+   "flip": true
+  },
+  {
+   "kind": "putt",
+   "club": "putter",
+   "player": "Aaron Rai",
+   "where": "PGA Championship, final round, 9th hole",
+   "line": "40 feet for eagle",
+   "feet": 40,
+   "result": "In for eagle!",
+   "sources": [
+    "https://sports.yahoo.com/golf/articles/most-memorable-golf-shots-2026-172231208.html",
+    "https://www.golfchannel.com/pga-tour/news/the-most-memorable-golf-shots-of-2026-from-every-club-in-the-bag"
+   ]
+  },
+  {
+   "kind": "near",
+   "happy": true,
+   "club": "iron",
+   "player": "Matt Fitzpatrick",
+   "where": "Zurich Classic, 72nd hole",
+   "line": "Bunker shot to set up the winning birdie",
+   "result": "A foot away!",
+   "sources": [
+    "https://www.golfdigest.com/story/brother-of-year-matt-fitzpatrick-hits-superb-sand-shot-to-win-zurich-classic-2026-give-brother-alex-tour-card"
+   ],
+   "sand": true
+  },
+  {
+   "kind": "putt",
+   "club": "putter",
+   "player": "Ryan Fox",
+   "where": "The Open, Royal Birkdale, 72nd hole",
+   "line": "12 feet for his first major",
+   "feet": 12,
+   "result": "Wins The Open!",
+   "sources": [
+    "https://www.golfdigest.com/story/openchampionship2026-ryan-fox-wins-at-royal-birkdale-cameron-young",
+    "https://sports.yahoo.com/golf/articles/most-memorable-golf-shots-2026-172231208.html"
+   ]
+  }
+ ]
+}
