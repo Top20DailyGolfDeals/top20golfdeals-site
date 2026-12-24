@@ -1,9 +1,10 @@
-"""Samples with Hi-Vis's head on DJ's real swings.   python3 tools/viral/make_dj_samples.py reveal|swing CLIP MODEL OUT.mp4 [--stills]"""
+"""Samples with Hi-Vis's head on DJ's real swings.   python3 tools/viral/make_dj_samples.py reveal|swing CLIP MODEL OUT.mp4 [--stills] [--yt]"""
 import pathlib, subprocess, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import kit
+from clear_range import clear
 from head_swap import Swap, hide, track
 W, H, FPS = 1080, 1920, 30; ROOT = pathlib.Path(__file__).resolve().parents[2]
 
@@ -35,11 +36,13 @@ def view(f, cx, cy, zoom):
     return cv2.warpAffine(f, np.float32([[s, 0, -x * s], [0, s, -y * s]]), (W, H), flags=cv2.INTER_CUBIC)
 
 
-def end_card(swap):
+def end_card(swap, yt=False):
     im = Image.new("RGB", (W, H), "#0f3b2a"); d = ImageDraw.Draw(im); logo = Image.open(ROOT / "img/top20-logo.png").convert("RGBA").resize((330, 330)); im.paste(logo, (375, 190), logo)
     for i, l in enumerate(("Check out", "our Top 20")): d.text((W / 2, 640 + i * 140), l, font=font(132), fill="#fff", anchor="mm")
-    d.rounded_rectangle((90, 860, 990, 980), 24, fill="#db5538"); d.text((W / 2, 920), "Link in Bio for All Today's Deals", font=font(50, 800), fill="#fff", anchor="mm")
-    return swap.draw(np.array(im), 540, 1440, 0, 660)
+    line, px = ("top20dailygolfdeals.com", 72) if yt else ("Link in Bio for All Today's Deals", 50)
+    d.rounded_rectangle((50, 860, 1030, 980), 24, fill="#db5538"); d.text((W / 2, 920), line, font=font(px, 800), fill="#fff", anchor="mm")
+    if yt: d.text((W / 2, 1035), "Tap our name for the link", font=font(50, 800), fill="#fff", anchor="mm")
+    return swap.draw(np.array(im), 540, 1530 if yt else 1440, 0, 600 if yt else 660)
 
 
 back = lambda x: 0 if x <= 0 else 1 if x >= 1 else 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2
@@ -71,11 +74,11 @@ def reveal(clip, model, out, stills):
 
     def frames():
         for i in range(n1):
-            f = f1[i].copy(); x, y, _, b = t1[i]; t = i / FPS
+            f = f1[i].copy(); x, y, _, b = t1[i][:4]; t = i / FPS
             if A + t < 11.9: hide(f, [(int(x + .08 * b), int(y + .15 * b), int(.18 * b))])      # his face shows a little here
             yield put(view(f, 390, 600, 1.45), hook)
         for i in range(n2):
-            f = f2[i].copy(); x, y, a, b = t2[i]; t = i / FPS - (TURN - B)
+            f = f2[i].copy(); x, y, a, b = t2[i][:4]; t = i / FPS - (TURN - B)
             if t > 0: swap.draw(f, x, y, a, b, max(.62, back(t / .3)))        # big enough to hide his face from the first frame
             z = 1.45 - .45 * min(1, max(0, (i / FPS - 3.0) / 1.0)); last = view(f, 360, 560, z); yield put(last, who if t < .15 else him) if t < 2.0 else last
         for i in range(int(.7 * FPS)): yield last
@@ -85,17 +88,17 @@ def reveal(clip, model, out, stills):
     s.groove(pop + .4, end + .5, .2); s.groove(end + .7, dur - .3, .2, (48, 43)); a = str(out) + ".wav"; s.save(a); write(out, frames(), a, stills)
 
 
-def swing(clip, model, out, stills):
+def swing(clip, model, out, stills, yt=False):
     """Hi-Vis's head on the whole swing, then the same swing in slow motion."""
-    swap = Swap(); A, Z = 66.7, 70.2; R0, R1, SLOW = 67.35, 69.0, .28; IMPACT = 68.13
+    swap = Swap(); A, Z = 66.7, 70.2; R0, R1, SLOW = 67.46, 69.1, .28; IMPACT = 68.13
     fps, fr, tr, ms = track(clip, model, A, Z, True)
-    behind = [(243, 558, 17), (372, 570, 21)]
-    hook, slow, card = text(["Body: former golf pro.", "Head: golf ball."], 250, 84), text(["Slow motion, for science."], 215, 78), end_card(swap)
+    fr = clear(fr, ms)
+    hook, slow, card = text(["Testing the new driver", "the day after Christmas"], 235, 80), text(["Worth the wait."], 225, 100), end_card(swap, yt)
     n1, n2 = int((Z - A) * FPS), int((R1 - R0) / SLOW * FPS); c1, c2 = n1 / FPS, (n1 + n2) / FPS; dur = c2 + 2.2
 
     def shot(t, zoom, cy):
         k = (t - A) * fps; j = min(int(k), len(fr) - 1); g = k - j; j2 = min(j + 1, len(fr) - 1)
-        f = hide(fr[j].copy(), behind, ms[j]); x, y, a, b = tr[j] * (1 - g) + tr[j2] * g
+        f = fr[j].copy(); x, y, a, b = (tr[j] * (1 - g) + tr[j2] * g)[:4]
         return view(swap.draw(f, x, y, a, b), 415, cy, zoom)
 
     def frames():
@@ -107,4 +110,4 @@ def swing(clip, model, out, stills):
 
 
 if __name__ == "__main__":
-    {"reveal": reveal, "swing": swing}[sys.argv[1]](sys.argv[2], sys.argv[3], sys.argv[4], "--stills" in sys.argv)
+    {"reveal": reveal, "swing": swing}[sys.argv[1]](sys.argv[2], sys.argv[3], sys.argv[4], "--stills" in sys.argv, *([True] if "--yt" in sys.argv else []))

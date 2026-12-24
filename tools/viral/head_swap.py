@@ -16,7 +16,7 @@ def _smooth(a, sigma):
 
 
 def track(video, model, start, end, people_behind=False):
-    """Per frame: ear midpoint x, y, tilt in degrees, body scale (shoulders to hips). With people_behind, also a mask of the golfer."""
+    """Per frame: ear midpoint x, y, tilt in degrees, body scale (shoulders to hips), wrists x, y. With people_behind, also a mask of the golfer."""
     import mediapipe as mp
     from mediapipe.tasks.python import vision, BaseOptions
     cap = cv2.VideoCapture(str(video)); fps = cap.get(cv2.CAP_PROP_FPS); n = int(round(start * fps)); cap.set(cv2.CAP_PROP_POS_FRAMES, n)
@@ -32,14 +32,14 @@ def track(video, model, start, end, people_behind=False):
             if res.pose_landmarks:
                 p = np.array([[l.x * w, l.y * h] for l in res.pose_landmarks[0]])
                 ears, sh, hip = p[[7, 8]].mean(0), p[[11, 12]].mean(0), p[[23, 24]].mean(0); up = ears - sh
-                rows.append([*(ears + .12 * (p[0] - ears)), np.degrees(np.arctan2(up[0], -up[1])), np.hypot(*(sh - hip))])
+                rows.append([*(ears + .12 * (p[0] - ears)), np.degrees(np.arctan2(up[0], -up[1])), np.hypot(*(sh - hip)), *p[[15, 16]].mean(0)])
                 if people_behind: masks.append((res.segmentation_masks[0].numpy_view().reshape(h, w) * 255).astype(np.uint8))
             else:
                 rows.append(rows[-1])
                 if people_behind: masks.append(masks[-1])
             frames.append(im); n += 1
     a = np.array(rows, float); s = fps / 30
-    return fps, frames, np.hstack([_smooth(a[:, :2], 1.1 * s), _smooth(a[:, 2:3], 4 * s), _smooth(a[:, 3:], 6 * s)]), masks
+    return fps, frames, np.hstack([_smooth(a[:, :2], 1.1 * s), _smooth(a[:, 2:3], 4 * s), _smooth(a[:, 3:4], 6 * s), a[:, 4:]]), masks
 
 
 class Swap:
