@@ -83,6 +83,8 @@ body{{width:1080px;height:1350px;font-family:I,sans-serif;color:#13201a;backgrou
 </style></head><body>{body}</body></html>"""
 
 
+SHOW_HIVIS = False
+
 def render(deals_path, out_dir):
     data = json.loads(pathlib.Path(deals_path).read_text())
     lists = data.get("lists", {})
@@ -94,12 +96,16 @@ def render(deals_path, out_dir):
     md = str(data.get("date", ""))[5:10]
     hv = santa if ("12-22" <= md <= "12-25" and santa.exists()) else ROOT / "img/mascot.png"
     hivis = "data:image/png;base64," + b64(hv)
+    # DJ (12/24/2026, slower schedule card): Hi-Vis comes off the 8:00 AM deals post; he stays on the website.
+    # Set SHOW_HIVIS = True to bring him back.
+    hv_cover = f'<img class="hv" src="{hivis}" alt=""><div class="bub">Hi-Vis here!</div>' if SHOW_HIVIS else ""
+    hv_top = f'<img class="hv" src="{hivis}" alt="">' if SHOW_HIVIS else ""
     theme = daily_theme.theme_for(data)
     bg = b64(daily_theme.scene_jpeg(theme))
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     slides = []
     chips = "".join(f"<li>{html.escape(t)}</li>" for _, t in LISTS)
-    slides.append(("01-cover.png", f"""<div class="cover"><div class="hero"><img class="lg" src="{logo}" alt=""><img class="hv" src="{hivis}" alt=""><div class="bub">Hi-Vis here!</div></div>
+    slides.append(("01-cover.png", f"""<div class="cover"><div class="hero"{'' if SHOW_HIVIS else ' style="width:400px"'}><img class="lg" src="{logo}" alt="">{hv_cover}</div>
 <h1>Today's Top Golf Deals</h1><div class="date">{html.escape(date)}</div><p>The top 5 from each of our six lists. Swipe through.</p>
 <ul>{chips}</ul><div class="cta">Link in Bio for All Today's Deals</div><p style="font-size:28px;margin-top:14px">{SITE}</p><p style="font-size:24px;margin-top:18px;opacity:.8">#ad · We may earn a commission from links.</p></div>"""))
     for i, (key, title) in enumerate(LISTS, start=2):
@@ -110,7 +116,7 @@ def render(deals_path, out_dir):
                      f'<div class="pr"><b>{money(d["now"])}</b>' + (f'<s>{money(d["was"])}</s>' if d.get("was") else "") +
                      (f'<span class="off">{off}% Off</span>' if off > 0 else "") +
                      f'</div><div class="st">{html.escape(d["store"])}' + (f' · {html.escape(tc(d["type"]))}' if d.get("type") else "") + '</div></div>')
-        body = (f'<div class="top"><img src="{logo}" alt=""><div><small>Top 5 of Today\'s Top 20</small><h1>{html.escape(title)}</h1></div><img class="hv" src="{hivis}" alt=""></div>'
+        body = (f'<div class="top"><img src="{logo}" alt=""><div><small>Top 5 of Today\'s Top 20</small><h1>{html.escape(title)}</h1></div>{hv_top}</div>'
                 f'<div class="rows">{rows}</div><div class="foot"><span>Link in Bio for All Today&#39;s Deals</span><span>#ad · {html.escape(date)}</span></div>')
         slides.append((f"{i:02d}-{key}.png", body))
     with sync_playwright() as p:
@@ -140,7 +146,8 @@ def render(deals_path, out_dir):
     (out / "caption.txt").write_text("\n".join([lead] + body + ["", "#golfdeals #golf #golfgear #golfgifts"]))
     (out / "caption-fb.txt").write_text("\n".join([lead] + body + ["", "#golfdeals"]))
     # Alt text per slide, naming the top deals
-    alts = {"01-cover.png": f"Hi-Vis, our yellow golf ball mascot, next to the Top 20 Daily Golf Deals logo: golf deals for {date}"
+    alts = {"01-cover.png": (f"Hi-Vis, our yellow golf ball mascot, next to the Top 20 Daily Golf Deals logo: golf deals for {date}"
+            if SHOW_HIVIS else f"Top 20 Daily Golf Deals logo: golf deals for {date}")
             + (f", led by {best[2]['name']} at {off_of(best[2])}% off" if best else "") + "."}
     for i, (key, title) in enumerate(LISTS, start=2):
         rows = lists.get(key, [])[:5]
