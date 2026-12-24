@@ -1,5 +1,5 @@
 {
- "note": "Sale pages the 6:17 AM job reads with WebFetch. Ask each for brand + product name, one sale price, one original price, absolute product URL. Skip price ranges, used items, 'see price in cart'. status: ready = read daily; watch = retry weekly, don't count on it. Budget: WebFetch allows about 100 pages an hour. Read one sale page per store first (best stores first: Worldwide Golf Shops, PGA TOUR Superstore, Carl's Golfland, Puetz Golf, Golfio, TGW, Golf Galaxy), then the rest, then open product pages only for deals likely to make a top 20, to confirm price and stock. Stock moves fast; drop a deal whose product page no longer shows the sale price. PRICE CHECK (12/22): a store's 'regular' price can be inflated (MotoGolf listed the Robera Pro at was $2,499 while its maker launched it at $1,999 and another store's regular price is $1,799). For any item over $300, check the regular price against the maker's site or another store; if the store's 'was' is more than 10% above both, use the highest regular price you can confirm elsewhere, or skip the item. CORRECTIONS 12/23/2026: TRENDYGOLF USA's sale page says its sale has ended, so drop any TRENDYGOLF deal unless the product page still shows a markdown today. Sun Mountain E-3.5 14-way and E-4.5 VLO are sold out in every color on sunmountain.com: never link those two to sunmountain.com. OGIO Woode cart bag: Wide World of Golf had it cheaper ($179.99); keep the lowest. COMPARE PRICE RULE (12/23/2026): always use the compare price the store itself shows shoppers on the product page (\"Was\", \"Compare at\", \"Reg.\"). Never use a higher hidden value from page data (e.g. TGW's OriginalPrice).",
+ "note": "Sale pages the 6:17 AM job reads with WebFetch. Ask each for brand + product name, one sale price, one original price, absolute product URL. Skip price ranges, used items, 'see price in cart'. status: ready = read daily; watch = retry weekly, don't count on it. Budget: WebFetch allows about 100 pages an hour. Read one sale page per store first (best stores first: Worldwide Golf Shops, PGA TOUR Superstore, Carl's Golfland, Puetz Golf, Golfio, TGW, Golf Galaxy), then the rest, then open product pages only for deals likely to make a top 20, to confirm price and stock. Stock moves fast; drop a deal whose product page no longer shows the sale price. PRICE CHECK (12/22): a store's 'regular' price can be inflated (MotoGolf listed the Robera Pro at was $2,499 while its maker launched it at $1,999 and another store's regular price is $1,799). For any item over $300, check the regular price against the maker's site or another store; if the store's 'was' is more than 10% above both, use the highest regular price you can confirm elsewhere, or skip the item. CORRECTIONS 12/23/2026: TRENDYGOLF USA's sale page says its sale has ended, so drop any TRENDYGOLF deal unless the product page still shows a markdown today. Sun Mountain E-3.5 14-way and E-4.5 VLO are sold out in every color on sunmountain.com: never link those two to sunmountain.com. OGIO Woode cart bag: Wide World of Golf had it cheaper ($179.99); keep the lowest. COMPARE PRICE RULE (12/23/2026): always use the compare price the store itself shows shoppers on the product page (\"Was\", \"Compare at\", \"Reg.\"). Never use a higher hidden value from page data (e.g. TGW's OriginalPrice). SCOUTED CARTS AND BAGS (12/24/2026): read the scouted cart and bag stores (found_by scouting) before filling the carts and bags lists; on 12/23 only 1 of 96 deals came from scouted stores, while they had better cart and bag markdowns. Open each product page to confirm, since some sale pages show a different price than the product page.",
  "updated": "2026-12-22",
  "sources": [
   {
@@ -607,6 +607,69 @@
     ]
    },
    "note": "Most carts show the same sale and regular price; skip those. caddyztekboutique.com is a different site using a near-identical name; don't use it."
+  },
+  {
+   "store": "Ozark Golf",
+   "status": "ready",
+   "added": "2026-12-24",
+   "found_by": "scouting thread",
+   "pages": {
+    "mixed": [
+     "https://ozarkgolf.com/collections/clearance"
+    ],
+    "bags": [
+     "https://ozarkgolf.com/collections/ladies-golf-bags"
+    ]
+   },
+   "note": "Two pages (?page=2). The struck-through price is the original; the label 'Regular price' repeats the sale price. Many items have one or two sizes left, so check the size or loft on the product page. The store also sells demo clubs: skip anything marked demo or used. Founders Club purple cart bag is the only big markdown."
+  },
+  {
+   "store": "Sofibella",
+   "status": "ready",
+   "added": "2026-12-24",
+   "found_by": "scouting thread",
+   "pages": {
+    "apparel": [
+     "https://www.sofibellawear.com/collections/womens-golf-final-sale"
+    ]
+   },
+   "note": "Final sale, no returns. The 40% off items start about halfway down page 1. Some are tennis pieces: use only ones whose product page says golf. Size stock is in products.json (limit=5) for the same collection."
+  },
+  {
+   "store": "SkyTrak",
+   "status": "ready",
+   "added": "2026-12-24",
+   "found_by": "scouting thread",
+   "pages": {
+    "accessories": [
+     "https://www.skytrakgolf.com/collections/deals"
+    ]
+   },
+   "note": "Skip Certified Pre-Owned, Renew and 'From' prices. Skip the original SKYTRAK monitor at $695: its $1,995 regular price isn't confirmed elsewhere. Rain or Shine Golf says the ST MAX price ends 12/31."
+  },
+  {
+   "store": "WhyGolf",
+   "status": "ready",
+   "added": "2026-12-24",
+   "found_by": "scouting thread",
+   "pages": {
+    "accessories": [
+     "https://whygolf.com/"
+    ]
+   },
+   "note": "Prices are on the home page."
+  },
+  {
+   "store": "CaddyDaddy",
+   "status": "ready",
+   "added": "2026-12-24",
+   "found_by": "scouting thread",
+   "pages": {
+    "bags": [
+     "https://caddydaddygolf.com/"
+    ]
+   },
+   "note": "Some colors are backordered (6-way Matte Black stand bag, Hunter Green cart bag). Skip the $175 outlet cart bag, which is backordered, and open-box bags."
   }
  ]
 }
