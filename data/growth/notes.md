@@ -37,5 +37,5 @@
 
 ### DJ to-do
 - Facebook Reels are getting real views (135-182) while Facebook photo posts get 0-20; reply to comments there in the first hour, and share the 2:30 PM Reel to the Instagram and Facebook Stories.
-- Make more "guess the price" and Hi-Vis story Shorts (best non-YouTube results); a TGL opening-day (12/27) Hi-Vis short would ride Tiger and Rory search traffic.
+- (Replaced 12/24 12:45 AM ET: DJ chose quality over quantity, so the deals Short stopped and no extra posts are planned.) Reply to comments in the first hour after the 8:00 AM carousel.
 - A scheduled LPGA countdown caption for 12/24 says "Tell us in the comments" — fine as a question, but rewording it to a plain question keeps it clear of engagement-bait rules.
