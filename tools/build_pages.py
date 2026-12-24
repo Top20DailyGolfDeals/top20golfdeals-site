@@ -263,19 +263,26 @@ def overall(data):
     return sorted(pool, key=lambda d: -(1 - d['now'] / d['was']))
 
 def sales_guide(data, log):
-    """Store sales below were checked 12/21/2026 against the linked sources. Remove a row once its sale ends."""
-    today = data['date']; day = mdy(today); CHECKED = '2026-12-21'
+    """Store sales below were checked 12/23/2026 on the linked pages. Remove a row once its sale ends."""
+    today = data['date']; day = mdy(today); CHECKED = '2026-12-23'
     a = lambda u, s: f'<a href="{u}" rel="noopener" target="_blank">{s}</a>'
     rb = a('https://site.rockbottomgolf.com/best-time-to-buy-golf-clubs/', "Rock Bottom Golf's discount calendar")
     ms = a('https://mygolfspy.com/how-to/how-to-buy-last-years-clubs-and-when-prices-drop/', 'MyGolfSpy')
     gm = a('https://www.golfmonthly.com/news/new-drivers-2027-what-we-know-and-who-is-using-them', 'Golf Monthly')
-    stores = [('PGA TOUR Superstore', '2027-01-31', 'Its "Give the Gift of Better Golf" offer (save $50) is listed through 01/31/2027.', a('https://shomp.com/pga-tour-superstore/sales-history', 'Shomp sale tracker')),
-              ('Golf Galaxy', '2027-01-04', 'Sales on 52 of the last 87 days checked, with recent ones up to 60% off. Offers often last only one to three days, so check on the day.', a('https://shomp.com/golf-galaxy/sales-history', 'Shomp sale tracker'))]
+    # TGW and Carl's give no end date, so their rows drop off on their own after 01/07/2027 unless re-checked.
+    stores = [('TGW', '2027-01-07', '"End of Year Sale," up to 70% off. No end date given.', a('https://www.tgw.com/', 'TGW')),
+              ("Carl's Golfland", '2027-01-07', 'Clearance up to 70% off, with shoes up to 60% and bags up to 50%. It also lists a Ping G440 sale and extended holiday returns.', a('https://www.carlsgolfland.com/', 'store page') + ' and ' + a('https://www.carlsgolfland.com/holiday-hub', 'holiday page')),
+              ('Golf Galaxy', '2027-01-04', 'Offers often last only one to three days, so check on the day. Recent ones ran up to 60% off.', a('https://shomp.com/golf-galaxy/sales-history', 'Shomp sale tracker'))]
     srows = ''.join(f'<tr><td><strong>{n}</strong></td><td>{x}</td><td>{s}</td></tr>' for n, end, x, s in stores if today <= end)
     stable = f'''<h2>Store Sales to Watch</h2>
 <p class="mute">Checked {mdy(CHECKED)}. Offers can change at any time.</p>
 <div class="tbl"><table><tr><th>Store</th><th>What we know</th><th>Source</th></tr>{srows}</table></div>''' if srows else ''
-    top = overall(data)[:12]
+    # At most four per category, so clothing's bigger percentages don't crowd out clubs, shoes and bags.
+    top, count = [], {}
+    for d in overall(data):
+        if count.get(d['type'], 0) < 4:
+            top.append(d); count[d['type']] = count.get(d['type'], 0) + 1
+    top = top[:12]
     lst = '\n'.join(card(i, d, price_note(d, log, today)) for i, d in enumerate(top, 1))
     cats = ''.join(f'<li><a href="/{c["slug"]}/">{c["label"]}</a></li>' for c in CATS.values())
     body = f'''<p class="crumb"><a href="/">Home</a> › Guides</p>
@@ -283,6 +290,7 @@ def sales_guide(data, log):
 <p class="mute">Deals updated <time datetime="{today}">{day}</time>.</p>
 <p class="lead"><strong>Short answer:</strong> late December and January are a good time for last year's clubs, because stores clear them out as new models arrive. Buy early if you need a common size, loft or flex. Wait if you want the newest gear.</p>
 <h2>The Biggest Golf Markdowns We Found ({day})</h2>
+<p>Ranked by percent off, with no more than four from any one category.</p>
 <ol class="list">
 {lst}
 </ol>
