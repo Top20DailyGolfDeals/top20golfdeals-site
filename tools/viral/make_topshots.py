@@ -4,6 +4,7 @@ The shots come from a JSON file (see topshots/men-2026.json), listed from last p
 kind is near (stops by the cup; "happy": true when that was the good part), drive, holeout, dunk (straight in) or putt; club is driver, iron or putter.
 Optional: "sand": true hits from a bunker, "water": true puts a pond in front, "dry": true drops the water beside a drive,
 "skip": true skips the ball across the pond (use it with water), "bank": true sends a holeout in off another ball. A putt with an iron and no feet is a chip from beside the green.
+"fast": true at the top level starts the first shot behind the title, in slow motion, in place of the separate title swing (not for a putt or a skip).
 The file can also hold "end", two lines for the end page in place of the question, "flip": true brings the ball in from the right.
 Usage: python3 tools/viral/make_topshots.py SHOTS.json OUT_DIR POST_DATE [instagram]   (YYYY-MM-DD, which picks his hat;
        instagram makes the end page say Follow and Link in Bio, since the default is worded for YouTube)
@@ -115,9 +116,11 @@ def build(src, out, post_date, site="youtube"):
     fair = re.sub(r'<ellipse[^>]*fill="(#1c2a1c|#000)"[^>]*/>', "", inner(bh.fairway_svg()))
     defs = f'<defs>{rig.art()}{inner(bh.sky_svg()).split("<rect")[0]}<g id="bg">{SKY}{HILLS}{TREES}{fair}</g></defs>'
     scenes, heads, T0 = "", "", []
-    t = INTRO
+    fast = bool(data.get("fast")); assert not (fast and (shots[0]["kind"] == "putt" or shots[0].get("skip")))
+    late = [INTRO - CUT[shots[0]["kind"]] if fast and i == 0 else 0 for i in range(n)]       # the first shot flies until the title goes
+    t = 0 if fast else INTRO
     for i, s in enumerate(shots):
-        T0.append(round(t, 3)); t += LEN[s["kind"]]
+        T0.append(round(t, 3)); t += LEN[s["kind"]] + late[i]
         a = putt_view(i, s) if s["kind"] == "putt" else tee_view(i, s)
         b = drive_view(i, s) if s["kind"] == "drive" else green_view(i, s)
         scenes += f'<g id="A{i}"><g id="za{i}">{a}</g></g><g id="B{i}"><g id="zb{i}">{b}</g></g>'
@@ -143,8 +146,8 @@ def build(src, out, post_date, site="youtube"):
 .sub{display:table;margin:38px auto 0;background:#e02020;border-radius:60px;padding:24px 66px;font:900 66px A}.e3{font:800 52px A;margin-top:22px}.e4{font:900 124px/1 A;margin-top:44px;color:#ffd84a}#em{width:460px;margin-top:20px}
 .fn{margin-top:12px;font:600 28px A;color:rgba(255,255,255,.92);text-shadow:0 1px 5px rgba(0,0,0,.7)}#fl{position:absolute;inset:0;background:#fff;opacity:0}"""
     css = css.replace("HATSCALE", "1.1" if rig.HAT == "santa" else "1")          # the Santa cap makes the picture taller
-    cfg = [{**{k: s.get(k) for k in ("kind", "yards", "carry", "feet", "flip", "happy", "skip", "bank")}, "t0": T0[i], "len": LEN[s["kind"]], "cut": CUT[s["kind"]], "land": LAND[s["kind"]]} for i, s in enumerate(shots)]
-    js = f"""const TEE={TEE},BT=492,BX=474,BP=410,N={n},INTRO={INTRO},HIT={HIT},END={t},PX={PX},CX={CX},CY={CY},RX={RX},S={json.dumps(cfg)},SL='translate({rig.SHOULDER_L[0]},{rig.SHOULDER_L[1]})',LD={rig.L_DOWN};
+    cfg = [{**{k: s.get(k) for k in ("kind", "yards", "carry", "feet", "flip", "happy", "skip", "bank")}, "t0": T0[i], "len": LEN[s["kind"]] + late[i], "cut": CUT[s["kind"]] + late[i], "land": LAND[s["kind"]] + late[i], "slow": late[i] > 0} for i, s in enumerate(shots)]
+    js = f"""const FAST={int(fast)},TEE={TEE},BT=492,BX=474,BP=410,N={n},INTRO={INTRO},HIT={HIT},END={t},PX={PX},CX={CX},CY={CY},RX={RX},S={json.dumps(cfg)},SL='translate({rig.SHOULDER_L[0]},{rig.SHOULDER_L[1]})',LD={rig.L_DOWN};
 """ + r"""
 const show=(i,v)=>$(i).style.display=v?'':'none',css=(i,k,v)=>$(i).style[k]=v,lerp=mix;
 const bez=(p,a,b,c)=>[0,1].map(k=>(1-p)*(1-p)*a[k]+2*p*(1-p)*b[k]+p*p*c[k]);
@@ -173,17 +176,17 @@ function greenBall(i,s,u){let x,y,inC=false,f=null,q=0;const L=s.land;
  sink(i,x,y,inC);if(s.kind!='putt'){path('tl'+i,f,q);$('tl'+i).setAttribute('opacity',cl(1-(u-L)/.4))}else $('tl'+i).setAttribute('opacity',0);return x}
 function draw(t){
  const end=t>=END,ti=t<INTRO;let k=-1;for(let i=0;i<N;i++)if(t>=S[i].t0&&!end)k=i;
- show('T',ti);css('ti','display',ti?'':'none');css('bug','display',end||ti?'none':'');css('chips','display',end||ti?'none':'');let fl=0,shake=0;
- if(ti){const u=t-TEE;if(u<HIT-.66){const w=cl((HIT-.66-u)*4);swingAs('t',-.1*w*Math.abs(Math.sin(t*4)));tf('hdt',`rotate(${1.5*Math.sin(t*4)} 0 -180)`)}else swing('t',u);const f=q=>bez(q,[BT,1742],[830,560],[925,985]),p=cl((u-HIT)/1.0),e=1-Math.pow(1-p,1.6),P=f(e);path('tt',f,u>HIT?e:-1);tf('bt',`translate(${P[0]},${P[1]}) scale(${mix(1,.22,Math.pow(e,.6))})`);
+ show('T',ti&&!FAST);css('ti','display',ti?'':'none');css('bug','display',end||ti?'none':'');css('chips','display',end||ti?'none':'');let fl=0,shake=0;
+ if(ti&&!FAST){const u=t-TEE;if(u<HIT-.66){const w=cl((HIT-.66-u)*4);swingAs('t',-.1*w*Math.abs(Math.sin(t*4)));tf('hdt',`rotate(${1.5*Math.sin(t*4)} 0 -180)`)}else swing('t',u);const f=q=>bez(q,[BT,1742],[830,560],[925,985]),p=cl((u-HIT)/1.0),e=1-Math.pow(1-p,1.6),P=f(e);path('tt',f,u>HIT?e:-1);tf('bt',`translate(${P[0]},${P[1]}) scale(${mix(1,.22,Math.pow(e,.6))})`);
   tf('zt',`translate(540,1100) scale(${1+.015*t}) translate(-540,-1100)`)}
- for(let i=0;i<N;i++){const s=S[i],on=i==k,u=t-s.t0,B=on&&u>=s.cut;show('A'+i,on&&!B);show('B'+i,B);css('h'+i,'opacity',on?1:0);css('r'+i,'opacity',0);css('k'+i,'opacity',0);
+ for(let i=0;i<N;i++){const s=S[i],on=i==k,u=t-s.t0,B=on&&u>=s.cut;show('A'+i,on&&!B);show('B'+i,B);css('h'+i,'opacity',on&&!ti?1:0);css('r'+i,'opacity',0);css('k'+i,'opacity',0);
   const c=$('p'+i);c.style.background=on?'#ffd84a':i<k?'#2f8f52':'rgba(10,30,20,.45)';c.style.color=on?'#121212':'#fff';c.style.transform=`scale(${on?1.12:1})`;if(!on)continue;
-  css('h'+i,'transform',`scale(${.7+.3*back(u/.25)})`);
+  css('h'+i,'transform',`scale(${.7+.3*back((s.slow?t-INTRO:u)/.25)})`);
   const won=u>=s.land,q=u-s.land,putt=s.kind=='putt';
   if(!B){swing(i,u,putt);
    if(putt){const f=p=>bez(p,[BP,1740],[1010,1250],[752,960]),L=s.cut-HIT+.5,p=cl((u-HIT)/L),P=f(p);path('tr'+i,f,u>HIT?p:-1);tf('b'+i,`translate(${P[0]},${P[1]-8}) scale(${mix(1,.36,p)})`);const z=1+.35*ez((u-HIT)/L);tf('za'+i,`translate(540,1000) scale(${z}) translate(${-mix(540,680,(z-1)/.35)},-1000)`)}
    else if(s.skip){const p=cl((u-HIT)/1.15),f=q=>[mix(BX,925,q),mix(1742,985,Math.pow(q,.8))-(q<.45?150*Math.sin(Math.PI*q/.45):q<.85?55*Math.abs(Math.sin(Math.PI*(q-.45)/.1333)):40*Math.sin(Math.PI*(q-.85)/.15))],P=f(p);tf('b'+i,`translate(${P[0]},${P[1]}) scale(${mix(1,.2,Math.pow(p,.6))})`);path('tr'+i,f,u>HIT?p:-1);tf('za'+i,`translate(540,1100) scale(${1+.03*u}) translate(-540,-1100)`)}
-   else{const dr=s.kind=='drive';flight(i,'tr'+i,u,[BX,1742],dr?[760,420]:[800,560],dr?[640,960]:[925,985],dr?1.0:1.15,.2);tf('za'+i,`translate(540,1100) scale(${1+.03*u}) translate(-540,-1100)`)}}
+   else{const dr=s.kind=='drive';flight(i,'tr'+i,u,[BX,1742],dr?[760,420]:[800,560],dr?[640,960]:[925,985],s.slow?INTRO-HIT+.1:dr?1.0:1.15,.2);tf('za'+i,`translate(540,1100) scale(${1+.03*u}) translate(-540,-1100)`)}}
   else if(s.kind=='drive'){const p=cl((u-s.cut)/(s.land-s.cut)),cf=s.carry/s.yards,air=.68,yd=p<air?s.carry*(.1+.9*p/air):s.carry+(s.yards-s.carry)*(1-Math.pow(1-(p-air)/(1-air),2.2)),hh=p<air?Math.sin(Math.PI*(.12+.88*p/air)):Math.abs(Math.sin((p-air)/(1-air)*Math.PI*3))*.1*(1-p);
    const bx=mix(470,690,Math.pow(p,.7)),by=1290;tf('sc'+i,`translate(0,${yd*PX-10})`);$('dl'+i).setAttribute('d',`M470,1300 L${bx},${1300-yd*PX}`);tf('ds'+i,`translate(${bx+14+hh*90},${by+18+hh*120}) scale(${1+hh*.4})`);tf('d'+i,`translate(${bx},${by}) scale(${1+hh*1.7})`);
    $('k'+i).textContent=Math.round(yd)+' yds';css('k'+i,'opacity',won?0:1)}
@@ -200,10 +203,10 @@ function draw(t){
 """
     js += SWING_JS
     out.mkdir(parents=True, exist_ok=True); (out / "page.html").write_text(kit.shell(css, body, js))
-    sound(shots, T0, t, dur, out / "audio.wav"); print(round(dur, 2))
+    sound(shots, T0, t, dur, out / "audio.wav", late); print(round(dur, 2))
 
 
-def sound(shots, T0, end, dur, path):
+def sound(shots, T0, end, dur, path, late):
     s = kit.Synth(dur); s.groove(0, T0[-1] + HIT, .2)
     s.groove(end, dur - .4, .2, (48, 45, 41, 43), .8)
 
@@ -217,10 +220,10 @@ def sound(shots, T0, end, dur, path):
     def cup(t):
         for j in range(3):
             x = s.x(.09); s.put(np.sin(2 * np.pi * (520 - 60 * j) * x) * np.exp(-x / .025), t + j * .085, .5 / (j + 1))
-    crack(TEE + HIT)
-    for t0, sh in zip(T0, shots):
-        k = sh["kind"]; land = t0 + LAND[k]
-        s.put(s.noise(.25, 800, 7000) * np.sin(np.pi * s.x(.25) / .25), t0 - .14, .25)
+    if not late[0]: crack(TEE + HIT)
+    for t0, sh, more in zip(T0, shots, late):
+        k = sh["kind"]; land = t0 + LAND[k] + more
+        if t0: s.put(s.noise(.25, 800, 7000) * np.sin(np.pi * s.x(.25) / .25), t0 - .14, .25)
         if k == "putt":
             x = s.x(.08); s.put(np.sin(2 * np.pi * 1100 * x) * np.exp(-x / .015), t0 + HIT, .5)
             for b in np.arange(t0 + HIT + .3, land - .05, .42):                       # heartbeat while it rolls
@@ -229,7 +232,7 @@ def sound(shots, T0, end, dur, path):
         else:
             crack(t0 + HIT)
         if k == "drive":
-            L = LAND[k] - HIT; x = s.x(L); s.put(np.sin(2 * np.pi * np.cumsum(500 + 500 * np.sin(np.pi * x / L)) / kit.SR) * np.sin(np.pi * x / L), t0 + HIT, .06)
+            L = LAND[k] + more - HIT; x = s.x(L); s.put(np.sin(2 * np.pi * np.cumsum(500 + 500 * np.sin(np.pi * x / L)) / kit.SR) * np.sin(np.pi * x / L), t0 + HIT, .06)
         if k == "near" and not sh.get("happy"):
             x = s.x(.8); s.put(s.noise(.8, 200, 900) * np.sin(np.pi * x / .8), land, .4)
             for j, m in enumerate((60, 57, 53)): s.bell(m, land + j * .17, .3)
