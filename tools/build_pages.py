@@ -289,6 +289,7 @@ def sales_guide(data, log):
 <h1>After-Christmas Golf Sales: What to Buy Now and What Can Wait</h1>
 <p class="mute">Deals updated <time datetime="{today}">{day}</time>.</p>
 <p class="lead"><strong>Short answer:</strong> late December and January are a good time for last year's clubs, because stores clear them out as new models arrive. Buy early if you need a common size, loft or flex. Wait if you want the newest gear.</p>
+<p><a class="go" style="display:inline-block" href="/#join">Get the Best Golf Deals by Email</a> <span class="mute">Free. Unsubscribe any time.</span></p>
 <h2>The Biggest Golf Markdowns We Found ({day})</h2>
 <p>Ranked by percent off, with no more than four from any one category.</p>
 <ol class="list">
