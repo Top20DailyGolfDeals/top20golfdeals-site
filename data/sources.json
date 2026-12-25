@@ -1,5 +1,5 @@
 {
- "note": "Sale pages the 6:17 AM job reads with WebFetch. Ask each for brand + product name, one sale price, one original price, absolute product URL. Skip price ranges, used items, 'see price in cart'. status: ready = read daily; watch = retry weekly, don't count on it. Budget: WebFetch allows about 100 pages an hour. Read one sale page per store first (best stores first: Worldwide Golf Shops, PGA TOUR Superstore, Carl's Golfland, Puetz Golf, Golfio, TGW, Golf Galaxy), then the rest, then open product pages only for deals likely to make a top 20, to confirm price and stock. Stock moves fast; drop a deal whose product page no longer shows the sale price. PRICE CHECK (12/22): a store's 'regular' price can be inflated (MotoGolf listed the Robera Pro at was $2,499 while its maker launched it at $1,999 and another store's regular price is $1,799). For any item over $300, check the regular price against the maker's site or another store; if the store's 'was' is more than 10% above both, use the highest regular price you can confirm elsewhere, or skip the item. CORRECTIONS 12/23/2026: TRENDYGOLF USA's sale page says its sale has ended, so drop any TRENDYGOLF deal unless the product page still shows a markdown today. Sun Mountain E-3.5 14-way and E-4.5 VLO are sold out in every color on sunmountain.com: never link those two to sunmountain.com. OGIO Woode cart bag: Wide World of Golf had it cheaper ($179.99); keep the lowest. COMPARE PRICE RULE (12/23/2026): always use the compare price the store itself shows shoppers on the product page (\"Was\", \"Compare at\", \"Reg.\"). Never use a higher hidden value from page data (e.g. TGW's OriginalPrice). SCOUTED CARTS AND BAGS (12/24/2026): read the scouted cart and bag stores (found_by scouting) before filling the carts and bags lists; on 12/23 only 1 of 96 deals came from scouted stores, while they had better cart and bag markdowns. Open each product page to confirm, since some sale pages show a different price than the product page. BIG STORE CHECK (12/24/2026): TGW, Golf Galaxy, Carl's Golfland, Golf Discount and Golfio supplied most deals on 12/23. If any of them ends up with 0 deals on the lists, say so in the FIRST lines of the report, with the reason (couldn't read it, read not allowed, or its deals didn't rank).",
+ "note": "Sale pages the 6:17 AM job reads with WebFetch. Ask each for brand + product name, one sale price, one original price, absolute product URL. Skip price ranges, used items, 'see price in cart'. status: ready = read daily; watch = retry weekly, don't count on it. Budget: WebFetch allows about 100 pages an hour. Read one sale page per store first (best stores first: Worldwide Golf Shops, PGA TOUR Superstore, Carl's Golfland, Puetz Golf, Golfio, TGW, Golf Galaxy), then the rest, then open product pages only for deals likely to make a top 20, to confirm price and stock. Stock moves fast; drop a deal whose product page no longer shows the sale price. PRICE CHECK (12/22): a store's 'regular' price can be inflated (MotoGolf listed the Robera Pro at was $2,499 while its maker launched it at $1,999 and another store's regular price is $1,799). For any item over $300, check the regular price against the maker's site or another store; if the store's 'was' is more than 10% above both, use the highest regular price you can confirm elsewhere, or skip the item. CORRECTIONS 12/23/2026: TRENDYGOLF USA's sale page says its sale has ended, so drop any TRENDYGOLF deal unless the product page still shows a markdown today. Sun Mountain E-3.5 14-way and E-4.5 VLO are sold out in every color on sunmountain.com: never link those two to sunmountain.com. OGIO Woode cart bag: Wide World of Golf had it cheaper ($179.99); keep the lowest. COMPARE PRICE RULE (12/23/2026): always use the compare price the store itself shows shoppers on the product page (\"Was\", \"Compare at\", \"Reg.\"). Never use a higher hidden value from page data (e.g. TGW's OriginalPrice). SCOUTED CARTS AND BAGS (12/24/2026): read the scouted cart and bag stores (found_by scouting) before filling the carts and bags lists; on 12/23 only 1 of 96 deals came from scouted stores, while they had better cart and bag markdowns. Open each product page to confirm, since some sale pages show a different price than the product page. BIG STORE CHECK (12/24/2026): TGW, Golf Galaxy, Carl's Golfland, Golf Discount and Golfio supplied most deals on 12/23. If any of them ends up with 0 deals on the lists, say so in the FIRST lines of the report, with the reason (couldn't read it, read not allowed, or its deals didn't rank). Never use Golf Caddy Pros (run by MotoGolf; inflated regular prices). Carts to check directly each day if still in stock: Motocaddy QB2 https://www.motocaddy.us/qb2-push-trolley and Alphard Cybercart Push+ https://alphardgolf.com/products/cybercart-push (both $199 on 12/24).",
  "updated": "2026-12-22",
  "sources": [
   {
@@ -127,7 +127,7 @@
      "https://www.motogolf.com/collections/best-sellers"
     ]
    },
-   "note": "Its compare-at prices on carts have run above the maker's price; check each cart's regular price elsewhere."
+   "note": "Its compare-at prices on carts have run above the maker's price; check each cart's regular price elsewhere. Check every MotoGolf cart regular price against the maker's own price (its sister site Golf Caddy Pros showed NAVEE Birdie 3 'was $2,499' vs the maker's $1,399.99)."
   },
   {
    "store": "Great Golf Deals",
@@ -440,7 +440,7 @@
      "https://www.carttek.com/"
     ]
    },
-   "note": "Deals are on the homepage. Use the homepage. The discount applies on its own, no code."
+   "note": "Deals are on the homepage. Use the homepage. The discount applies on its own, no code. Cart Tek says it is closed through 01/04/2027; orders may ship after that."
   },
   {
    "store": "NAVEE",
@@ -670,6 +670,81 @@
     ]
    },
    "note": "Some colors are backordered (6-way Matte Black stand bag, Hunter Green cart bag). Skip the $175 outlet cart bag, which is backordered, and open-box bags."
+  },
+  {
+   "store": "PUMA Golf",
+   "status": "ready",
+   "added": "2026-12-25",
+   "found_by": "scouting thread",
+   "pages": {
+    "shoes": [
+     "https://www.pumagolf.com/collections/mens-sale-shoes"
+    ],
+    "mixed": [
+     "https://www.pumagolf.com/collections/womens-sale"
+    ]
+   },
+   "note": "Product pages list every size without saying which are in stock, so check the size selector. Skip 'From' prices. Women's shoes and clothing; the page shows 24 at a time."
+  },
+  {
+   "store": "TRUE linkswear",
+   "status": "ready",
+   "added": "2026-12-25",
+   "found_by": "scouting thread",
+   "pages": {
+    "shoes": [
+     "https://truelinkswear.com/collections/sale/products.json?limit=2&page=1"
+    ]
+   },
+   "note": "Product feed: two per read, raise page=. The link is https://truelinkswear.com/products/ plus the handle. Skip anything with no available size: FS-02 Mixed Media is sold out. Open the product page, since the Lux2 Maven price differs between the feed ($249) and an older copy of its page ($179)."
+  },
+  {
+   "store": "Linkslite",
+   "status": "ready",
+   "added": "2026-12-25",
+   "found_by": "scouting thread",
+   "pages": {
+    "bags": [
+     "https://linkslite.com/"
+    ]
+   },
+   "note": "Bags are 20% off, magnetic towels 50% off (accessories). Marked as a Christmas sale, so it may end soon."
+  },
+  {
+   "store": "Turtles & Tees",
+   "status": "ready",
+   "added": "2026-12-25",
+   "found_by": "scouting thread",
+   "pages": {
+    "apparel": [
+     "https://turtlesandtees.com/collections/sale"
+    ]
+   },
+   "note": "Check sizes on the product page: many are down to one or two. Use golf items only."
+  },
+  {
+   "store": "Arccos Golf",
+   "status": "ready",
+   "added": "2026-12-25",
+   "found_by": "scouting thread",
+   "pages": {
+    "accessories": [
+     "https://www.arccosgolf.com/collections/all"
+    ]
+   },
+   "note": "Smart features need a subscription ($199.99 a year after the first year), so say so. Skip 'From' prices and bundles."
+  },
+  {
+   "store": "Mileseey Golf",
+   "status": "ready",
+   "added": "2026-12-25",
+   "found_by": "scouting thread",
+   "pages": {
+    "accessories": [
+     "https://mileseeygolf.com/collections/golf-rangefinders"
+    ]
+   },
+   "note": "Only the GenePro G1 is marked down."
   }
  ]
 }
