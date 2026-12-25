@@ -1,11 +1,11 @@
 {
   "note": "Written nightly by the marketing agent; read by the morning posting job.",
-  "for_date": "2026-12-24",
-  "theme": "Christmas Eve last-minute golf gifts",
-  "caption_opening": "Christmas Eve Golf Deals: Last-Minute Gifts and Gear on Sale",
+  "for_date": "2026-12-25",
+  "theme": "Christmas Day: golf deals to spend gift cards on",
+  "caption_opening": "Christmas Day Golf Deals: Gift Card Ideas for Clubs, Shoes and Bags",
   "hashtags": {
-    "instagram": "#ad #golf #golfdeals #golfgifts #golfgear",
-    "tiktok": "#ad #golf #golftok #golfdeals #golfgifts",
+    "instagram": "#ad #golfdeals #golf #golfclubs #golfgifts",
+    "tiktok": "#ad #golfdeals #golf #golfclubs #golfgifts",
     "facebook": "#ad #golfdeals #golfgifts",
     "youtube": "#ad #golfdeals #golfgifts",
     "x": "#ad #golfdeals"
@@ -14,11 +14,9 @@
     "carousel": "08:00"
   },
   "reasons": [
-    "Measured 64 sent posts (Buffer), 31 with valid metrics. Video beat images on Facebook (other-thread videos avg 167 views vs 20 for the 12/22 carousel) and Instagram (avg 30 vs 0). TikTok is the exception: photo carousels got 99 and 131 views.",
-    "YouTube story Shorts are still the top source (Winter golf 637, Golf gift fail 456). 'Guess the price' deal videos did next best (Facebook 182, TikTok 103), so naming real brands and prices in the video pays off.",
-    "The 12/22 deals short (12:30 PM) got Facebook 135, TikTok 67, Instagram 4, X 1. The 12/23 2:30 PM short and 8:00 AM carousel have no valid metrics yet (Buffer refreshes about daily), so 08:00 / 14:30 stay.",
-    "12/24 is Christmas Eve: opening and short caption lean on last-minute gifts but promise no specific product or %. #golfgifts kept one more day; switch to after-Christmas / new-year tags from 12/26.",
-    "YouTube: 3 Shorts are already scheduled for 12/24 (9:00 AM, 12:10 PM, 5:30 PM), so the morning job should skip YouTube for the 2:30 PM short again (Buffer's 3-per-day limit).",
-    "X has had 0-1 views on every post; keep at most 2 tags there and don't spend effort tuning it until views appear."
+    "Carousel results so far (Buffer, metrics age rule applied): TikTok 99 views (12/22) and 97 (12/23 11:15 repost); Instagram 1-3; Facebook 22, 0, 0; X 0 every day. The 12/23 8:00 AM set has no valid metrics, and the 12/24 TikTok number is unreliable (0 views with watch time), so time stays 08:00: no time has beaten it yet.",
+    "Best TikTok post of the week was a photo post whose first line named real models ('New golf drivers for 2027 the pros already have: Cobra SVT...'): 496 views, 8.3 s average watch, with #golfclubs. So #golfclubs replaces #golfgear on TikTok and Instagram, and slide 1 / the third caption line should name the top club brand and model from today's list.",
+    "12/25 is Christmas Day: the opening points gift-card shoppers to clubs, shoes and bags (all three lists are always in the carousel) without promising a product or %. #golfgifts kept one last day; from 12/26 switch to after-Christmas wording (e.g. 'After Christmas golf deals') and drop #golfgifts.",
+    "Facebook and Instagram reach comes from videos (other threads: Facebook avg 173 views, Instagram avg 83) while carousels get 0-22 there. Don't add posts; if the X carousel stays at 0 impressions through 12/27, consider dropping X from the carousel (DJ decides)."
   ]
 }
