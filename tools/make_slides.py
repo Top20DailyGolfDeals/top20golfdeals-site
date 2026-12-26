@@ -146,7 +146,8 @@ def render(deals_path, out_dir):
     (out / "caption.txt").write_text("\n".join([lead] + body + ["", "#golfdeals #golf #golfgear #golfgifts"]))
     # DJ (12/25/2026): a link to the website in every post that can carry one. Meta limits link posts
     # on some unpaid Pages, so Facebook gets the clickable link as the first comment (fb-first-comment.txt).
-    (out / "caption-fb.txt").write_text("\n".join([lead] + body + ["", "#golfdeals"]))
+    fbbody = [f"All Today's Deals: link in the first comment ({SITE}), updated every morning" if l.startswith("Link in Bio for All Today's Deals") else l for l in body]
+    (out / "caption-fb.txt").write_text("\n".join([lead] + fbbody + ["", "#golfdeals"]))
     fburl = f"https://{SITE}/?utm_source=facebook&utm_medium=daily&utm_campaign=base-daily"
     (out / "fb-first-comment.txt").write_text(f"All of today's Top 20 golf deals: {fburl}")
     # Alt text per slide, naming the top deals
