@@ -1,77 +1,76 @@
 {
  "summary": {
-  "as_of": "2026-12-24T22:44:04-05:00",
-  "source": "Buffer list_posts(status=sent, dueAt 12/10-12/24, includeMetrics) + get_aggregated_post_metrics per channel 7d/28d (identical: account started 12/20/2026)",
+  "as_of": "2026-12-25T22:44:00-05:00",
+  "source": "Buffer list_posts(status=sent, dueAt 12/11-12/26, includeMetrics; 85 posts, one page) + get_aggregated_post_metrics per channel 7d (28d identical: first sent post 12/22/2026)",
   "note": "Metrics age rule applied: metricsUpdatedAt <1h after sentAt = 'not available'. Views = views (Instagram/TikTok/YouTube) or impressions (Facebook/X). Format: carousel = 8:00 AM 'Golf deals for' image post; short = 'Golf deals for' video (stopped from 12/24); other_* = other threads.",
   "aggregated_by_channel": {
-   "window_7d": "2026-12-18T03:44Z to 2026-12-25T03:44Z",
-   "window_28d": "2026-11-27T03:44Z to 2026-12-25T03:44Z (same values as 7d)",
+   "window_7d": "2026-12-19T03:44Z to 2026-12-26T03:44Z (28d identical; first sent post 12/22)",
    "instagram": {
-    "posts": 15,
-    "views": 783,
-    "reach": 712,
-    "reactions": 33,
+    "posts": 18,
+    "views": 944,
+    "reach": 827,
+    "reactions": 39,
     "comments": 0,
     "shares": 0,
     "saves": 0,
     "follows": 0,
-    "engagement_rate_pct": 4.63,
-    "avg_watch_sec": 5.03
+    "engagement_rate_pct": 4.72,
+    "avg_watch_sec": 5.19
    },
    "facebook": {
-    "posts": 18,
-    "impressions": 1667,
-    "reach": 1536,
-    "reactions": 2,
+    "posts": 20,
+    "impressions": 1997,
+    "reach": 1812,
+    "reactions": 4,
     "comments": 0,
     "shares": 0,
-    "clicks": 4,
-    "engagement_rate_pct": 0.36
+    "clicks": 5,
+    "engagement_rate_pct": 0.45
    },
    "tiktok": {
-    "posts": 15,
-    "views": 1188,
+    "posts": 17,
+    "views": 2618,
     "reach": 942,
-    "reactions": 10,
+    "reactions": 32,
     "comments": 1,
-    "shares": 1,
-    "engagement_rate_pct": 0.84,
-    "avg_watch_sec": 3.52
+    "shares": 2,
+    "engagement_rate_pct": 1.26,
+    "avg_watch_sec": 4.04
    },
    "youtube": {
-    "posts": 5,
-    "views": 2257,
-    "reactions": 12,
+    "posts": 6,
+    "views": 3575,
+    "reactions": 18,
     "comments": 0,
-    "engagement_rate_pct": 0.53
+    "engagement_rate_pct": 0.5
    },
    "x": {
-    "posts": 18,
-    "impressions": 9,
+    "posts": 20,
+    "impressions": 14,
     "reactions": 0,
     "comments": 0,
     "reposts": 0,
     "clicks": 0,
-    "engagement_rate_pct": 0
+    "engagement_rate_pct": 7.14
    }
   },
   "last_24h": {
    "instagram": {
-    "posts": 3,
+    "posts": 2,
     "posts_with_metrics": 1,
-    "views_or_impressions": 3,
+    "views_or_impressions": 8,
     "reach": 3,
-    "reactions": 1,
+    "reactions": 0,
     "comments": 0,
     "shares": 0,
     "saves": 0,
     "clicks": 0
    },
    "facebook": {
-    "posts": 3,
+    "posts": 2,
     "posts_with_metrics": 1,
-    "views_or_impressions": 0,
-    "reach": 0,
+    "views_or_impressions": 1,
+    "reach": 1,
     "reactions": 0,
     "comments": 0,
     "shares": 0,
@@ -79,18 +78,18 @@
     "clicks": 0
    },
    "tiktok": {
-    "posts": 3,
+    "posts": 2,
     "posts_with_metrics": 1,
-    "views_or_impressions": 0,
+    "views_or_impressions": 110,
     "reach": 0,
-    "reactions": 1,
-    "comments": 1,
+    "reactions": 0,
+    "comments": 0,
     "shares": 0,
     "saves": 0,
     "clicks": 0
    },
    "youtube": {
-    "posts": 0,
+    "posts": 1,
     "posts_with_metrics": 0,
     "views_or_impressions": 0,
     "reach": 0,
@@ -101,9 +100,9 @@
     "clicks": 0
    },
    "x": {
-    "posts": 3,
+    "posts": 2,
     "posts_with_metrics": 1,
-    "views_or_impressions": 0,
+    "views_or_impressions": 1,
     "reach": 0,
     "reactions": 0,
     "comments": 0,
@@ -114,53 +113,53 @@
   },
   "last_7d": {
    "instagram": {
-    "posts": 18,
-    "posts_with_metrics": 15,
-    "views_or_impressions": 783,
-    "reach": 712,
-    "reactions": 33,
+    "posts": 20,
+    "posts_with_metrics": 18,
+    "views_or_impressions": 944,
+    "reach": 827,
+    "reactions": 39,
     "comments": 0,
     "shares": 0,
     "saves": 0,
     "clicks": 0
    },
    "facebook": {
-    "posts": 18,
-    "posts_with_metrics": 15,
-    "views_or_impressions": 1667,
-    "reach": 1536,
-    "reactions": 2,
+    "posts": 20,
+    "posts_with_metrics": 18,
+    "views_or_impressions": 1997,
+    "reach": 1812,
+    "reactions": 4,
     "comments": 0,
     "shares": 0,
     "saves": 0,
-    "clicks": 4
+    "clicks": 5
    },
    "tiktok": {
-    "posts": 17,
-    "posts_with_metrics": 14,
-    "views_or_impressions": 1181,
+    "posts": 19,
+    "posts_with_metrics": 17,
+    "views_or_impressions": 2618,
     "reach": 942,
-    "reactions": 10,
+    "reactions": 32,
     "comments": 1,
-    "shares": 1,
+    "shares": 2,
     "saves": 0,
     "clicks": 0
    },
    "youtube": {
-    "posts": 5,
+    "posts": 6,
     "posts_with_metrics": 4,
-    "views_or_impressions": 2257,
+    "views_or_impressions": 3575,
     "reach": 0,
-    "reactions": 12,
+    "reactions": 18,
     "comments": 0,
     "shares": 0,
     "saves": 0,
     "clicks": 0
    },
    "x": {
-    "posts": 18,
-    "posts_with_metrics": 15,
-    "views_or_impressions": 9,
+    "posts": 20,
+    "posts_with_metrics": 18,
+    "views_or_impressions": 14,
     "reach": 0,
     "reactions": 0,
     "comments": 0,
@@ -174,7 +173,7 @@
    "channel": "youtube",
    "date": "2026-12-22",
    "format": "other_video",
-   "views": 1014,
+   "views": 1268,
    "first_line": "A golf gift that looked exactly like a new driver. Hi-Vis, our golf ball mascot, was sure "
   },
   "worst_post": {
@@ -183,180 +182,304 @@
    "date": "2026-12-22",
    "format": "carousel",
    "views": 0,
-   "first_line": "Today's Top Golf Deals – 12/22/2026"
+   "first_line": "Today's Top Golf Deals \u2013 12/22/2026"
   },
   "format_by_channel": {
-   "x": {
-    "carousel": {
-     "n": 3,
-     "avg_views": 0.0,
-     "max": 0
-    },
-    "other_text": {
-     "n": 1,
-     "avg_views": 0.0,
-     "max": 0
-    },
-    "short": {
-     "n": 2,
-     "avg_views": 0.5,
-     "max": 1
-    },
-    "other_video": {
-     "n": 8,
-     "avg_views": 1.0,
-     "max": 3
-    },
-    "other_image": {
-     "n": 1,
-     "avg_views": 0.0,
-     "max": 0
-    }
+   "facebook/carousel": {
+    "n": 4,
+    "avg": 8.2,
+    "max": 24
    },
-   "facebook": {
-    "carousel": {
-     "n": 3,
-     "avg_views": 7.3,
-     "max": 22
-    },
-    "other_text": {
-     "n": 1,
-     "avg_views": 91.0,
-     "max": 91
-    },
-    "short": {
-     "n": 2,
-     "avg_views": 82.5,
-     "max": 138
-    },
-    "other_video": {
-     "n": 8,
-     "avg_views": 172.6,
-     "max": 253
-    },
-    "other_image": {
-     "n": 1,
-     "avg_views": 8.0,
-     "max": 8
-    }
+   "facebook/other_image": {
+    "n": 2,
+    "avg": 5.5,
+    "max": 8
    },
-   "instagram": {
-    "carousel": {
-     "n": 3,
-     "avg_views": 2.0,
-     "max": 3
-    },
-    "short": {
-     "n": 2,
-     "avg_views": 6.5,
-     "max": 8
-    },
-    "other_video": {
-     "n": 9,
-     "avg_views": 83.0,
-     "max": 169
-    },
-    "other_image": {
-     "n": 1,
-     "avg_views": 17.0,
-     "max": 17
-    }
+   "facebook/other_text": {
+    "n": 1,
+    "avg": 97.0,
+    "max": 97
    },
-   "tiktok": {
-    "carousel": {
-     "n": 2,
-     "avg_views": 98.0,
-     "max": 99
-    },
-    "short": {
-     "n": 2,
-     "avg_views": 77.5,
-     "max": 86
-    },
-    "other_video": {
-     "n": 8,
-     "avg_views": 41.8,
-     "max": 131
-    },
-    "other_image": {
-     "n": 1,
-     "avg_views": 496.0,
-     "max": 496
-    }
+   "facebook/other_video": {
+    "n": 9,
+    "avg": 187.3,
+    "max": 259
    },
-   "youtube": {
-    "other_video": {
-     "n": 4,
-     "avg_views": 564.2,
-     "max": 1014
-    }
+   "facebook/short": {
+    "n": 2,
+    "avg": 85.0,
+    "max": 139
+   },
+   "instagram/carousel": {
+    "n": 4,
+    "avg": 7.2,
+    "max": 12
+   },
+   "instagram/other_image": {
+    "n": 2,
+    "avg": 25.0,
+    "max": 31
+   },
+   "instagram/other_video": {
+    "n": 10,
+    "avg": 85.1,
+    "max": 169
+   },
+   "instagram/short": {
+    "n": 2,
+    "avg": 7.0,
+    "max": 9
+   },
+   "tiktok/carousel": {
+    "n": 3,
+    "avg": 102.0,
+    "max": 110
+   },
+   "tiktok/other_image": {
+    "n": 2,
+    "avg": 859.0,
+    "max": 1153
+   },
+   "tiktok/other_video": {
+    "n": 9,
+    "avg": 48.8,
+    "max": 131
+   },
+   "tiktok/short": {
+    "n": 2,
+    "avg": 77.5,
+    "max": 86
+   },
+   "x/carousel": {
+    "n": 4,
+    "avg": 0.8,
+    "max": 2
+   },
+   "x/other_image": {
+    "n": 2,
+    "avg": 0.5,
+    "max": 1
+   },
+   "x/other_text": {
+    "n": 1,
+    "avg": 0.0,
+    "max": 0
+   },
+   "x/other_video": {
+    "n": 9,
+    "avg": 1.0,
+    "max": 3
+   },
+   "x/short": {
+    "n": 2,
+    "avg": 0.5,
+    "max": 1
+   },
+   "youtube/other_video": {
+    "n": 4,
+    "avg": 893.8,
+    "max": 1268
    }
   },
-  "best_times": "not computed: fewer than 10 posts per format per channel (carousel has 3 days of data)",
-  "top_hashtag_sets": [
+  "carousel_history": [
    {
-    "channel": "youtube",
-    "hashtags": "#golf #golfgifts #golfhumor",
-    "n": 1,
-    "avg_views": 1014.0
+    "date": "2026-12-22",
+    "channel": "x",
+    "time": "08:00",
+    "views": 0,
+    "first_line": "Today's Top Golf Deals \u2013 12/22/2026",
+    "hashtags": "#ad #golf #golfdeals"
    },
    {
-    "channel": "youtube",
-    "hashtags": "#ad #golf #golfdeals",
-    "n": 1,
-    "avg_views": 976.0
+    "date": "2026-12-22",
+    "channel": "facebook",
+    "time": "08:00",
+    "views": 24,
+    "first_line": "Last-Minute Golf Gifts: Today's Best Markdowns \u2013 12/22/2026",
+    "hashtags": "#ad #golfdeals"
    },
    {
+    "date": "2026-12-22",
+    "channel": "instagram",
+    "time": "08:01",
+    "views": 2,
+    "first_line": "Last-Minute Golf Gifts: Today's Best Markdowns \u2013 12/22/2026",
+    "hashtags": "#ad #golf #golfdeals #golfgifts #golfgear"
+   },
+   {
+    "date": "2026-12-22",
     "channel": "tiktok",
-    "hashtags": "#ad #golf #golfclubs #golftok #newdriver",
-    "n": 1,
-    "avg_views": 496.0
+    "time": "08:02",
+    "views": 99,
+    "first_line": "Last-Minute Golf Gifts: Today's Best Markdowns \u2013 12/22/2026 The No. 1 ",
+    "hashtags": "#ad #golf #golftok #golfdeals #golfgifts"
    },
    {
+    "date": "2026-12-23",
+    "channel": "x",
+    "time": "11:15",
+    "views": 0,
+    "first_line": "Golf deals for 12/23/2026:",
+    "hashtags": "#ad #golfdeals"
+   },
+   {
+    "date": "2026-12-23",
     "channel": "facebook",
-    "hashtags": "#ad #golfgifts",
-    "n": 1,
-    "avg_views": 253.0
+    "time": "11:15",
+    "views": 7,
+    "first_line": "Golf deals for 12/23/2026: the biggest markdowns on golf clubs, clothi",
+    "hashtags": "#ad #golfdeals"
    },
    {
-    "channel": "youtube",
-    "hashtags": "#ad #golf #golfgifts",
-    "n": 1,
-    "avg_views": 240.0
+    "date": "2026-12-23",
+    "channel": "instagram",
+    "time": "11:16",
+    "views": 7,
+    "first_line": "Golf deals for 12/23/2026: the biggest markdowns on golf clubs, clothi",
+    "hashtags": "#ad #golfdeals #golf #golfgear #golfgifts"
    },
    {
+    "date": "2026-12-23",
+    "channel": "tiktok",
+    "time": "11:17",
+    "views": 97,
+    "first_line": "Golf deals for 12/23/2026: the biggest markdowns on golf clubs, clothi",
+    "hashtags": "#ad #golfdeals #golf #golfgear #golfgifts"
+   },
+   {
+    "date": "2026-12-24",
+    "channel": "x",
+    "time": "08:00",
+    "views": 2,
+    "first_line": "Golf deals for 12/24/2026:",
+    "hashtags": "#ad #golfdeals"
+   },
+   {
+    "date": "2026-12-24",
     "channel": "facebook",
-    "hashtags": "#golfgifts #golfhumor",
-    "n": 1,
-    "avg_views": 181.0
+    "time": "08:00",
+    "views": 1,
+    "first_line": "Golf deals for 12/24/2026: the biggest markdowns on golf clubs, clothi",
+    "hashtags": "#ad #golfdeals"
    },
    {
+    "date": "2026-12-24",
     "channel": "instagram",
-    "hashtags": "#golf #golfhumor #golflife #golfreels #golfswing",
-    "n": 1,
-    "avg_views": 169.0
+    "time": "08:04",
+    "views": 12,
+    "first_line": "Golf deals for 12/24/2026: the biggest markdowns on golf clubs, clothi",
+    "hashtags": "#ad #golfdeals #golf #golfgear #golfgifts"
    },
    {
-    "channel": "instagram",
-    "hashtags": "#golf #golfhighlights #golfshots #pgatour",
-    "n": 1,
-    "avg_views": 146.0
+    "date": "2026-12-25",
+    "channel": "x",
+    "time": "08:00",
+    "views": 1,
+    "first_line": "Golf deals for 12/25/2026:",
+    "hashtags": "#ad #golfdeals"
    },
    {
+    "date": "2026-12-25",
     "channel": "facebook",
-    "hashtags": "#golf #golfhumor",
-    "n": 3,
-    "avg_views": 145.7
+    "time": "08:00",
+    "views": 1,
+    "first_line": "Golf deals for 12/25/2026: the biggest markdowns on golf clubs, clothi",
+    "hashtags": "#ad #golfdeals"
    },
    {
+    "date": "2026-12-25",
     "channel": "instagram",
-    "hashtags": "#golf #golfbuddies #golfhumor #golflife #putting",
-    "n": 1,
-    "avg_views": 130.0
+    "time": "08:01",
+    "views": 8,
+    "first_line": "Golf deals for 12/25/2026: the biggest markdowns on golf clubs, clothi",
+    "hashtags": "#ad #golfdeals #golf #golfgear #golfgifts"
+   },
+   {
+    "date": "2026-12-25",
+    "channel": "tiktok",
+    "time": "08:01",
+    "views": 110,
+    "first_line": "Golf deals for 12/25/2026: the biggest markdowns on golf clubs, clothi",
+    "hashtags": "#ad #golfdeals #golf #golfgear #golfgifts"
    }
   ],
-  "posts_recorded": 76,
-  "posts_with_metrics": 62
+  "best_times": "Not computed: fewer than 10 measured posts per format per channel (carousel has run at 08:00 nearly every day).",
+  "top_posts": [
+   {
+    "id": "6b29dd35b3fbd43a63a7bec0",
+    "channel": "youtube",
+    "date": "2026-12-22",
+    "format": "other_video",
+    "views": 1268,
+    "first_line": "A golf gift that looked exactly like a new driver. Hi-Vis, our golf ball mascot, was sure ",
+    "hashtags": "#golf #golfhumor #golfgifts"
+   },
+   {
+    "id": "6b2adc7da7f3c175858bf64e",
+    "channel": "youtube",
+    "date": "2026-12-22",
+    "format": "other_video",
+    "views": 1242,
+    "first_line": "Winter golf, the Hi-Vis way: a nap on the couch while it snows, and a dream about 80 degre",
+    "hashtags": "#ad #golf #golfdeals"
+   },
+   {
+    "id": "6b2db1b03b7750b7ea559d84",
+    "channel": "tiktok",
+    "date": "2026-12-24",
+    "format": "other_image",
+    "views": 1153,
+    "first_line": "What clubs do tour pros use? 5 clubs that won on the PGA Tour and DP World Tour in 2026. W",
+    "hashtags": "#ad #golf #golftok #witb #pgatour"
+   },
+   {
+    "id": "6b2c019afed5c11568643381",
+    "channel": "youtube",
+    "date": "2026-12-23",
+    "format": "other_video",
+    "views": 985,
+    "first_line": "Golf gifts, rated by Hi-Vis: a mug, novelty socks and one used ball, or a TravisMathew gol",
+    "hashtags": "#ad #golfgifts #golf"
+   },
+   {
+    "id": "6b29dd38b73269c56614a78c",
+    "channel": "tiktok",
+    "date": "2026-12-23",
+    "format": "other_image",
+    "views": 565,
+    "first_line": "New golf drivers for 2027 the pros already have: Cobra SVT, Ping G450, Callaway Quantum 2,",
+    "hashtags": "#ad #golf #golftok #golfclubs #newdriver"
+   },
+   {
+    "id": "6b2c009cf32c7232f93af3f8",
+    "channel": "facebook",
+    "date": "2026-12-23",
+    "format": "other_video",
+    "views": 259,
+    "first_line": "Golf gifts, rated by Hi-Vis for 12/23/2026. The mug got a stare. The golf hat, the women's",
+    "hashtags": "#ad #golfgifts"
+   },
+   {
+    "id": "6b2adc7e26d3a0dbe537d443",
+    "channel": "facebook",
+    "date": "2026-12-24",
+    "format": "other_video",
+    "views": 255,
+    "first_line": "Winter golf is mostly naps. Hi-Vis fell asleep during a snowstorm and dreamed up a warm fa",
+    "hashtags": "#ad #golfdeals"
+   },
+   {
+    "id": "6b2a7d2eaa26c90240df4acd",
+    "channel": "facebook",
+    "date": "2026-12-23",
+    "format": "other_video",
+    "views": 247,
+    "first_line": "Golf deals under $30 for 12/23/2026: golf shoes from FootJoy and Skechers, polos from PUMA",
+    "hashtags": "#ad #golfdeals"
+   }
+  ],
+  "posts_recorded": 85,
+  "posts_with_metrics": 75
  },
  "posts": [
   {
@@ -366,7 +489,7 @@
    "format": "carousel",
    "scheduled_time_et": "08:00",
    "posted_time_et": "08:00",
-   "first_line": "Today's Top Golf Deals – 12/22/2026",
+   "first_line": "Today's Top Golf Deals \u2013 12/22/2026",
    "video_title": null,
    "hashtags": [
     "#ad",
@@ -383,7 +506,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.515Z",
    "sent_at": "2026-12-22T13:00:08.865Z"
   },
   {
@@ -393,7 +516,7 @@
    "format": "carousel",
    "scheduled_time_et": "08:00",
    "posted_time_et": "08:00",
-   "first_line": "Last-Minute Golf Gifts: Today's Best Markdowns – 12/22/2026",
+   "first_line": "Last-Minute Golf Gifts: Today's Best Markdowns \u2013 12/22/2026",
    "video_title": null,
    "hashtags": [
     "#ad",
@@ -404,13 +527,13 @@
    "metrics": {
     "reactions": 0,
     "comments": 0,
-    "engagementRate": 4.55,
-    "impressions": 22,
+    "engagementRate": 4.17,
+    "impressions": 24,
     "reach": 14,
     "shares": 0,
     "clicks": 1
    },
-   "metrics_updated_at": "2026-12-24T15:49:14.676Z",
+   "metrics_updated_at": "2026-12-25T14:49:23.951Z",
    "sent_at": "2026-12-22T13:00:42.065Z"
   },
   {
@@ -420,7 +543,7 @@
    "format": "carousel",
    "scheduled_time_et": "08:00",
    "posted_time_et": "08:01",
-   "first_line": "Last-Minute Golf Gifts: Today's Best Markdowns – 12/22/2026",
+   "first_line": "Last-Minute Golf Gifts: Today's Best Markdowns \u2013 12/22/2026",
    "video_title": null,
    "hashtags": [
     "#ad",
@@ -441,7 +564,7 @@
     "follows": 0,
     "reach": 2
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.215Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.172Z",
    "sent_at": "2026-12-22T13:01:11.018Z"
   },
   {
@@ -451,7 +574,7 @@
    "format": "carousel",
    "scheduled_time_et": "08:00",
    "posted_time_et": "08:02",
-   "first_line": "Last-Minute Golf Gifts: Today's Best Markdowns – 12/22/2026 The No. 1 deal in each list (swipe for the top 5): • Golf Clubs: XXIO 12 Hybrid, $99.99 (67% Off) at",
+   "first_line": "Last-Minute Golf Gifts: Today's Best Markdowns \u2013 12/22/2026 The No. 1 deal in each list (swipe for the top 5): \u2022 Golf Clubs: XXIO 12 Hybrid, $99.99 (67% Off) at",
    "video_title": null,
    "hashtags": [
     "#ad",
@@ -472,7 +595,7 @@
     "totalTimeWatched": 13.48,
     "averageTimeWatched": 7.93
    },
-   "metrics_updated_at": "2026-12-24T22:59:01.532Z",
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-22T13:02:36.057Z"
   },
   {
@@ -516,7 +639,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.515Z",
    "sent_at": "2026-12-22T15:30:42.497Z"
   },
   {
@@ -534,13 +657,13 @@
    "metrics": {
     "reactions": 0,
     "comments": 0,
-    "engagementRate": 2.2,
-    "impressions": 91,
+    "engagementRate": 2.06,
+    "impressions": 97,
     "reach": 72,
     "shares": 0,
     "clicks": 2
    },
-   "metrics_updated_at": "2026-12-24T15:49:14.676Z",
+   "metrics_updated_at": "2026-12-25T14:49:23.951Z",
    "sent_at": "2026-12-22T15:31:07.850Z"
   },
   {
@@ -566,7 +689,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.515Z",
    "sent_at": "2026-12-22T17:30:46.507Z"
   },
   {
@@ -588,12 +711,12 @@
     "reactions": 1,
     "comments": 0,
     "engagementRate": 0.72,
-    "impressions": 138,
+    "impressions": 139,
     "reach": 129,
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T15:49:14.675Z",
+   "metrics_updated_at": "2026-12-25T14:49:23.951Z",
    "sent_at": "2026-12-22T17:31:24.151Z"
   },
   {
@@ -624,7 +747,7 @@
     "totalTimeWatched": 2.27,
     "averageTimeWatched": 1.87
    },
-   "metrics_updated_at": "2026-12-24T22:59:01.565Z",
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-22T17:31:33.372Z"
   },
   {
@@ -656,7 +779,7 @@
     "averageTimeWatched": 1.3,
     "reach": 7
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.237Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.174Z",
    "sent_at": "2026-12-22T17:31:53.124Z"
   },
   {
@@ -678,10 +801,10 @@
    "metrics": {
     "reactions": 6,
     "comments": 0,
-    "engagementRate": 0.61,
-    "views": 976
+    "engagementRate": 0.48,
+    "views": 1242
    },
-   "metrics_updated_at": "2026-12-24T04:07:06.465Z",
+   "metrics_updated_at": "2026-12-25T08:26:05.024Z",
    "sent_at": "2026-12-22T20:29:29.474Z"
   },
   {
@@ -703,10 +826,10 @@
    "metrics": {
     "reactions": 5,
     "comments": 0,
-    "engagementRate": 0.49,
-    "views": 1014
+    "engagementRate": 0.39,
+    "views": 1268
    },
-   "metrics_updated_at": "2026-12-24T04:07:06.465Z",
+   "metrics_updated_at": "2026-12-25T08:26:05.024Z",
    "sent_at": "2026-12-22T22:30:51.110Z"
   },
   {
@@ -731,7 +854,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.515Z",
    "sent_at": "2026-12-22T22:30:51.570Z"
   },
   {
@@ -753,12 +876,12 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "impressions": 181,
-    "reach": 166,
+    "impressions": 186,
+    "reach": 169,
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T15:49:14.675Z",
+   "metrics_updated_at": "2026-12-25T14:49:23.951Z",
    "sent_at": "2026-12-22T22:30:55.861Z"
   },
   {
@@ -789,7 +912,7 @@
     "totalTimeWatched": 5.17,
     "averageTimeWatched": 2.75
    },
-   "metrics_updated_at": "2026-12-24T22:59:01.540Z",
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-22T22:31:28.894Z"
   },
   {
@@ -817,11 +940,11 @@
     "views": 113,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 8.51,
-    "averageTimeWatched": 5.01,
+    "totalTimeWatched": 8.54,
+    "averageTimeWatched": 4.98,
     "reach": 98
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.235Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.183Z",
    "sent_at": "2026-12-22T22:31:37.323Z"
   },
   {
@@ -847,7 +970,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.514Z",
    "sent_at": "2026-12-23T01:01:25.668Z"
   },
   {
@@ -869,12 +992,12 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "impressions": 184,
+    "impressions": 185,
     "reach": 173,
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T15:49:14.675Z",
+   "metrics_updated_at": "2026-12-25T14:49:23.951Z",
    "sent_at": "2026-12-23T01:01:46.665Z"
   },
   {
@@ -905,7 +1028,7 @@
     "totalTimeWatched": 7.6,
     "averageTimeWatched": 3.36
    },
-   "metrics_updated_at": "2026-12-24T22:59:01.556Z",
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-23T01:03:07.357Z"
   },
   {
@@ -937,7 +1060,7 @@
     "averageTimeWatched": 5.55,
     "reach": 14
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.214Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.197Z",
    "sent_at": "2026-12-23T01:03:32.316Z"
   },
   {
@@ -1045,7 +1168,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.514Z",
    "sent_at": "2026-12-23T14:02:31.900Z"
   },
   {
@@ -1067,12 +1190,12 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "impressions": 243,
-    "reach": 233,
+    "impressions": 247,
+    "reach": 235,
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T15:49:14.675Z",
+   "metrics_updated_at": "2026-12-25T14:49:23.951Z",
    "sent_at": "2026-12-23T14:02:55.623Z"
   },
   {
@@ -1103,7 +1226,7 @@
     "totalTimeWatched": 6.13,
     "averageTimeWatched": 3.48
    },
-   "metrics_updated_at": "2026-12-24T22:59:01.536Z",
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-23T14:04:52.591Z"
   },
   {
@@ -1127,15 +1250,15 @@
    "metrics": {
     "reactions": 3,
     "comments": 0,
-    "engagementRate": 21.43,
-    "views": 16,
+    "engagementRate": 20,
+    "views": 17,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 0.7,
-    "averageTimeWatched": 2.81,
-    "reach": 14
+    "totalTimeWatched": 1.02,
+    "averageTimeWatched": 3.82,
+    "reach": 15
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.277Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.191Z",
    "sent_at": "2026-12-23T14:08:33.328Z"
   },
   {
@@ -1160,7 +1283,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.514Z",
    "sent_at": "2026-12-23T15:30:58.442Z"
   },
   {
@@ -1209,16 +1332,16 @@
    "utm_source": null,
    "utm_campaign": null,
    "metrics": {
-    "reactions": 8,
+    "reactions": 9,
     "comments": 0,
-    "engagementRate": 1.61,
-    "views": 496,
+    "engagementRate": 1.59,
+    "views": 565,
     "shares": 0,
     "reach": 337,
-    "totalTimeWatched": 72.83,
-    "averageTimeWatched": 8.31
+    "totalTimeWatched": 85.3,
+    "averageTimeWatched": 8.54
    },
-   "metrics_updated_at": "2026-12-24T22:59:01.546Z",
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-23T15:32:43.937Z"
   },
   {
@@ -1242,14 +1365,14 @@
    "metrics": {
     "reactions": 1,
     "comments": 0,
-    "engagementRate": 14.29,
-    "views": 17,
+    "engagementRate": 12.5,
+    "views": 19,
     "shares": 0,
     "saves": 0,
     "follows": 0,
-    "reach": 7
+    "reach": 8
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.233Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.187Z",
    "sent_at": "2026-12-23T15:34:00.337Z"
   },
   {
@@ -1275,7 +1398,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.514Z",
    "sent_at": "2026-12-23T16:15:33.593Z"
   },
   {
@@ -1297,12 +1420,12 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "impressions": 0,
-    "reach": 0,
+    "impressions": 7,
+    "reach": 1,
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T15:49:14.675Z",
+   "metrics_updated_at": "2026-12-25T14:49:23.951Z",
    "sent_at": "2026-12-23T16:15:58.199Z"
   },
   {
@@ -1326,14 +1449,14 @@
    "metrics": {
     "reactions": 1,
     "comments": 0,
-    "engagementRate": 100,
-    "views": 1,
+    "engagementRate": 25,
+    "views": 7,
     "shares": 0,
     "saves": 0,
     "follows": 0,
-    "reach": 1
+    "reach": 4
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.212Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.189Z",
    "sent_at": "2026-12-23T16:16:37.105Z"
   },
   {
@@ -1364,7 +1487,7 @@
     "totalTimeWatched": 4.72,
     "averageTimeWatched": 2.78
    },
-   "metrics_updated_at": "2026-12-24T22:59:01.533Z",
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-23T16:17:18.361Z"
   },
   {
@@ -1395,7 +1518,7 @@
     "averageTimeWatched": 9.15,
     "reach": 133
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.229Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.180Z",
    "sent_at": "2026-12-23T17:04:32.843Z"
   },
   {
@@ -1418,9 +1541,9 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "views": 27
+    "views": 80
    },
-   "metrics_updated_at": "2026-12-24T04:07:06.465Z",
+   "metrics_updated_at": "2026-12-25T08:26:05.024Z",
    "sent_at": "2026-12-23T17:04:53.166Z"
   },
   {
@@ -1446,7 +1569,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.514Z",
    "sent_at": "2026-12-23T19:31:15.224Z"
   },
   {
@@ -1468,12 +1591,12 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "impressions": 27,
-    "reach": 24,
+    "impressions": 31,
+    "reach": 27,
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T15:49:14.675Z",
+   "metrics_updated_at": "2026-12-25T14:49:23.951Z",
    "sent_at": "2026-12-23T19:31:25.181Z"
   },
   {
@@ -1495,17 +1618,17 @@
    "utm_source": null,
    "utm_campaign": null,
    "metrics": {
-    "reactions": 2,
+    "reactions": 3,
     "comments": 0,
-    "engagementRate": 25,
-    "views": 8,
+    "engagementRate": 33.33,
+    "views": 9,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 0.2,
-    "averageTimeWatched": 1.7,
-    "reach": 8
+    "totalTimeWatched": 0.4,
+    "averageTimeWatched": 3.01,
+    "reach": 9
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.211Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.171Z",
    "sent_at": "2026-12-23T19:33:03.135Z"
   },
   {
@@ -1536,7 +1659,7 @@
     "totalTimeWatched": 3.08,
     "averageTimeWatched": 1.99
    },
-   "metrics_updated_at": "2026-12-24T22:59:01.535Z",
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-23T19:33:03.871Z"
   },
   {
@@ -1556,12 +1679,12 @@
    "utm_source": "youtube",
    "utm_campaign": "viral-09",
    "metrics": {
-    "reactions": 1,
+    "reactions": 7,
     "comments": 0,
-    "engagementRate": 0.42,
-    "views": 240
+    "engagementRate": 0.71,
+    "views": 985
    },
-   "metrics_updated_at": "2026-12-24T04:07:06.464Z",
+   "metrics_updated_at": "2026-12-25T08:26:05.024Z",
    "sent_at": "2026-12-23T20:40:08.742Z"
   },
   {
@@ -1587,7 +1710,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.514Z",
    "sent_at": "2026-12-23T20:45:27.153Z"
   },
   {
@@ -1608,13 +1731,13 @@
    "metrics": {
     "reactions": 1,
     "comments": 0,
-    "engagementRate": 0.49,
-    "impressions": 205,
-    "reach": 192,
+    "engagementRate": 0.45,
+    "impressions": 222,
+    "reach": 205,
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T15:49:14.675Z",
+   "metrics_updated_at": "2026-12-25T14:49:23.950Z",
    "sent_at": "2026-12-23T20:45:43.980Z"
   },
   {
@@ -1642,11 +1765,11 @@
     "views": 169,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 20.24,
-    "averageTimeWatched": 7.59,
+    "totalTimeWatched": 20.56,
+    "averageTimeWatched": 7.66,
     "reach": 162
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.209Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.178Z",
    "sent_at": "2026-12-23T20:46:39.521Z"
   },
   {
@@ -1677,7 +1800,7 @@
     "totalTimeWatched": 0,
     "averageTimeWatched": 0
    },
-   "metrics_updated_at": "2026-12-24T22:59:01.548Z",
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-23T20:47:03.433Z"
   },
   {
@@ -1702,7 +1825,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.514Z",
    "sent_at": "2026-12-23T22:30:44.040Z"
   },
   {
@@ -1724,12 +1847,12 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "impressions": 232,
-    "reach": 213,
+    "impressions": 243,
+    "reach": 217,
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T15:49:14.675Z",
+   "metrics_updated_at": "2026-12-25T14:49:23.950Z",
    "sent_at": "2026-12-23T22:30:49.283Z"
   },
   {
@@ -1760,7 +1883,7 @@
     "totalTimeWatched": 0,
     "averageTimeWatched": 0
    },
-   "metrics_updated_at": "2026-12-24T22:59:01.550Z",
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-23T22:31:29.984Z"
   },
   {
@@ -1782,17 +1905,17 @@
    "utm_source": null,
    "utm_campaign": null,
    "metrics": {
-    "reactions": 2,
+    "reactions": 3,
     "comments": 0,
-    "engagementRate": 1.71,
-    "views": 130,
+    "engagementRate": 2.54,
+    "views": 131,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 15.97,
-    "averageTimeWatched": 8.19,
-    "reach": 117
+    "totalTimeWatched": 16.17,
+    "averageTimeWatched": 8.22,
+    "reach": 118
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.222Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.182Z",
    "sent_at": "2026-12-23T22:32:42.838Z"
   },
   {
@@ -1818,7 +1941,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.514Z",
    "sent_at": "2026-12-24T00:20:06.076Z"
   },
   {
@@ -1837,15 +1960,15 @@
    "utm_source": null,
    "utm_campaign": null,
    "metrics": {
-    "reactions": 0,
+    "reactions": 1,
     "comments": 0,
-    "engagementRate": 0,
-    "impressions": 253,
-    "reach": 236,
+    "engagementRate": 0.39,
+    "impressions": 259,
+    "reach": 239,
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T15:49:14.675Z",
+   "metrics_updated_at": "2026-12-25T14:49:23.950Z",
    "sent_at": "2026-12-24T00:20:12.268Z"
   },
   {
@@ -1876,7 +1999,7 @@
     "totalTimeWatched": 0,
     "averageTimeWatched": 0
    },
-   "metrics_updated_at": "2026-12-24T22:59:01.567Z",
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-24T00:20:42.502Z"
   },
   {
@@ -1900,15 +2023,15 @@
    "metrics": {
     "reactions": 4,
     "comments": 0,
-    "engagementRate": 19.05,
-    "views": 23,
+    "engagementRate": 16.67,
+    "views": 27,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 1.57,
-    "averageTimeWatched": 4.28,
-    "reach": 21
+    "totalTimeWatched": 1.69,
+    "averageTimeWatched": 4.05,
+    "reach": 24
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.226Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.175Z",
    "sent_at": "2026-12-24T00:22:59.503Z"
   },
   {
@@ -1934,7 +2057,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.514Z",
    "sent_at": "2026-12-24T01:02:10.955Z"
   },
   {
@@ -1956,12 +2079,12 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "impressions": 83,
-    "reach": 81,
+    "impressions": 87,
+    "reach": 83,
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T15:49:14.675Z",
+   "metrics_updated_at": "2026-12-25T14:49:23.950Z",
    "sent_at": "2026-12-24T01:02:26.317Z"
   },
   {
@@ -1992,7 +2115,7 @@
     "totalTimeWatched": 0,
     "averageTimeWatched": 0
    },
-   "metrics_updated_at": "2026-12-24T22:59:01.569Z",
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-24T01:02:53.531Z"
   },
   {
@@ -2016,15 +2139,15 @@
    "metrics": {
     "reactions": 2,
     "comments": 0,
-    "engagementRate": 15.38,
-    "views": 13,
+    "engagementRate": 12.5,
+    "views": 16,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 0.68,
-    "averageTimeWatched": 3.41,
-    "reach": 13
+    "totalTimeWatched": 0.73,
+    "averageTimeWatched": 2.92,
+    "reach": 16
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.221Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.177Z",
    "sent_at": "2026-12-24T01:05:53.146Z"
   },
   {
@@ -2050,7 +2173,7 @@
     "impressions": 3,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.514Z",
    "sent_at": "2026-12-24T02:15:15.015Z"
   },
   {
@@ -2072,12 +2195,12 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "impressions": 0,
-    "reach": 0,
+    "impressions": 2,
+    "reach": 2,
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T15:49:14.675Z",
+   "metrics_updated_at": "2026-12-25T14:49:23.950Z",
    "sent_at": "2026-12-24T02:15:23.830Z"
   },
   {
@@ -2101,15 +2224,15 @@
    "metrics": {
     "reactions": 2,
     "comments": 0,
-    "engagementRate": 1.79,
+    "engagementRate": 1.77,
     "views": 120,
     "shares": 0,
     "saves": 0,
     "totalTimeWatched": 11.44,
     "averageTimeWatched": 6.3,
-    "reach": 112
+    "reach": 113
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.217Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.179Z",
    "sent_at": "2026-12-24T02:15:37.486Z"
   },
   {
@@ -2140,7 +2263,7 @@
     "totalTimeWatched": 0,
     "averageTimeWatched": 0
    },
-   "metrics_updated_at": "2026-12-24T22:59:01.530Z",
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-24T02:15:51.664Z"
   },
   {
@@ -2161,12 +2284,12 @@
    "metrics": {
     "reactions": 0,
     "comments": 0,
-    "engagementRate": 0,
+    "engagementRate": 50,
     "reposts": 0,
-    "impressions": 0,
+    "impressions": 2,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T17:28:00.390Z",
+   "metrics_updated_at": "2026-12-25T16:28:10.514Z",
    "sent_at": "2026-12-24T13:00:37.884Z"
   },
   {
@@ -2188,12 +2311,12 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "impressions": 0,
-    "reach": 0,
+    "impressions": 1,
+    "reach": 1,
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-24T15:49:14.674Z",
+   "metrics_updated_at": "2026-12-25T14:49:23.950Z",
    "sent_at": "2026-12-24T13:00:52.424Z"
   },
   {
@@ -2224,8 +2347,7 @@
     "totalTimeWatched": 0.58,
     "averageTimeWatched": 17.51
    },
-   "views_unreliable": "TikTok reported 0 views with watch time > 0; excluded from comparisons",
-   "metrics_updated_at": "2026-12-24T22:59:01.544Z",
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-24T13:01:52.673Z"
   },
   {
@@ -2249,14 +2371,14 @@
    "metrics": {
     "reactions": 1,
     "comments": 0,
-    "engagementRate": 33.33,
-    "views": 3,
+    "engagementRate": 12.5,
+    "views": 12,
     "shares": 0,
     "saves": 0,
     "follows": 0,
-    "reach": 3
+    "reach": 8
    },
-   "metrics_updated_at": "2026-12-24T20:22:12.224Z",
+   "metrics_updated_at": "2026-12-25T20:25:48.198Z",
    "sent_at": "2026-12-24T13:04:09.748Z"
   },
   {
@@ -2274,8 +2396,15 @@
    ],
    "utm_source": "x",
    "utm_campaign": "viral-06",
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-24T22:31:07.641Z",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "reposts": 0,
+    "impressions": 1,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-25T16:28:10.514Z",
    "sent_at": "2026-12-24T22:30:58.598Z"
   },
   {
@@ -2293,8 +2422,16 @@
    ],
    "utm_source": null,
    "utm_campaign": null,
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-24T22:32:25.744Z",
+   "metrics": {
+    "reactions": 1,
+    "comments": 0,
+    "engagementRate": 0.78,
+    "impressions": 255,
+    "reach": 240,
+    "shares": 0,
+    "clicks": 1
+   },
+   "metrics_updated_at": "2026-12-25T14:49:23.950Z",
    "sent_at": "2026-12-24T22:31:04.957Z"
   },
   {
@@ -2315,8 +2452,18 @@
    ],
    "utm_source": null,
    "utm_campaign": null,
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-22T20:24:30.059Z",
+   "metrics": {
+    "reactions": 2,
+    "comments": 0,
+    "engagementRate": 2.53,
+    "views": 95,
+    "shares": 0,
+    "saves": 0,
+    "totalTimeWatched": 7.01,
+    "averageTimeWatched": 5.32,
+    "reach": 79
+   },
+   "metrics_updated_at": "2026-12-25T20:25:48.170Z",
    "sent_at": "2026-12-24T22:32:26.071Z"
   },
   {
@@ -2337,8 +2484,17 @@
    ],
    "utm_source": null,
    "utm_campaign": null,
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-24T22:59:01.560Z",
+   "metrics": {
+    "reactions": 1,
+    "comments": 0,
+    "engagementRate": 0.95,
+    "views": 105,
+    "shares": 0,
+    "reach": 0,
+    "totalTimeWatched": 4.53,
+    "averageTimeWatched": 2.48
+   },
+   "metrics_updated_at": "2026-12-25T14:56:32.647Z",
    "sent_at": "2026-12-24T22:32:37.500Z"
   },
   {
@@ -2356,8 +2512,16 @@
    ],
    "utm_source": null,
    "utm_campaign": null,
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-25T00:00:16.106Z",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "impressions": 3,
+    "reach": 1,
+    "shares": 0,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-25T14:49:23.950Z",
    "sent_at": "2026-12-24T23:59:13.071Z"
   },
   {
@@ -2375,8 +2539,15 @@
    ],
    "utm_source": "x",
    "utm_campaign": "viral-11",
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-24T23:59:22.508Z",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "reposts": 0,
+    "impressions": 1,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-25T16:28:10.514Z",
    "sent_at": "2026-12-24T23:59:13.614Z"
   },
   {
@@ -2397,8 +2568,17 @@
    ],
    "utm_source": null,
    "utm_campaign": null,
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-24T23:58:51.095Z",
+   "metrics": {
+    "reactions": 2,
+    "comments": 0,
+    "engagementRate": 14.29,
+    "views": 31,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0,
+    "reach": 14
+   },
+   "metrics_updated_at": "2026-12-25T20:25:48.200Z",
    "sent_at": "2026-12-24T23:59:31.976Z"
   },
   {
@@ -2419,9 +2599,235 @@
    ],
    "utm_source": null,
    "utm_campaign": null,
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-24T23:58:40.554Z",
+   "metrics": {
+    "reactions": 20,
+    "comments": 0,
+    "engagementRate": 1.82,
+    "views": 1153,
+    "shares": 1,
+    "reach": 0,
+    "totalTimeWatched": 229.82,
+    "averageTimeWatched": 11.51
+   },
+   "metrics_updated_at": "2026-12-25T14:56:32.646Z",
    "sent_at": "2026-12-25T00:00:35.779Z"
+  },
+  {
+   "id": "6b2e55222b0a871074c97712",
+   "date": "2026-12-25",
+   "channel": "x",
+   "format": "carousel",
+   "scheduled_time_et": "08:00",
+   "posted_time_et": "08:00",
+   "first_line": "Golf deals for 12/25/2026:",
+   "video_title": null,
+   "hashtags": [
+    "#ad",
+    "#golfdeals"
+   ],
+   "utm_source": "x",
+   "utm_campaign": "base-daily",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "reposts": 0,
+    "impressions": 1,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-25T16:28:10.514Z",
+   "sent_at": "2026-12-25T13:00:24.629Z"
+  },
+  {
+   "id": "6b2e552120526577bb51469e",
+   "date": "2026-12-25",
+   "channel": "facebook",
+   "format": "carousel",
+   "scheduled_time_et": "08:00",
+   "posted_time_et": "08:00",
+   "first_line": "Golf deals for 12/25/2026: the biggest markdowns on golf clubs, clothing, shoes, accessories, bags and carts.",
+   "video_title": null,
+   "hashtags": [
+    "#ad",
+    "#golfdeals"
+   ],
+   "utm_source": null,
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "impressions": 1,
+    "reach": 1,
+    "shares": 0,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2026-12-25T14:49:23.950Z",
+   "sent_at": "2026-12-25T13:00:36.697Z"
+  },
+  {
+   "id": "6b2e5520b153ef714d233244",
+   "date": "2026-12-25",
+   "channel": "instagram",
+   "format": "carousel",
+   "scheduled_time_et": "08:00",
+   "posted_time_et": "08:01",
+   "first_line": "Golf deals for 12/25/2026: the biggest markdowns on golf clubs, clothing, shoes, accessories, bags and carts.",
+   "video_title": null,
+   "hashtags": [
+    "#ad",
+    "#golfdeals",
+    "#golf",
+    "#golfgear",
+    "#golfgifts"
+   ],
+   "utm_source": null,
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 8,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0,
+    "reach": 3
+   },
+   "metrics_updated_at": "2026-12-25T20:25:48.168Z",
+   "sent_at": "2026-12-25T13:01:23.673Z"
+  },
+  {
+   "id": "6b2e552120526577bb5149c4",
+   "date": "2026-12-25",
+   "channel": "tiktok",
+   "format": "carousel",
+   "scheduled_time_et": "08:00",
+   "posted_time_et": "08:01",
+   "first_line": "Golf deals for 12/25/2026: the biggest markdowns on golf clubs, clothing, shoes, accessories, bags and carts.",
+   "video_title": null,
+   "hashtags": [
+    "#ad",
+    "#golfdeals",
+    "#golf",
+    "#golfgear",
+    "#golfgifts"
+   ],
+   "utm_source": null,
+   "utm_campaign": null,
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 110,
+    "shares": 0,
+    "reach": 0,
+    "totalTimeWatched": 8.32,
+    "averageTimeWatched": 4.46
+   },
+   "metrics_updated_at": "2026-12-25T14:56:32.646Z",
+   "sent_at": "2026-12-25T13:01:36.098Z"
+  },
+  {
+   "id": "6b2c331ca67e7d5caa4c025f",
+   "date": "2026-12-25",
+   "channel": "x",
+   "format": "other_video",
+   "scheduled_time_et": "17:30",
+   "posted_time_et": "17:30",
+   "first_line": "Golfers on Christmas morning. 7:01 AM: new golf balls. 7:02 AM: no more window. https://top20dailygolfdeals.com/?utm_source=x&utm_medium=viral&utm_campaign=vira",
+   "video_title": "Golfers on Christmas morning: one little swing",
+   "hashtags": [
+    "#golf",
+    "#Christmas"
+   ],
+   "utm_source": "x",
+   "utm_campaign": "viral-01",
+   "metrics": "not available",
+   "metrics_updated_at": "2026-12-25T22:30:42.861Z",
+   "sent_at": "2026-12-25T22:30:33.749Z"
+  },
+  {
+   "id": "6b2c331d2880381f19117323",
+   "date": "2026-12-25",
+   "channel": "facebook",
+   "format": "other_video",
+   "scheduled_time_et": "17:30",
+   "posted_time_et": "17:30",
+   "first_line": "Golfers on Christmas morning, in three minutes: new golf balls, one little swing, and \"Santa did it.\" Who is the golfer in your house who can't wait until sprin",
+   "video_title": "Golfers on Christmas morning: one little swing",
+   "hashtags": [
+    "#golf",
+    "#golfhumor"
+   ],
+   "utm_source": null,
+   "utm_campaign": null,
+   "metrics": "not available",
+   "metrics_updated_at": "2026-12-25T22:32:09.418Z",
+   "sent_at": "2026-12-25T22:30:51.093Z"
+  },
+  {
+   "id": "6b2c331c2880381f19117320",
+   "date": "2026-12-25",
+   "channel": "tiktok",
+   "format": "other_video",
+   "scheduled_time_et": "17:30",
+   "posted_time_et": "17:31",
+   "first_line": "Golfers on Christmas morning: \"One little swing.\" The tree never stood a chance. Have you ever swung a club in the living room? #golf #golftok #golfhumor #chris",
+   "video_title": "Golfers on Christmas morning: one little swing",
+   "hashtags": [
+    "#golf",
+    "#golftok",
+    "#golfhumor",
+    "#christmasmorning",
+    "#golftiktok"
+   ],
+   "utm_source": null,
+   "utm_campaign": null,
+   "metrics": "not available",
+   "metrics_updated_at": "2026-12-23T20:46:20.470Z",
+   "sent_at": "2026-12-25T22:31:31.251Z"
+  },
+  {
+   "id": "6b2c331c2880381f19117322",
+   "date": "2026-12-25",
+   "channel": "instagram",
+   "format": "other_video",
+   "scheduled_time_et": "17:30",
+   "posted_time_et": "17:32",
+   "first_line": "Golfers on Christmas morning can't wait for the range. Hi-Vis lasted one minute.",
+   "video_title": "Golfers on Christmas morning: one little swing",
+   "hashtags": [
+    "#golf",
+    "#golfhumor",
+    "#golflife",
+    "#christmasmorning",
+    "#golfer"
+   ],
+   "utm_source": null,
+   "utm_campaign": null,
+   "metrics": "not available",
+   "metrics_updated_at": "2026-12-23T20:46:20.797Z",
+   "sent_at": "2026-12-25T22:32:08.296Z"
+  },
+  {
+   "id": "6b2c331b2880381f1911731d",
+   "date": "2026-12-25",
+   "channel": "youtube",
+   "format": "other_video",
+   "scheduled_time_et": "17:38",
+   "posted_time_et": "17:38",
+   "first_line": "Golfers on Christmas morning: new golf balls at 7:01 AM, one little swing at 7:02 AM. Hi-Vis says Santa did it. What's the worst thing a golf ball has hit in yo",
+   "video_title": "Golfers on Christmas morning: one little swing",
+   "hashtags": [
+    "#golf",
+    "#golfhumor",
+    "#christmas"
+   ],
+   "utm_source": "youtube",
+   "utm_campaign": "viral-01",
+   "metrics": "not available",
+   "metrics_updated_at": "2026-12-25T22:39:29.674Z",
+   "sent_at": "2026-12-25T22:38:01.784Z"
   }
  ]
 }

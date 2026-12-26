@@ -1,22 +1,23 @@
 {
   "note": "Written nightly by the marketing agent; read by the morning posting job.",
-  "for_date": "2026-12-25",
-  "theme": "Christmas Day: golf deals to spend gift cards on",
-  "caption_opening": "Christmas Day Golf Deals: Gift Card Ideas for Clubs, Shoes and Bags",
+  "for_date": "2026-12-26",
+  "theme": "After-Christmas golf deals weekend",
+  "caption_opening": "After-Christmas Golf Deals on Name-Brand Clubs, Shoes and Bags",
   "hashtags": {
-    "instagram": "#ad #golfdeals #golf #golfclubs #golfgifts",
-    "tiktok": "#ad #golfdeals #golf #golfclubs #golfgifts",
-    "facebook": "#ad #golfdeals #golfgifts",
-    "youtube": "#ad #golfdeals #golfgifts",
+    "instagram": "#ad #golfdeals #golfclubs #golf",
+    "tiktok": "#ad #golfdeals #golfclubs #golftok",
+    "facebook": "#ad #golfdeals",
+    "youtube": "#ad #golfdeals #golfclubs",
     "x": "#ad #golfdeals"
   },
   "post_times": {
     "carousel": "08:00"
   },
   "reasons": [
-    "Carousel results so far (Buffer, metrics age rule applied): TikTok 99 views (12/22) and 97 (12/23 11:15 repost); Instagram 1-3; Facebook 22, 0, 0; X 0 every day. The 12/23 8:00 AM set has no valid metrics, and the 12/24 TikTok number is unreliable (0 views with watch time), so time stays 08:00: no time has beaten it yet.",
-    "Best TikTok post of the week was a photo post whose first line named real models ('New golf drivers for 2027 the pros already have: Cobra SVT...'): 496 views, 8.3 s average watch, with #golfclubs. So #golfclubs replaces #golfgear on TikTok and Instagram, and slide 1 / the third caption line should name the top club brand and model from today's list.",
-    "12/25 is Christmas Day: the opening points gift-card shoppers to clubs, shoes and bags (all three lists are always in the carousel) without promising a product or %. #golfgifts kept one last day; from 12/26 switch to after-Christmas wording (e.g. 'After Christmas golf deals') and drop #golfgifts.",
-    "Facebook and Instagram reach comes from videos (other threads: Facebook avg 173 views, Instagram avg 83) while carousels get 0-22 there. Don't add posts; if the X carousel stays at 0 impressions through 12/27, consider dropping X from the carousel (DJ decides)."
+    "Christmas is over: #golfgifts is dropped everywhere and the opening switches to after-Christmas wording for the 12/26-12/27 sale weekend. 'After Christmas golf deals' is the phrase shoppers search now, and it stays true whatever the day's list holds.",
+    "TikTok is where the carousel gets seen (Buffer: 99, 97, 110 views on 12/22, 12/23, 12/25; Instagram 2-12, Facebook 1-24, X 0-2). TikTok photo posts that open with a golfer's question and name real tour models did far better: 'What clubs do tour pros use?' 1,153 views (12/24) and 'New golf drivers for 2027 ... Cobra SVT, Ping G450' 565. So the carousel's slide 1 and third caption line should name the top club's brand and model, and #golfclubs plus #golftok go on TikTok.",
+    "The 12/25 carousel still went out with #golfgear #golfgifts on Instagram and TikTok instead of the planned #golfclubs; please use the tags above. #golfclubs was on both of the best TikTok photo posts.",
+    "Time stays 08:00: every measured carousel ran 08:00-08:04 except the 12/23 11:15 repost (similar TikTok views), so there is no evidence for another time yet (fewer than 10 posts per format).",
+    "Posting less: X has 14 impressions from 20 posts in 7 days and the carousel gets 0-2 there. If 12/26-12/27 also read 0-2, dropping X from the carousel is worth DJ's decision."
   ]
 }

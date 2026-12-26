@@ -52,3 +52,15 @@
 ### DJ to-do
 - Pin the "New golf drivers for 2027 the pros already have" photo post (496 views) to the top of the TikTok profile so new visitors see the best post first.
 - Reply to the first comment on the 12/24 TikTok carousel, and to any comments in the first hour after the 8:00 AM carousel on 12/25.
+
+## 12/25/2026
+- Report scores source: neither reachable (no data/growth/history.csv or data/growth/reports/ in the repo; /mnt/project-files/growth/ not mounted; no strategy plan or SEO checklist reachable). No site-click (utm) numbers; Buffer: Facebook 5 link clicks, X 0 in 7 days.
+- Measured (Buffer, 85 sent posts since 12/22, metrics age rule applied; the 6:30 PM Christmas Hi-Vis video set was read minutes after posting, so it is "not available"). 7d by channel: YouTube 3,575 views from 6 Shorts; TikTok 2,618 views; Facebook 1,997 impressions; Instagram 944 views; X 14 impressions from 20 posts. Best: YouTube "Golf gift fail" 1,268 views (6b29dd35b3fbd43a63a7bec0). New: TikTok photo post "What clubs do tour pros use? 5 clubs that won..." 1,153 views / 20 likes (6b2db1b03b7750b7ea559d84). 12/25 carousel: TikTok 110, Instagram 8, Facebook 1, X 1.
+- Plan for 12/26/2026: theme "After-Christmas golf deals weekend"; opening "After-Christmas Golf Deals on Name-Brand Clubs, Shoes and Bags"; carousel kept at 08:00; #golfgifts dropped; #golfclubs on Instagram/TikTok/YouTube (the morning job still used #golfgear #golfgifts on 12/25, flagged in plan reasons).
+- Research: TGL opens Sun 12/27 (Boston Common vs Motor City 1 PM ET ESPN; Jupiter Links vs Los Angeles 3 PM ET ABC), next match 01/03/2027 (sportsbrackets.net TGL 2027 schedule, 12/2026). No new TaylorMade driver in 2027; Callaway Quantum 2, Cobra SVT and Ping G450 on the USGA conforming list (Golf Digest, Golf Monthly). TikTok's guide (via PPC Land, 12/05/2026): 5-7 slides do best, slide 1 is the hook, no reordered reposts of the same images. Facebook: photos still win on median engagement and few viewed posts carry links (Buffer, 01/06/2026).
+- SEO suggestion: question-style first lines with named models ("What clubs do tour pros use?", "New golf drivers for 2027 ...") are the best-searched TikTok openers so far. For carousel line 3 try "<Brand> <model> leads today's golf club deals"; on 12/27-12/28 "TGL" fits only in posts already planned about tour golf.
+- Sources: sportsbrackets.net/wp-content/uploads/2026/12/2027-tgl-schedule-playoff-bracket.pdf; golfdigest.com/story/3d-printed-drivers-callaway-quantum-2-cobra-svt-usga-conforming-list; golfmonthly.com/news/no-new-taylormade-drivers-in-2027-equipment-giant-announces-major-shift-in-strategy; ppc.land/tiktok-shop-says-photo-carousels-draw-2x-the-engagement-of-short-videos; buffer.com/library/facebook-news-feed-algorithm
+
+### DJ to-do
+- Pin the TikTok photo post "What clubs do tour pros use?" (1,153 views, the best TikTok post so far) to the top of the TikTok profile.
+- Share the 8:00 AM carousel to your Instagram Story with a link sticker to the site; the Instagram carousel reaches only 2-12 people a day in the feed.
