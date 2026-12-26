@@ -144,7 +144,10 @@ def render(deals_path, out_dir):
              "#ad We may earn a commission from links, at no cost to you."]
     # Instagram/TikTok: 5 hashtags max (#ad counts). Facebook: 1-3.
     (out / "caption.txt").write_text("\n".join([lead] + body + ["", "#golfdeals #golf #golfgear #golfgifts"]))
-    (out / "caption-fb.txt").write_text("\n".join([lead] + body + ["", "#golfdeals"]))
+    # DJ (12/25/2026): a link to the website in every post that can carry one. Facebook links are clickable.
+    fburl = f"https://{SITE}/?utm_source=facebook&utm_medium=daily&utm_campaign=base-daily"
+    fbbody = [f"All today's deals: {fburl}" if l.startswith("Link in Bio for All Today's Deals") else l for l in body]
+    (out / "caption-fb.txt").write_text("\n".join([lead] + fbbody + ["", "#golfdeals"]))
     # Alt text per slide, naming the top deals
     alts = {"01-cover.png": (f"Hi-Vis, our yellow golf ball mascot, next to the Top 20 Daily Golf Deals logo: golf deals for {date}"
             if SHOW_HIVIS else f"Top 20 Daily Golf Deals logo: golf deals for {date}")
