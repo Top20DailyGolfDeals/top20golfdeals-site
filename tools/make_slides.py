@@ -144,10 +144,11 @@ def render(deals_path, out_dir):
              "#ad We may earn a commission from links, at no cost to you."]
     # Instagram/TikTok: 5 hashtags max (#ad counts). Facebook: 1-3.
     (out / "caption.txt").write_text("\n".join([lead] + body + ["", "#golfdeals #golf #golfgear #golfgifts"]))
-    # DJ (12/25/2026): a link to the website in every post that can carry one. Facebook links are clickable.
+    # DJ (12/25/2026): a link to the website in every post that can carry one. Meta limits link posts
+    # on some unpaid Pages, so Facebook gets the clickable link as the first comment (fb-first-comment.txt).
+    (out / "caption-fb.txt").write_text("\n".join([lead] + body + ["", "#golfdeals"]))
     fburl = f"https://{SITE}/?utm_source=facebook&utm_medium=daily&utm_campaign=base-daily"
-    fbbody = [f"All today's deals: {fburl}" if l.startswith("Link in Bio for All Today's Deals") else l for l in body]
-    (out / "caption-fb.txt").write_text("\n".join([lead] + fbbody + ["", "#golfdeals"]))
+    (out / "fb-first-comment.txt").write_text(f"All of today's Top 20 golf deals: {fburl}")
     # Alt text per slide, naming the top deals
     alts = {"01-cover.png": (f"Hi-Vis, our yellow golf ball mascot, next to the Top 20 Daily Golf Deals logo: golf deals for {date}"
             if SHOW_HIVIS else f"Top 20 Daily Golf Deals logo: golf deals for {date}")
@@ -191,7 +192,7 @@ def render(deals_path, out_dir):
     if len(short["x"]) - len(xurl) + 23 > 280:
         short["x"] = f"Golf deals for {date}: No. 1 deal in each list. Link in Bio for All Today's Deals, or tap: {xurl} #ad #golfdeals"
     (out / "short-captions.json").write_text(json.dumps(short, indent=1, ensure_ascii=False))
-    return [str(out / n) for n, _ in slides] + [str(out / f) for f in ("caption.txt", "caption-fb.txt", "caption-x.txt", "alt.json", "short-captions.json")]
+    return [str(out / n) for n, _ in slides] + [str(out / f) for f in ("caption.txt", "caption-fb.txt", "fb-first-comment.txt", "caption-x.txt", "alt.json", "short-captions.json")]
 
 
 if __name__ == "__main__":
