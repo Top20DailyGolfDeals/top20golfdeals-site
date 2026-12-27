@@ -35,7 +35,7 @@ def text_layers(data, tmp, platform):
 <img src="{logo}" style="width:110px;height:110px"><div style="color:#fff;font:800 44px A;line-height:1.05">Top 20 Daily<br>Golf Deals</div></div>
 <div style="position:absolute;left:0;right:0;top:{SY + SH + 34}px;text-align:center">
 <div style="display:inline-block;background:{pop};color:#fff;border-radius:999px;padding:18px 44px;font:800 52px A">top20dailygolfdeals.com</div>
-<div style="color:#fff;font:700 34px I;margin-top:18px">All Today's Deals · Link in Bio · {html.escape(date)} · #ad</div></div>""",
+<div style="color:#fff;font:700 34px I;margin-top:18px">Today's Top 20 Golf Deals · {html.escape(date)} · #ad</div></div>""",
         "outro": f"""<div style="position:absolute;left:40px;right:40px;top:330px;padding:70px 40px;border-radius:40px;background:rgba(10,25,20,.78);text-align:center;color:#fff">
 <img src="{logo}" style="width:300px;height:300px">
 <div style="font:800 60px/1.08 A;margin-top:26px">The Full Top 20 Lists<br>Are on Our Website</div>
