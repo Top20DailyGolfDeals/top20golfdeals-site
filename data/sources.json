@@ -1,6 +1,6 @@
 {
- "note": "Sale pages the 6:17 AM job reads with WebFetch. Ask each for brand + product name, one sale price, one original price, absolute product URL. Skip price ranges, used items, 'see price in cart'. status: ready = read daily; watch = retry weekly, don't count on it. Budget: WebFetch allows about 100 pages an hour. Read one sale page per store first (best stores first: Worldwide Golf Shops, PGA TOUR Superstore, Carl's Golfland, Puetz Golf, Golfio, TGW, Golf Galaxy), then the rest, then open product pages only for deals likely to make a top 20, to confirm price and stock. Stock moves fast; drop a deal whose product page no longer shows the sale price. PRICE CHECK (12/22): a store's 'regular' price can be inflated (MotoGolf listed the Robera Pro at was $2,499 while its maker launched it at $1,999 and another store's regular price is $1,799). For any item over $300, check the regular price against the maker's site or another store; if the store's 'was' is more than 10% above both, use the highest regular price you can confirm elsewhere, or skip the item. CORRECTIONS 12/23/2026: TRENDYGOLF USA's sale page says its sale has ended, so drop any TRENDYGOLF deal unless the product page still shows a markdown today. Sun Mountain E-3.5 14-way and E-4.5 VLO are sold out in every color on sunmountain.com: never link those two to sunmountain.com. OGIO Woode cart bag: Wide World of Golf had it cheaper ($179.99); keep the lowest. COMPARE PRICE RULE (12/23/2026): always use the compare price the store itself shows shoppers on the product page (\"Was\", \"Compare at\", \"Reg.\"). Never use a higher hidden value from page data (e.g. TGW's OriginalPrice). SCOUTED CARTS AND BAGS (12/24/2026): read the scouted cart and bag stores (found_by scouting) before filling the carts and bags lists; on 12/23 only 1 of 96 deals came from scouted stores, while they had better cart and bag markdowns. Open each product page to confirm, since some sale pages show a different price than the product page. BIG STORE CHECK (12/24/2026): TGW, Golf Galaxy, Carl's Golfland, Golf Discount and Golfio supplied most deals on 12/23. If any of them ends up with 0 deals on the lists, say so in the FIRST lines of the report, with the reason (couldn't read it, read not allowed, or its deals didn't rank). Never use Golf Caddy Pros (run by MotoGolf; inflated regular prices). Carts to check directly each day if still in stock: Motocaddy QB2 https://www.motocaddy.us/qb2-push-trolley and Alphard Cybercart Push+ https://alphardgolf.com/products/cybercart-push (both $199 on 12/24). STORE VARIETY (12/26/2026): Golf Discount supplied 48 of 117 deals on 12/25. Apply the 2-point tie rule strictly so smaller stores win close calls; ranking stays by % off. Axglo: don't list the same cart twice (Big Horn Golfer also sells Axglo).",
- "updated": "2026-12-22",
+ "note": "Sale pages the 6:17 AM job reads with WebFetch. Ask each for brand + product name, one sale price, one original price, absolute product URL. Skip price ranges, used items, 'see price in cart'. status: ready = read daily; watch = retry weekly, don't count on it. Budget: WebFetch allows about 100 pages an hour. Read one sale page per store first (best stores first: Worldwide Golf Shops, PGA TOUR Superstore, Carl's Golfland, Puetz Golf, Golfio, TGW, Golf Galaxy), then the rest, then open product pages only for deals likely to make a top 20, to confirm price and stock. Stock moves fast; drop a deal whose product page no longer shows the sale price. PRICE CHECK (12/22): a store's 'regular' price can be inflated (MotoGolf listed the Robera Pro at was $2,499 while its maker launched it at $1,999 and another store's regular price is $1,799). For any item over $300, check the regular price against the maker's site or another store; if the store's 'was' is more than 10% above both, use the highest regular price you can confirm elsewhere, or skip the item. CORRECTIONS 12/23/2026: TRENDYGOLF USA's sale page says its sale has ended, so drop any TRENDYGOLF deal unless the product page still shows a markdown today. Sun Mountain E-3.5 14-way and E-4.5 VLO are sold out in every color on sunmountain.com: never link those two to sunmountain.com. OGIO Woode cart bag: Wide World of Golf had it cheaper ($179.99); keep the lowest. COMPARE PRICE RULE (12/23/2026): always use the compare price the store itself shows shoppers on the product page (\"Was\", \"Compare at\", \"Reg.\"). Never use a higher hidden value from page data (e.g. TGW's OriginalPrice). SCOUTED CARTS AND BAGS (12/24/2026): read the scouted cart and bag stores (found_by scouting) before filling the carts and bags lists; on 12/23 only 1 of 96 deals came from scouted stores, while they had better cart and bag markdowns. Open each product page to confirm, since some sale pages show a different price than the product page. BIG STORE CHECK (12/24/2026): TGW, Golf Galaxy, Carl's Golfland, Golf Discount and Golfio supplied most deals on 12/23. If any of them ends up with 0 deals on the lists, say so in the FIRST lines of the report, with the reason (couldn't read it, read not allowed, or its deals didn't rank). Never use Golf Caddy Pros (run by MotoGolf; inflated regular prices). Carts to check directly each day if still in stock: Motocaddy QB2 https://www.motocaddy.us/qb2-push-trolley and Alphard Cybercart Push+ https://alphardgolf.com/products/cybercart-push (both $199 on 12/24). STORE VARIETY (12/26/2026): Golf Discount supplied 48 of 117 deals on 12/25. Apply the 2-point tie rule strictly so smaller stores win close calls; ranking stays by % off. Axglo: don't list the same cart twice (Big Horn Golfer also sells Axglo). CARTS (12/27): scouting saw Motocaddy QB2 $199 was $369 and Founders Club Swerve $129.95 was $279 live at 3:15 AM; check both again and list them if confirmed. Never list GolfBestBuy carts (regular prices look high).",
+ "updated": "2026-12-27",
  "sources": [
   {
    "store": "PGA TOUR Superstore",
@@ -226,11 +226,12 @@
    "added": "2026-12-22",
    "found_by": "scouting",
    "pages": {
-    "shoes": [
-     "https://golf4her.com/collections/sale-shoes"
+    "apparel": [
+     "https://golf4her.com/collections/sale",
+     "https://golf4her.com/collections/final-sale/products.json?limit=8&page=1"
     ]
    },
-   "note": "Women's shoes, often one size left. Say the size limit or skip."
+   "note": "Often one size left. Often one size left: open the product page and name the size. Product feed, 50-80% off. Skip items whose two prices are equal."
   },
   {
    "store": "Saint Bernard",
@@ -286,12 +287,14 @@
    "added": "2026-12-22",
    "found_by": "scouting",
    "pages": {
+    "bags": [
+     "https://pinsandaces.com/collections/golf-bags"
+    ],
     "accessories": [
-     "https://pinsandaces.com/collections/headcovers?page=4",
-     "https://pinsandaces.com/collections/bundle-headcovers?page=8"
+     "https://pinsandaces.com/"
     ]
    },
-   "note": "Most items are only 10% off; keep the 35%+ ones. Read the product page for stock."
+   "note": "Own brand, so regular prices are its own. Coca-Cola bag: 14-way only. Sale items on the home page. Open the product page. Headcover markdowns ended 12/27; bags page only."
   },
   {
    "store": "Rain or Shine Golf",
@@ -820,6 +823,43 @@
     ]
    },
    "note": "Product feed with stock by size. Many items are down to one piece, and some sizes are backordered: use only available sizes."
+  },
+  {
+   "store": "Greg Norman Collection",
+   "status": "ready",
+   "added": "2026-12-27",
+   "found_by": "scouting",
+   "pages": {
+    "apparel": [
+     "https://gregnormancollection.com/collections/women-sale",
+     "https://gregnormancollection.com/collections/men-sale/products.json?limit=12&page=1"
+    ]
+   },
+   "note": " For stock by size read the same address plus /products.json?limit=12&page=1. Product feed, live. The plain men's sale page can be a copy from October with lower prices that are gone ($16.99-$27.99): never use those. Open the product page and check its read date. Use the men's feed address, not the plain men's sale page (it can return an October stored copy with gone prices). Open product pages."
+  },
+  {
+   "store": "New York Golf Center",
+   "status": "ready",
+   "added": "2026-12-27",
+   "found_by": "scouting",
+   "pages": {
+    "mixed": [
+     "https://nygolfcenter.com/collections/sale"
+    ]
+   },
+   "note": " About half of page 1 is sold out and many shoes have one or two sizes left. For stock read the same address plus /products.json?limit=12&page=N, and name the sizes."
+  },
+  {
+   "store": "Q. Contrary",
+   "status": "ready",
+   "added": "2026-12-27",
+   "found_by": "scouting",
+   "pages": {
+    "apparel": [
+     "https://qcontraryshop.com/collections/sale/products.json?limit=8&page=1"
+    ]
+   },
+   "note": " Product feed with stock by size. Use golf brands only (Greyson, Holderness & Bourne, G/FORE), skip dress shirts and casual wear, name the size if one or two are left. Sale items are final."
   }
  ]
 }
