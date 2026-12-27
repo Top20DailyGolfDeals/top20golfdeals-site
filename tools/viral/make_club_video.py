@@ -30,9 +30,9 @@ CSS = f""".bk{{position:absolute;inset:0;width:1080px;height:1920px}}.sc{{positi
 .nt{{position:absolute;left:66px;top:1504px;font:600 36px/1.2 A;color:#d6dfda}}.cr{{position:absolute;right:24px;top:{300 + H - 46}px;font:600 26px A;color:#fff;text-shadow:0 0 8px #000}}
 .hk{{position:absolute;left:60px;top:960px;font:900 136px/1 A;letter-spacing:-5px;white-space:nowrap}}.hs{{position:absolute;left:66px;top:1400px;font:800 58px A;color:#ffd84a}}
 #pg{{position:absolute;left:60px;top:272px;width:960px;display:flex;gap:10px;z-index:5}}#pg i{{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.28);overflow:hidden}}#pg b{{display:block;height:100%;width:0;background:#ffd84a}}
-#en{{background:#0f3b2a}}.q{{position:absolute;left:62px;top:716px;font:900 82px/1 A;letter-spacing:-3px;white-space:nowrap}}.es{{position:absolute;left:64px;top:1100px;font:700 50px/1.25 A;color:#ffd84a}}
-.pill{{position:absolute;left:50px;top:830px;width:980px;text-align:center;background:#fff;color:#0f3b2a;border-radius:28px;padding:30px 0;font:900 84px/1 A;letter-spacing:-3px;white-space:nowrap;transform-origin:50% 50%}}.tap{{position:absolute;left:64px;top:1006px;font:800 54px A}}
-.ad{{position:absolute;left:64px;top:1250px;font:600 34px A;color:#c3cfc8}}.th{{position:absolute;overflow:hidden;background-size:cover}}"""
+#en{{background:#0f3b2a}}.q{{position:absolute;left:62px;top:868px;font:900 70px/1 A;letter-spacing:-3px;white-space:nowrap}}.es{{position:absolute;left:64px;top:1228px;font:700 46px/1.25 A;color:#ffd84a}}
+.pill{{position:absolute;left:50px;top:966px;width:900px;text-align:center;background:#fff;color:#0f3b2a;border-radius:28px;padding:34px 0;font:900 73px/1 A;letter-spacing:-3px;white-space:nowrap;transform-origin:50% 50%}}.tap{{position:absolute;left:64px;top:1138px;font:800 52px A}}
+.ad{{position:absolute;left:64px;top:1372px;font:600 34px A;color:#c3cfc8}}.th{{position:absolute;overflow:hidden;background-size:cover}}"""
 
 JS = """const N=C.length,T=i=>HOOK+i*EACH,E=T(N),show=(e,on)=>e.style.opacity=on?1:0,q=(s,i)=>document.querySelector(s+i);
 function pan(im,c,p){const s=1+.07*p,w=c.w*s,h=c.h*s,x=Math.min(0,Math.max(1080-w,540-w*c.f[0]-26*(p-.5))),y=Math.min(0,Math.max(BH-h,BH/2-h*c.f[1]));im.style.transform=`translate(${x}px,${y}px) scale(${s})`}
@@ -56,7 +56,7 @@ def build(d, o):
     for i, c in enumerate(C):
         body += (f'<div class="sc" id="s{i}"><img class="bk" src="{pics[i][1]}"><div class="band" id="bd{i}">{img(i, "im")}<div style="position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(transparent,rgba(0,0,0,.7))"></div></div>'
                  f'<div class="cr">Photo: {c["credit"]}</div><div class="big" id="bg{i}">{c["big"]}</div><div class="nm" id="nm{i}">{c["name"]}</div><div class="ln" id="ln{i}">{c["line"]}</div><div class="nt" id="nt{i}">{c["note"]}</div></div>')
-    cell = [(0, 190, 536, 260), (544, 190, 536, 260), (0, 458, 354, 210), (362, 458, 356, 210), (726, 458, 354, 210)]
+    cell = [(0, 190, 536, 360), (544, 190, 536, 360), (0, 558, 354, 260), (362, 558, 356, 260), (726, 558, 354, 260)]
     th = "".join(f'<div class="th" id="th{i}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background-image:url({pics[i][0]});background-position:{C[i]["focus"][0] * 100}% {C[i]["focus"][1] * 100}%"></div>' for i, (x, y, w, h) in enumerate(cell[:len(C)]))
     dur = HOOK + EACH * len(C) + END; o.mkdir(parents=True, exist_ok=True)
     js = "const C=" + json.dumps([{"f": c["focus"], "b": c["big"], "w": p[2][0], "h": p[2][1]} for c, p in zip(C, pics)]) + f",HOOK={HOOK},EACH={EACH},BH={H};" + JS
