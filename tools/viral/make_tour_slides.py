@@ -22,7 +22,8 @@ CSS = f"""@font-face{{font-family:A;src:url(data:font/ttf;base64,{b64('tools/fon
 .foot{{position:absolute;left:70px;right:70px;bottom:40px;display:flex;justify-content:space-between;align-items:center;font:600 30px A;color:#c3cfc8}}.foot img{{width:84px}}
 .t{{position:absolute;left:70px;right:70px}}h1{{font:900 116px/.98 A;letter-spacing:-3px;white-space:nowrap}}h2{{font:900 92px/1 A;letter-spacing:-2px;white-space:nowrap}}"""
 LOGO = f'<img src="data:image/png;base64,{b64("img/top20-logo.png")}">'
-foot = lambda s: f'<div class="foot"><span>{s}</span>{LOGO}</div>'
+# The website address is on every slide (DJ, 12/27/2026).
+foot = lambda s, site=1: f'<div class="foot"><span>{"<b style=font-weight:800;font-size:42px;color:#fff>top20dailygolfdeals.com</b><br>" if site else ""}{s}</span>{LOGO}</div>'
 
 
 def build(d):
@@ -43,12 +44,12 @@ def build(d):
         out.append(f'<div class="s"><div class="t" style="top:70px"><h1>{L["title"]}</h1><div style="margin-top:36px">{rows}</div></div>{foot(L["foot"])}</div>')
     out.append(f'<div class="s" style="background:#0f3b2a">{grid(0, 300, 220)}<div class="t" style="top:590px"><h2 style="white-space:normal">{s["end_q"]}</h2>'
                '<p style="font:600 46px/1.3 A;color:#ffd84a;margin-top:34px">' + s.get("end_sub", "Check out our Top 20 golf deals, new every morning.") + '</p>'
-               '<div style="display:inline-block;margin-top:38px;background:#fff;color:#0f3b2a;border-radius:20px;padding:22px 34px;font:900 44px A;white-space:nowrap">Link in Bio for All Today\'s Deals</div></div>'
-               f'{foot("top20dailygolfdeals.com &nbsp; #ad")}</div>')
+               '<div style="display:inline-block;margin-top:38px;background:#fff;color:#0f3b2a;border-radius:20px;padding:22px 34px;font:900 60px A;white-space:nowrap">top20dailygolfdeals.com</div></div>'
+               f'{foot("Link in Bio for All Today's Deals &nbsp; #ad", 0)}</div>')
     rows = "".join(f'<div style="position:absolute;left:0;right:0;top:{250 + i * 194}px;height:186px;background:#16251e">{ph(i, 0, 0, 330, 186)}<div style="position:absolute;left:366px;top:36px"><div style="font:900 54px/1.05 A;white-space:nowrap">{i + 1}. {c.get("short", c["name"])}</div>'
                    f'<div style="font:600 38px/1.25 A;color:#ffd84a;margin-top:8px">{c["who"]}</div></div></div>' for i, c in enumerate(C))
     out.append(f'<div class="s" style="background:#0f3b2a"><div class="t" style="top:42px"><h2 style="font-size:84px">{"<br>".join(s["cover"])}</h2></div>{rows}'
-               f'<div style="position:absolute;right:40px;top:60px" class="x">{LOGO.replace("<img", "<img width=120")}</div><div class="foot" style="bottom:36px;font-size:24px"><span>{s.get("photo_credit") or "Photos: " + ", ".join(c["credit"] for c in C)}</span></div></div>')
+               f'<div style="position:absolute;right:40px;top:60px" class="x">{LOGO.replace("<img", "<img width=120")}</div><div class="foot" style="bottom:36px;font-size:24px"><span><b style="font-size:34px;color:#fff">top20dailygolfdeals.com</b> &nbsp; {s.get("photo_credit") or "Photos: " + ", ".join(c["credit"] for c in C)}</span></div></div>')
     return "".join(out)
 
 
