@@ -75,4 +75,4 @@
 
 ### DJ to-do
 - Decide whether to drop X from the 8:00 AM carousel: it got 0-2 impressions every day 12/22-12/26 and X gave 0 clicks all week (posting less there costs nothing).
-- Reply to the one comment on the 12/26 Facebook carousel; it's the only comment on any carousel so far, and replies help the post get shown.
+- (Corrected 12/27 by the website thread) The one comment on the 12/26 Facebook carousel is most likely our own first-comment website link, posted with the carousel. It is not a fan comment, so there is nothing for DJ to reply to. Count only comments from other accounts.
