@@ -271,10 +271,10 @@ JOIN_AFTER = """<h3>Nothing Here in Your Size or Loft?</h3>
 
 def store_sales(today):
     """Store sales, each with the date it was last checked on the linked page. TGW and Carl's give no end date,
-    so their rows drop off on their own after 01/07/2027 unless re-checked. Remove a row once its sale ends."""
+    so their rows drop off on their own after the first date unless re-checked. Remove a row once its sale ends."""
     a = lambda u, s: f'<a href="{u}" rel="noopener" target="_blank">{s}</a>'
-    stores = [('TGW', '2027-01-07', '2026-12-26', '"End of Year Sale," up to 70% off. No end date given.', a('https://www.tgw.com/', 'TGW')),
-              ("Carl's Golfland", '2027-01-07', '2026-12-26', 'Clearance up to 70% off, with shoes up to 60% and bags up to 50%. It also lists a Ping G440 sale.', a('https://www.carlsgolfland.com/', 'store page')),
+    stores = [('TGW', '2027-01-04', '2026-12-27', 'Extra 20% off clearance with code CLEAR20. Some exclusions apply, and no end date is given.', a('https://www.tgw.com/', 'TGW')),
+              ("Carl's Golfland", '2027-01-07', '2026-12-27', 'Clearance up to 70% off, with shoes up to 60% and bags up to 50%. It also lists a Ping G440 sale.', a('https://www.carlsgolfland.com/', 'store page')),
               ('Golf Galaxy', '2027-01-04', '2026-12-25', 'Offers often last only one to three days, so check on the day. Recent ones ran up to 60% off.', a('https://shomp.com/golf-galaxy/sales-history', 'Shomp sale tracker'))]
     rows = ''.join(f'<tr><td><strong>{n}</strong></td><td>{x} <span class="mute">Checked {mdy(c)}.</span></td><td>{s}</td></tr>' for n, end, c, x, s in stores if today <= end)
     return f'''<h2>Store Sales to Watch</h2>
