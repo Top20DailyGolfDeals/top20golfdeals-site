@@ -20,6 +20,18 @@
    ]
   },
   {
+   "kind": "holeout",
+   "club": "iron",
+   "player": "Jon Rahm",
+   "where": "PGA Championship, round 1, 2nd hole",
+   "line": "101 yards out, on a par 4",
+   "result": "In for eagle!",
+   "sources": [
+    "https://www.tsn.ca/video/2026/05/14/must-see-jon-rahm-holes-out-for-eagle-from-101-yards-out/",
+    "https://www.pgachampionship.com/news-media/articles/jon-rahm-holes-out-for-eagle-at-aronimink"
+   ]
+  },
+  {
    "kind": "drive",
    "dry": true,
    "club": "driver",
@@ -35,20 +47,6 @@
    ]
   },
   {
-   "kind": "near",
-   "happy": true,
-   "club": "iron",
-   "player": "Matt Fitzpatrick",
-   "where": "RBC Heritage, playoff vs. Scheffler",
-   "line": "4-iron from 209 yards",
-   "result": "Sets up the win!",
-   "sources": [
-    "https://golf.com/news/with-4-iron-matt-fitzpatrick-scottie-scheffler-rbc-heritage/",
-    "https://sports.yahoo.com/golf/articles/most-memorable-golf-shots-2026-172231208.html"
-   ],
-   "flip": true
-  },
-  {
    "kind": "holeout",
    "club": "iron",
    "player": "Danny Walker",
@@ -61,16 +59,19 @@
    ]
   },
   {
-   "kind": "holeout",
-   "flip": true,
+   "kind": "near",
+   "happy": true,
    "club": "iron",
-   "player": "Shane Lowry",
-   "where": "The Masters, round 3, 6th hole",
-   "line": "190 yards, 7-iron",
-   "result": "Hole-in-one!",
+   "player": "Matt Fitzpatrick",
+   "where": "RBC Heritage, playoff vs. Scheffler",
+   "line": "4-iron from 209 yards",
+   "result": "Sets up the win!",
    "sources": [
-    "https://www.pgatour.com/article/news/latest/2026/04/11/shane-lowry-makes-hole-in-one-2026-masters-augusta-national-major-third-round-sixth-hole-leaderboard"
-   ]
+    "https://golf.com/news/with-4-iron-matt-fitzpatrick-scottie-scheffler-rbc-heritage/",
+    "https://sports.yahoo.com/golf/articles/most-memorable-golf-shots-2026-172231208.html"
+   ],
+   "flip": true
   }
- ]
+ ],
+ "fast": true
 }

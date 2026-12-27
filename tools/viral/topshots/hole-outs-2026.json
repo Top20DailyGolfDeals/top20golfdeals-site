@@ -1,0 +1,72 @@
+{
+ "title": [
+  "Top 5",
+  "hole outs",
+  "of 2026"
+ ],
+ "tag": "Across the pro tours",
+ "fast": true,
+ "shots": [
+  {
+   "kind": "holeout",
+   "club": "iron",
+   "player": "Dustin Johnson",
+   "where": "LIV Golf Andalucía, round 3, 3rd hole",
+   "line": "186 yards at Valderrama",
+   "result": "Hole-in-one!",
+   "sources": [
+    "https://www.golfchannel.com/news/news/dustin-johnson-hole-in-one-liv-golf-2026-andalucia-leaderboard-third-round-results",
+    "https://www.livgolf.com/news/last-look-liv-golf-andalucia-notes-stats-hatton-legion-xiii-2026"
+   ]
+  },
+  {
+   "kind": "holeout",
+   "club": "iron",
+   "flip": true,
+   "player": "Brooke Henderson",
+   "where": "LPGA, Evian Championship, final round",
+   "line": "169 yards, chasing the lead",
+   "result": "Hole-in-one!",
+   "sources": [
+    "https://www.golfchannel.com/lpga/news/watch-brooke-henderson-makes-hole-in-one-in-final-round-of-amundi-evian"
+   ]
+  },
+  {
+   "kind": "holeout",
+   "club": "iron",
+   "player": "Nicolai von Dellingshausen",
+   "where": "DP World Tour, Australian PGA, round 2",
+   "line": "7-iron from 180 yards, on a par 5",
+   "result": "Albatross!",
+   "sources": [
+    "https://abcnews.com/Sports/wireStory/german-golfer-albatross-early-2nd-round-lead-australian-138475678",
+    "https://heavy.com/sports/golf/nicolai-von-dellingshausen-australian-pga-albatross/"
+   ]
+  },
+  {
+   "kind": "holeout",
+   "club": "iron",
+   "flip": true,
+   "player": "Shane Lowry",
+   "where": "The Masters, round 3, 6th hole",
+   "line": "First player with two Masters aces",
+   "result": "Hole-in-one!",
+   "sources": [
+    "https://www.golfchannel.com/pga-tour/news/shane-lowry-hole-in-one-2026-masters",
+    "https://www.espn.com/golf/story/_/id/48459481/shane-lowry-gets-hole-one-third-round-masters"
+   ]
+  },
+  {
+   "kind": "holeout",
+   "club": "driver",
+   "player": "Ross Steelman",
+   "where": "Korn Ferry Tour, Evans Scholars, final round",
+   "line": "Driver on a 352-yard par 4",
+   "result": "Par-4 ace!",
+   "sources": [
+    "https://pgatourmedia.pgatourhq.com/static-assets/page/files/tours/2026/kornferrytour/evansscholarsinvitational/roundInfo/R4-Notes.pdf",
+    "https://en.sedaily.com/sports/2026/07/28/352-yard-par-4-hole-in-one-recorded-on-pga-korn-ferry-tour"
+   ]
+  }
+ ]
+}

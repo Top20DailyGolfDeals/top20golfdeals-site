@@ -7,7 +7,7 @@ Optional: "sand": true hits from a bunker, "water": true puts a pond in front, "
 "fast": true at the top level starts the first shot behind the title, in slow motion, in place of the separate title swing (not for a putt or a skip).
 The file can also hold "end", two lines for the end page in place of the question, "flip": true brings the ball in from the right.
 Usage: python3 tools/viral/make_topshots.py SHOTS.json OUT_DIR POST_DATE [instagram]   (YYYY-MM-DD, which picks his hat;
-       instagram makes the end page say Follow and Link in Bio, since the default is worded for YouTube)
+       instagram makes the end page say Follow in place of Subscribe)
        node tools/viral/film.js OUT_DIR/page.html OUT_DIR/out.mp4 DURATION   (this script prints DURATION)
 """
 import html, json, pathlib, re, sys
@@ -105,7 +105,7 @@ def drive_view(i, s):
 
 
 def build(src, out, post_date, site="youtube"):
-    follow, link = ("Follow", "Link in Bio for All Today's Deals") if site == "instagram" else ("Subscribe", "Tap our name for the link")
+    follow, link = ("Follow" if site == "instagram" else "Subscribe"), "Type it in, or tap our name"
     rig.dress(post_date)
     global SKY, HILLS, TREES, BG
     data = json.loads(pathlib.Path(src).read_text()); shots = data["shots"]; n = len(shots); e = html.escape
@@ -124,7 +124,7 @@ def build(src, out, post_date, site="youtube"):
         a = putt_view(i, s) if s["kind"] == "putt" else tee_view(i, s)
         b = drive_view(i, s) if s["kind"] == "drive" else green_view(i, s)
         scenes += f'<g id="A{i}"><g id="za{i}">{a}</g></g><g id="B{i}"><g id="zb{i}">{b}</g></g>'
-        heads += (f'<div class="h" id="h{i}"><div class="no ink">No. {n - i}</div><div class="pl ink">{e(s["player"])}</div><div class="wh">{e(s["where"])}</div><div class="ln">{e(s["line"])}</div><div class="fn">Animated recreation. Not affiliated with any tour or player.</div></div>'
+        heads += (f'<div class="h" id="h{i}"><div class="no ink">No. {n - i}</div><div class="pl ink"{' style="font-size:66px;margin-top:12px"' if len(s["player"]) > 20 else ""}>{e(s["player"])}</div><div class="wh">{e(s["where"])}</div><div class="ln">{e(s["line"])}</div><div class="fn">Animated recreation. Not affiliated with any tour or player.</div></div>'
                   f'<div class="res ink" id="r{i}"{' style="font-size:118px"' if len(s["result"]) > 12 else ""}>{e(s["result"])}</div><div class="ct ink" id="k{i}"></div>')
     dur = t + OUTRO
     chips = "".join(f'<i id="p{i}">{n - i}</i>' for i in range(n))
@@ -133,17 +133,17 @@ def build(src, out, post_date, site="youtube"):
             f'<div id="bug"><img src="{kit.LOGO()}" class="lg"><img src="{mascot}" class="ms"></div><div id="chips">{chips}<b>top20dailygolfdeals.com</b></div>{heads}'
             f'<div id="ti">{'<div class="t0 ink">top20dailygolfdeals.com</div>' if fast else ""}<div class="t1 ink">{"<br>".join(e(x) for x in data["title"])}</div><div class="t2">{e(data["tag"])}</div><div class="t3 ink">Would you pick the same No. 1?</div></div>'
             f'<div id="end"><img src="{kit.LOGO()}" class="el"><div class="e1">{e(ask)}</div><div class="e2">{e(ask2)}</div><div class="sub" id="sub">{follow}</div>'
-            f'<div class="e4">top20daily<br>golfdeals.com</div><div class="e3">{html.escape(link)}</div><img src="{mascot}" id="em"></div>'
+            f'<div class="e5">See today&#39;s Top 20 golf deals:</div><div class="e4">top20daily<br>golfdeals.com</div><div class="e3">{html.escape(link)}</div><img src="{mascot}" id="em"></div>'
             '<div id="fl"></div>')
     css = """body{background:#0f3b2a!important}#bug{position:absolute;left:36px;top:120px}#bug .lg{width:170px;display:block;float:left}#bug .ms{height:155px;margin:14px 0 0 4px;transform:scale(HATSCALE);transform-origin:50% 100%}
 #chips{position:absolute;right:40px;top:132px;width:600px;text-align:right}#chips i{display:inline-block;width:84px;height:84px;border-radius:50%;margin-left:12px;font:900 50px/84px A;text-align:center;background:rgba(10,30,20,.45);color:#fff}
-#chips b{display:block;font:700 36px A;margin-top:14px;text-shadow:0 2px 6px rgba(0,0,0,.55)}
+#chips b{display:block;font:800 46px A;margin-top:14px;text-shadow:0 2px 6px rgba(0,0,0,.55)}
 .h{position:absolute;left:40px;right:40px;top:312px;text-align:center;opacity:0}.no{font:900 128px/1 A;color:#ffd84a}.pl{font:900 86px/1.05 A;margin-top:4px}
 .wh,.ln{display:table;margin:14px auto 0;padding:9px 24px;border-radius:14px;font:700 40px/1.15 A;background:rgba(12,38,26,.82)}.ln{background:#fff;color:#121212;margin-top:10px}
 .res{position:absolute;left:20px;right:20px;top:760px;text-align:center;font:900 134px/1 A;color:#ffd84a;opacity:0}.ct{position:absolute;left:0;right:0;top:760px;text-align:center;font:900 134px/1 A;opacity:0}
 #ti{position:absolute;left:30px;right:30px;top:270px;text-align:center}.t1{font:900 150px/.98 A}.t0{position:absolute;left:0;right:0;top:-116px;font:900 66px/1 A;color:#ffd84a}.t2{display:table;margin:26px auto 0;background:#db5538;border-radius:18px;padding:12px 32px;font:800 56px A}.t3{font:900 58px A;color:#ffd84a;margin-top:26px}
 #end{position:absolute;inset:0;background:#0f3b2a;text-align:center;opacity:0}.el{width:260px;margin-top:150px}.e1{font:900 88px/1 A;margin-top:24px}.e2{font:700 52px A;color:#fff;margin-top:22px}
-.sub{display:table;margin:38px auto 0;background:#e02020;border-radius:60px;padding:24px 66px;font:900 66px A}.e3{font:800 52px A;margin-top:22px}.e4{font:900 124px/1 A;margin-top:44px;color:#ffd84a}#em{width:460px;margin-top:20px}
+.sub{display:table;margin:38px auto 0;background:#e02020;border-radius:60px;padding:24px 66px;font:900 66px A}.e3{font:800 52px A;margin-top:22px}.e5{font:800 54px A;margin-top:40px}.e4{font:900 124px/1 A;margin-top:14px;color:#ffd84a}#em{width:460px;margin-top:20px}
 .fn{margin-top:12px;font:600 28px A;color:rgba(255,255,255,.92);text-shadow:0 1px 5px rgba(0,0,0,.7)}#fl{position:absolute;inset:0;background:#fff;opacity:0}"""
     css = css.replace("HATSCALE", "1.1" if rig.HAT == "santa" else "1")          # the Santa cap makes the picture taller
     cfg = [{**{k: s.get(k) for k in ("kind", "yards", "carry", "feet", "flip", "happy", "skip", "bank")}, "t0": T0[i], "len": LEN[s["kind"]] + late[i], "cut": CUT[s["kind"]] + late[i], "land": LAND[s["kind"]] + late[i], "slow": late[i] > 0} for i, s in enumerate(shots)]
