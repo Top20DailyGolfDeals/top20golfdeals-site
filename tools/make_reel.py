@@ -21,7 +21,7 @@ COVER, EACH, ENTER, OUTRO = 2.4, 3.0, 0.45, 3.4
 SW, SH, SY = 880, 1100, 220  # slide size and top on the canvas
 
 
-END = {"instagram": "Link in Bio", "tiktok": "Link in Bio", "youtube": "Tap Our Name for the Link",
+END = {"instagram": "Link in Bio", "tiktok": "Type It into Your Browser", "youtube": "Tap Our Name for the Link",
        "facebook": "Link in the Caption"}
 
 

@@ -144,6 +144,9 @@ def render(deals_path, out_dir):
              "#ad We may earn a commission from links, at no cost to you."]
     # Instagram/TikTok: 5 hashtags max (#ad counts). Facebook: 1-3.
     (out / "caption.txt").write_text("\n".join([lead] + body + ["", "#golfdeals #golf #golfgear #golfgifts"]))
+    # TikTok: our account has no working link anywhere (DJ, 12/27/2026), so tell people to type the address
+    ttbody = [f"Today's Top 20 golf deals: type {SITE} into your browser" if l.startswith("Today's Top 20 golf deals: https://") else l for l in body]
+    (out / "caption-tiktok.txt").write_text("\n".join([lead] + ttbody + ["", "#golfdeals #golf #golfgear #golfgifts"]))
     # DJ (12/25/2026): a link to the website in every post that can carry one. Meta limits link posts
     # on some unpaid Pages, so Facebook gets the clickable link as the first comment (fb-first-comment.txt).
     fbbody = [f"Today's Top 20 golf deals: https://{SITE} (or tap the link in the first comment), updated every morning" if l.startswith("Today's Top 20 golf deals: https://") else l for l in body]
@@ -193,7 +196,7 @@ def render(deals_path, out_dir):
     if len(short["x"]) - len(xurl) + 23 > 280:
         short["x"] = f"Golf deals for {date}: No. 1 deal in each list. All Today's Deals: {xurl} #ad #golfdeals"
     (out / "short-captions.json").write_text(json.dumps(short, indent=1, ensure_ascii=False))
-    return [str(out / n) for n, _ in slides] + [str(out / f) for f in ("caption.txt", "caption-fb.txt", "fb-first-comment.txt", "caption-x.txt", "alt.json", "short-captions.json")]
+    return [str(out / n) for n, _ in slides] + [str(out / f) for f in ("caption.txt", "caption-tiktok.txt", "caption-fb.txt", "fb-first-comment.txt", "caption-x.txt", "alt.json", "short-captions.json")]
 
 
 if __name__ == "__main__":
