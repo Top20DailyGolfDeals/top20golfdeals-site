@@ -1,6 +1,6 @@
 """Vertical video (Reel, TikTok, Short) of a club set, on the makers' real press photos.
 Usage: python3 tools/viral/make_club_video.py SET_DIR OUT_DIR   (reads SET_DIR/video.json, prints the length)
-Then:  node tools/viral/film.js OUT_DIR/page.html OUT.mp4 LENGTH   (page.html: Instagram and TikTok ending; page-yt.html: YouTube; page-fb.html: Facebook)
+Then:  node tools/viral/film.js OUT_DIR/page.html OUT.mp4 LENGTH   (page.html: Instagram ending; page-tt.html: TikTok, which has no working link; page-yt.html: YouTube; page-fb.html: Facebook)
 The website address stays on screen the whole time. Text stays clear of the apps' buttons (right edge, bottom fifth).
 """
 import base64, io, json, pathlib, sys
@@ -60,7 +60,7 @@ def build(d, o):
     th = "".join(f'<div class="th" id="th{i}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background-image:url({pics[i][0]});background-position:{C[i]["focus"][0] * 100}% {C[i]["focus"][1] * 100}%"></div>' for i, (x, y, w, h) in enumerate(cell[:len(C)]))
     dur = HOOK + EACH * len(C) + END; o.mkdir(parents=True, exist_ok=True)
     js = "const C=" + json.dumps([{"f": c["focus"], "b": c["big"], "w": p[2][0], "h": p[2][1]} for c, p in zip(C, pics)]) + f",HOOK={HOOK},EACH={EACH},BH={H};" + JS
-    for f, tap in (("page.html", "Link in Bio for All Today's Deals"), ("page-yt.html", "Tap our name for the link"), ("page-fb.html", "Link in the caption")):
+    for f, tap in (("page.html", "Link in Bio for All Today's Deals"), ("page-yt.html", "Tap our name for the link"), ("page-fb.html", "Link in the caption"), ("page-tt.html", "Type it into your browser")):
         end = (f'<div class="sc" id="en">{th}<div class="q" id="q">{v["end_q"]}</div><div class="es" id="es">{v["end_sub"]}</div><div class="pill" id="pl">top20dailygolfdeals.com</div>'
                f'<div class="tap" id="tp">{tap}</div><div class="ad">#ad</div></div>')
         (o / f).write_text(kit.shell(CSS, body + end, js))

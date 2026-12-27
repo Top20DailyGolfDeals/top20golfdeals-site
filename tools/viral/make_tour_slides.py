@@ -1,6 +1,6 @@
 """Carousel: clubs tour pros won with, or new clubs, on real brand press photos. One set = one folder with set.json and its photos.
 Usage: python3 tools/viral/make_tour_slides.py SET_DIR OUT_DIR   (then node tools/viral/shoot_slides.js OUT_DIR)
-Slides: cover, one per club, end, then one single-image card for X.
+Slides: cover, one per club, end, then one single-image card for X, then the last slide for TikTok.
 """
 import base64, io, json, pathlib, sys
 from PIL import Image, ImageOps
@@ -46,11 +46,13 @@ def build(d):
                '<p style="font:600 46px/1.3 A;color:#ffd84a;margin-top:34px">' + s.get("end_sub", "Check out our Top 20 golf deals, new every morning.") + '</p>'
                '<div style="display:inline-block;margin-top:38px;background:#fff;color:#0f3b2a;border-radius:20px;padding:22px 34px;font:900 60px A;white-space:nowrap">top20dailygolfdeals.com</div></div>'
                f'{foot("Link in Bio for All Today's Deals &nbsp; #ad", 0)}</div>')
+    # TikTok has no working link anywhere, profile included (DJ, 12/27/2026): its last slide says to type the address.
+    tiktok = out[-1].replace("Link in Bio for All Today's Deals", "Type it into your browser")
     rows = "".join(f'<div style="position:absolute;left:0;right:0;top:{250 + i * 194}px;height:186px;background:#16251e">{ph(i, 0, 0, 330, 186)}<div style="position:absolute;left:366px;top:36px"><div style="font:900 54px/1.05 A;white-space:nowrap">{i + 1}. {c.get("short", c["name"])}</div>'
                    f'<div style="font:600 38px/1.25 A;color:#ffd84a;margin-top:8px">{c["who"]}</div></div></div>' for i, c in enumerate(C))
     out.append(f'<div class="s" style="background:#0f3b2a"><div class="t" style="top:42px"><h2 style="font-size:84px">{"<br>".join(s["cover"])}</h2></div>{rows}'
                f'<div style="position:absolute;right:40px;top:60px" class="x">{LOGO.replace("<img", "<img width=120")}</div><div class="foot" style="bottom:36px;font-size:24px"><span><b style="font-size:34px;color:#fff">top20dailygolfdeals.com</b> &nbsp; {s.get("photo_credit") or "Photos: " + ", ".join(c["credit"] for c in C)}</span></div></div>')
-    return "".join(out)
+    return "".join(out + [tiktok])
 
 
 if __name__ == "__main__":
