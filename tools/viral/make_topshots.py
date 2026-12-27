@@ -131,7 +131,7 @@ def build(src, out, post_date, site="youtube"):
     mascot = f'data:image/png;base64,{kit.b64("tools/viral/mascot/santa-full.png" if rig.HAT == "santa" else "img/mascot-full.png")}'
     body = (f'<svg class="full" viewBox="0 0 1080 1920" width="1080" height="1920">{defs}<g id="T"><g id="zt">{BG}{flag(930, 1002, .24)}{trail("tt", 15)}{golfer("t", "driver", 380, 1700, .92)}{ball("bt", 26)}</g></g>{scenes}</svg>'
             f'<div id="bug"><img src="{kit.LOGO()}" class="lg"><img src="{mascot}" class="ms"></div><div id="chips">{chips}<b>top20dailygolfdeals.com</b></div>{heads}'
-            f'<div id="ti"><div class="t1 ink">{"<br>".join(e(x) for x in data["title"])}</div><div class="t2">{e(data["tag"])}</div><div class="t3 ink">Would you pick the same No. 1?</div></div>'
+            f'<div id="ti">{'<div class="t0 ink">top20dailygolfdeals.com</div>' if fast else ""}<div class="t1 ink">{"<br>".join(e(x) for x in data["title"])}</div><div class="t2">{e(data["tag"])}</div><div class="t3 ink">Would you pick the same No. 1?</div></div>'
             f'<div id="end"><img src="{kit.LOGO()}" class="el"><div class="e1">{e(ask)}</div><div class="e2">{e(ask2)}</div><div class="sub" id="sub">{follow}</div>'
             f'<div class="e4">top20daily<br>golfdeals.com</div><div class="e3">{html.escape(link)}</div><img src="{mascot}" id="em"></div>'
             '<div id="fl"></div>')
@@ -141,7 +141,7 @@ def build(src, out, post_date, site="youtube"):
 .h{position:absolute;left:40px;right:40px;top:312px;text-align:center;opacity:0}.no{font:900 128px/1 A;color:#ffd84a}.pl{font:900 86px/1.05 A;margin-top:4px}
 .wh,.ln{display:table;margin:14px auto 0;padding:9px 24px;border-radius:14px;font:700 40px/1.15 A;background:rgba(12,38,26,.82)}.ln{background:#fff;color:#121212;margin-top:10px}
 .res{position:absolute;left:20px;right:20px;top:760px;text-align:center;font:900 134px/1 A;color:#ffd84a;opacity:0}.ct{position:absolute;left:0;right:0;top:760px;text-align:center;font:900 134px/1 A;opacity:0}
-#ti{position:absolute;left:30px;right:30px;top:270px;text-align:center}.t1{font:900 150px/.98 A}.t2{display:table;margin:26px auto 0;background:#db5538;border-radius:18px;padding:12px 32px;font:800 56px A}.t3{font:900 58px A;color:#ffd84a;margin-top:26px}
+#ti{position:absolute;left:30px;right:30px;top:270px;text-align:center}.t1{font:900 150px/.98 A}.t0{position:absolute;left:0;right:0;top:-116px;font:900 66px/1 A;color:#ffd84a}.t2{display:table;margin:26px auto 0;background:#db5538;border-radius:18px;padding:12px 32px;font:800 56px A}.t3{font:900 58px A;color:#ffd84a;margin-top:26px}
 #end{position:absolute;inset:0;background:#0f3b2a;text-align:center;opacity:0}.el{width:260px;margin-top:150px}.e1{font:900 88px/1 A;margin-top:24px}.e2{font:700 52px A;color:#fff;margin-top:22px}
 .sub{display:table;margin:38px auto 0;background:#e02020;border-radius:60px;padding:24px 66px;font:900 66px A}.e3{font:800 52px A;margin-top:22px}.e4{font:900 124px/1 A;margin-top:44px;color:#ffd84a}#em{width:460px;margin-top:20px}
 .fn{margin-top:12px;font:600 28px A;color:rgba(255,255,255,.92);text-shadow:0 1px 5px rgba(0,0,0,.7)}#fl{position:absolute;inset:0;background:#fff;opacity:0}"""
