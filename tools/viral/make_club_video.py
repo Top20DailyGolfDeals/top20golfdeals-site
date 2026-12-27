@@ -30,8 +30,8 @@ CSS = f""".bk{{position:absolute;inset:0;width:1080px;height:1920px}}.sc{{positi
 .nt{{position:absolute;left:66px;top:1504px;font:600 36px/1.2 A;color:#d6dfda}}.cr{{position:absolute;right:24px;top:{300 + H - 46}px;font:600 26px A;color:#fff;text-shadow:0 0 8px #000}}
 .hk{{position:absolute;left:60px;top:960px;font:900 136px/1 A;letter-spacing:-5px;white-space:nowrap}}.hs{{position:absolute;left:66px;top:1400px;font:800 58px A;color:#ffd84a}}
 #pg{{position:absolute;left:60px;top:272px;width:960px;display:flex;gap:10px;z-index:5}}#pg i{{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.28);overflow:hidden}}#pg b{{display:block;height:100%;width:0;background:#ffd84a}}
-#en{{background:#0f3b2a}}.q{{position:absolute;left:62px;top:868px;font:900 70px/1 A;letter-spacing:-3px;white-space:nowrap}}.es{{position:absolute;left:64px;top:1228px;font:700 46px/1.25 A;color:#ffd84a}}
-.pill{{position:absolute;left:50px;top:966px;width:900px;text-align:center;background:#fff;color:#0f3b2a;border-radius:28px;padding:34px 0;font:900 73px/1 A;letter-spacing:-3px;white-space:nowrap;transform-origin:50% 50%}}.tap{{position:absolute;left:64px;top:1138px;font:800 52px A}}
+#en{{background:#0f3b2a}}.q{{position:absolute;left:62px;top:876px;font:900 64px/1 A;letter-spacing:-3px;white-space:nowrap}}.es{{position:absolute;left:64px;top:1228px;font:700 46px/1.25 A;color:#ffd84a}}
+.pill{{position:absolute;left:50px;top:966px;width:900px;text-align:center;background:#fff;color:#0f3b2a;border-radius:28px;padding:36px 0;font:900 66px/1 A;letter-spacing:-3px;white-space:nowrap;transform-origin:50% 50%}}.tap{{position:absolute;left:64px;top:1138px;font:800 52px A}}
 .ad{{position:absolute;left:64px;top:1372px;font:600 34px A;color:#c3cfc8}}.th{{position:absolute;overflow:hidden;background-size:cover}}"""
 
 JS = """const N=C.length,T=i=>HOOK+i*EACH,E=T(N),show=(e,on)=>e.style.opacity=on?1:0,q=(s,i)=>document.querySelector(s+i);
