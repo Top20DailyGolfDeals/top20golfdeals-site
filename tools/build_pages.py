@@ -42,6 +42,8 @@ CATS = {
 }
 GUIDE = 'guides/2027-golf-drivers-buy-now-or-wait'
 SALES = 'guides/after-christmas-golf-sales'
+JAN = 'guides/january-golf-sales'
+SALES_OVER = '2027-01-02'  # from this list date the after-Christmas guide points readers to the January one
 BUDGET = {'clubs': 200, 'apparel': 50, 'shoes': 70, 'accessories': 25, 'bags': 150, 'carts': 300}  # the "under $X" line on each category page
 
 CSS = """.partner{border:2px dashed var(--line);border-radius:12px;padding:12px 16px;margin:18px 0;background:var(--card)}.partner .tag{font-size:.85em;color:var(--mute);margin:0 0 4px}:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a12);--ink:light-dark(#13201a,#eef3ee);--mute:light-dark(#4d5e55,#a9bcb0);--deep:#1b3a27;--green:light-dark(#254d33,#ffd23f);--red:#c2412a;--card:light-dark(#f3f7f2,#132519);--line:light-dark(#dbe6dd,#22392b)}
@@ -105,7 +107,7 @@ def page(path, title, desc, body, ld, og_type='website'):
 </div></main>
 <footer><div class="w">
 <p><strong>Affiliate Disclosure:</strong> Top 20 Daily Golf Deals earns a commission when you buy through some links on this site, at no extra cost to you. Prices change quickly; confirm the price on the store's site before you buy.</p>
-<p>{links}<a href="/{GUIDE}/">2027 Driver Guide</a> · <a href="/{SALES}/">After-Christmas Golf Sales</a></p>
+<p>{links}<a href="/{GUIDE}/">2027 Driver Guide</a> · <a href="/{JAN}/">January Golf Sales</a> · <a href="/{SALES}/">After-Christmas Golf Sales</a></p>
 <p><a href="https://www.google.com/preferences/favorites?q=top20dailygolfdeals.com" rel="noopener" target="_blank">Make us a favorite on Google</a> to see our deals more often in your searches.</p>
 <p><a href="/disclosure.html">Affiliate Disclosure</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/contact.html">Contact</a></p>
 <p>Follow: <a href="https://www.instagram.com/top20golfdeals/" rel="me">Instagram</a> · <a href="https://www.facebook.com/1507805582419521" rel="me">Facebook</a> · <a href="https://www.tiktok.com/@top_20_daily_golf_deals" rel="me">TikTok</a> · <a href="https://www.youtube.com/channel/UCne0QcZ0YoYdf2-5wS_TyYQ" rel="me">YouTube</a> · <a href="https://x.com/Top20GolfDeals" rel="me">X</a></p>
@@ -262,21 +264,30 @@ def overall(data):
                 seen.add(d['url']); pool.append(dict(d, type=c['label']))
     return sorted(pool, key=lambda d: -(1 - d['now'] / d['was']))
 
+JOIN = '<p><a class="go" style="display:inline-block" href="/#join">Get the Best Golf Deals by Email</a> <span class="mute">Free. Unsubscribe any time.</span></p>'
+JOIN_AFTER = """<h3>Nothing Here in Your Size or Loft?</h3>
+<p>These lists change every morning. Leave your email and we'll send you the biggest markdowns, so you don't have to keep checking back.</p>
+""" + JOIN
+
+def store_sales(today):
+    """Store sales, each with the date it was last checked on the linked page. TGW and Carl's give no end date,
+    so their rows drop off on their own after 01/07/2027 unless re-checked. Remove a row once its sale ends."""
+    a = lambda u, s: f'<a href="{u}" rel="noopener" target="_blank">{s}</a>'
+    stores = [('TGW', '2027-01-07', '2026-12-26', '"End of Year Sale," up to 70% off. No end date given.', a('https://www.tgw.com/', 'TGW')),
+              ("Carl's Golfland", '2027-01-07', '2026-12-26', 'Clearance up to 70% off, with shoes up to 60% and bags up to 50%. It also lists a Ping G440 sale.', a('https://www.carlsgolfland.com/', 'store page')),
+              ('Golf Galaxy', '2027-01-04', '2026-12-25', 'Offers often last only one to three days, so check on the day. Recent ones ran up to 60% off.', a('https://shomp.com/golf-galaxy/sales-history', 'Shomp sale tracker'))]
+    rows = ''.join(f'<tr><td><strong>{n}</strong></td><td>{x} <span class="mute">Checked {mdy(c)}.</span></td><td>{s}</td></tr>' for n, end, c, x, s in stores if today <= end)
+    return f'''<h2>Store Sales to Watch</h2>
+<p class="mute">Offers can change at any time.</p>
+<div class="tbl"><table><tr><th>Store</th><th>What we know</th><th>Source</th></tr>{rows}</table></div>''' if rows else ''
+
 def sales_guide(data, log):
-    """Store sales below were checked 12/23/2026 on the linked pages. Remove a row once its sale ends."""
-    today = data['date']; day = mdy(today); CHECKED = '2026-12-23'
+    today = data['date']; day = mdy(today)
     a = lambda u, s: f'<a href="{u}" rel="noopener" target="_blank">{s}</a>'
     rb = a('https://site.rockbottomgolf.com/best-time-to-buy-golf-clubs/', "Rock Bottom Golf's discount calendar")
     ms = a('https://mygolfspy.com/how-to/how-to-buy-last-years-clubs-and-when-prices-drop/', 'MyGolfSpy')
     gm = a('https://www.golfmonthly.com/news/new-drivers-2027-what-we-know-and-who-is-using-them', 'Golf Monthly')
-    # TGW and Carl's give no end date, so their rows drop off on their own after 01/07/2027 unless re-checked.
-    stores = [('TGW', '2027-01-07', '"End of Year Sale," up to 70% off. No end date given.', a('https://www.tgw.com/', 'TGW')),
-              ("Carl's Golfland", '2027-01-07', 'Clearance up to 70% off, with shoes up to 60% and bags up to 50%. It also lists a Ping G440 sale and extended holiday returns.', a('https://www.carlsgolfland.com/', 'store page') + ' and ' + a('https://www.carlsgolfland.com/holiday-hub', 'holiday page')),
-              ('Golf Galaxy', '2027-01-04', 'Offers often last only one to three days, so check on the day. Recent ones ran up to 60% off.', a('https://shomp.com/golf-galaxy/sales-history', 'Shomp sale tracker'))]
-    srows = ''.join(f'<tr><td><strong>{n}</strong></td><td>{x}</td><td>{s}</td></tr>' for n, end, x, s in stores if today <= end)
-    stable = f'''<h2>Store Sales to Watch</h2>
-<p class="mute">Checked {mdy(CHECKED)}. Offers can change at any time.</p>
-<div class="tbl"><table><tr><th>Store</th><th>What we know</th><th>Source</th></tr>{srows}</table></div>''' if srows else ''
+    stable = store_sales(today)
     # At most four per category, so clothing's bigger percentages don't crowd out clubs, shoes and bags.
     top, count = [], {}
     for d in overall(data):
@@ -285,16 +296,18 @@ def sales_guide(data, log):
     top = top[:12]
     lst = '\n'.join(card(i, d, price_note(d, log, today)) for i, d in enumerate(top, 1))
     cats = ''.join(f'<li><a href="/{c["slug"]}/">{c["label"]}</a></li>' for c in CATS.values())
+    over = f'<p><strong>Christmas sales are winding down.</strong> See our <a href="/{JAN}/">January golf sales guide</a> for what is marked down now.</p>\n' if today >= SALES_OVER else ''
     body = f'''<p class="crumb"><a href="/">Home</a> › Guides</p>
 <h1>After-Christmas Golf Sales: What to Buy Now and What Can Wait</h1>
 <p class="mute">Deals updated <time datetime="{today}">{day}</time>.</p>
 <p class="lead"><strong>Short answer:</strong> late December and January are a good time for last year's clubs, because stores clear them out as new models arrive. Buy early if you need a common size, loft or flex. Wait if you want the newest gear.</p>
-<p><a class="go" style="display:inline-block" href="/#join">Get the Best Golf Deals by Email</a> <span class="mute">Free. Unsubscribe any time.</span></p>
+{over}{JOIN}
 <h2>The Biggest Golf Markdowns We Found ({day})</h2>
 <p>Ranked by percent off, with no more than four from any one category.</p>
 <ol class="list">
 {lst}
 </ol>
+{JOIN_AFTER}
 <p>See every list:</p><ul class="cats">{cats}</ul>
 {stable}
 <h2>Buy Now</h2>
@@ -316,6 +329,61 @@ def sales_guide(data, log):
         crumbs(('Home', ''), ('After-Christmas Golf Sales', SALES + '/'))]}
     page(SALES, ttl, desc, body, ld, 'article')
 
+def january_guide(data, log):
+    """Facts were checked 12/26/2026 (Golf Monthly's TaylorMade note 12/21) on the linked pages."""
+    CHECKED = '2026-12-26'
+    today = data['date']; day = mdy(today)
+    a = lambda u, s: f'<a href="{u}" rel="noopener" target="_blank">{s}</a>'
+    rb = a('https://site.rockbottomgolf.com/best-time-to-buy-golf-clubs/', 'Rock Bottom Golf')
+    ms = a('https://mygolfspy.com/how-to/how-to-buy-last-years-clubs-and-when-prices-drop/', 'MyGolfSpy')
+    gm = a('https://www.golfmonthly.com/news/new-drivers-2027-what-we-know-and-who-is-using-them', 'Golf Monthly')
+    ag = a('https://www.australiangolfdigest.com.au/taylormade-wont-introduce-a-new-driver-in-2027-moving-to-two-year-product-cycle/', 'Australian Golf Digest')
+    pg = a('https://www.pgashow.com/en-us/Media/Press-Releases/2027-pga-show-to-help-drive-golf-forward-with-new-event-enhancements-jan-26-29-in-orlando.html', 'PGA Show')
+    rows, picks = '', []
+    for k, c in CATS.items():
+        ds = sorted((d for d in data['lists'].get(k, []) if off(d) > 0), key=lambda d: -(1 - d['now'] / d['was']))
+        if not ds: continue
+        mid = sorted(off(d) for d in ds)[len(ds) // 2]
+        rows += f'<tr><td><a href="/{c["slug"]}/">{c["label"]}</a></td><td>{mid}%</td><td>{off(ds[0])}%</td></tr>'
+        picks += [dict(d, type=c['label']) for d in ds[:2]]
+    lst = '\n'.join(card(i, d, price_note(d, log, today)) for i, d in enumerate(picks, 1))
+    body = f'''<p class="crumb"><a href="/">Home</a> › Guides</p>
+<h1>January Golf Sales 2027: What's Marked Down and What to Skip</h1>
+<p class="mute">Deals updated <time datetime="{today}">{day}</time>. Buying advice checked {mdy(CHECKED)}.</p>
+<p class="lead"><strong>Short answer:</strong> January is one of the best months to buy last year's clubs, but the old rule that every driver drops in January no longer holds. Several big brands now replace their drivers every two years, so check the brand before you wait for a price cut.</p>
+{JOIN}
+<h2>How Big Are the Discounts Right Now?</h2>
+<p>From the markdowns on our lists for {day}. "Typical" is the middle discount on each list.</p>
+<div class="tbl"><table><tr><th>Gear</th><th>Typical</th><th>Biggest</th></tr>{rows}</table></div>
+<h2>The Two Best Markdowns in Each Category</h2>
+<ol class="list">
+{lst}
+</ol>
+{JOIN_AFTER}
+{store_sales(today)}
+<h2>Which Drivers Drop in January?</h2>
+<div class="tbl"><table class="stack">
+<tr><th>Brand</th><th>What is known</th><th>Our take</th></tr>
+<tr><td><strong>Callaway and Cobra</strong></td><td>Their best prices usually run from November through January, with deeper cuts by summer. ({ms}) Cobra's new SVT line is due in stores in January 2027. ({gm})</td><td>Good month to buy. Check the older models first.</td></tr>
+<tr><td><strong>Ping, Titleist and Srixon</strong></td><td>Prices tend to fall in the last six months or so before a replacement. ({ms}) Ping's G450 is approved for play but has no announced store date. ({gm})</td><td>Ping's G440 is the one to watch.</td></tr>
+<tr><td><strong>TaylorMade</strong></td><td>No new flagship driver is planned for 2027. ({ag})</td><td>Don't wait for a January launch to push prices down.</td></tr>
+</table></div>
+<p>Our <a href="/{GUIDE}/">2027 driver guide</a> covers each brand in more detail.</p>
+<h2>What to Buy in January</h2>
+<ul><li><strong>Last year's clubs.</strong> {rb} gives January and February its top rating for older models, but warns that the selection is thinner and your loft, shaft or flex may be gone.</li><li><strong>Fall and winter clothing.</strong> Stores clear it to make room for spring lines. ({rb})</li></ul>
+<h2>What to Skip</h2>
+<ul><li><strong>Wedges, if you only want a bargain.</strong> The older generation usually drops just $30 to $40. ({ms})</li><li><strong>Premium putters.</strong> Scotty Cameron prices rarely fall much. ({ms})</li><li><strong>Anything new you haven't seen reviewed.</strong> The {pg} runs January 26 to 29, 2027, so more new gear and reviews should follow.</li></ul>
+<h2>Three Checks Before You Buy</h2>
+<ul><li>Confirm the loft, flex and hand. Clearance stock is often down to a few.</li><li>Compare the same item at a second store.</li><li>Read the return policy. Some clearance items are final sale.</li></ul>'''
+    ttl = 'January Golf Sales 2027: Best Deals Today'
+    desc = f'The best January golf sales, checked {day}: the biggest markdowns on clubs, shoes, clothing, bags and carts, which drivers drop in January, and what to skip.'
+    org = {'@type': 'Organization', 'name': 'Top 20 Daily Golf Deals', 'url': SITE + '/'}
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Article', 'headline': "January Golf Sales 2027: What's Marked Down and What to Skip", 'description': desc, 'datePublished': '2026-12-27', 'dateModified': max(today, '2026-12-27'),
+         'image': SITE + '/img/share.jpg', 'author': org, 'publisher': org, 'mainEntityOfPage': f'{SITE}/{JAN}/'},
+        crumbs(('Home', ''), ('January Golf Sales', JAN + '/'))]}
+    page(JAN, ttl, desc, body, ld, 'article')
+
 def home(data):
     f = ROOT / 'index.html'; t = f.read_text(); today = data['date']
     # Homepage's main list = Top 20 overall (same rule as index.html's script)
@@ -323,7 +391,7 @@ def home(data):
     items = ''.join(card(i, d, '', 'div') for i, d in enumerate(pool[:20], 1))
     t, n = re.subn(r'(<ol class="list" id="list">).*?(</ol>)', lambda m: m[1] + items + m[2], t, count=1, flags=re.S)
     assert n == 1, 'index.html: list container not found'
-    links = ''.join(f'<li><a href="/{c["slug"]}/">{c["short"]} Deals</a></li>' for c in CATS.values()) + f'<li><a href="/{GUIDE}/">2027 Drivers: Buy Now or Wait?</a></li><li><a href="/{SALES}/">After-Christmas Golf Sales</a></li>'
+    links = ''.join(f'<li><a href="/{c["slug"]}/">{c["short"]} Deals</a></li>' for c in CATS.values()) + f'<li><a href="/{GUIDE}/">2027 Drivers: Buy Now or Wait?</a></li><li><a href="/{JAN}/">January Golf Sales</a></li><li><a href="/{SALES}/">After-Christmas Golf Sales</a></li>'
     block = f'<!--PAGES--><nav aria-label="All deal pages" style="background:none;color:inherit;padding:0"><h3 style="margin:28px 0 0;font-size:20px">Browse Every List</h3><ul class="stores">{links}</ul></nav><!--/PAGES-->'
     if '<!--PAGES-->' in t: t = re.sub(r'<!--PAGES-->.*?<!--/PAGES-->', lambda m: block, t, flags=re.S)
     else:
@@ -336,7 +404,7 @@ def home(data):
 
 def sitemap(data):
     today = data['date']
-    fresh = [''] + [c['slug'] + '/' for c in CATS.values()] + [GUIDE + '/', SALES + '/']
+    fresh = [''] + [c['slug'] + '/' for c in CATS.values()] + [GUIDE + '/', JAN + '/', SALES + '/']
     rows = [f'  <url><loc>{SITE}/{p}</loc><lastmod>{today}</lastmod></url>' for p in fresh]
     rows += [f'  <url><loc>{SITE}/{p}</loc></url>' for p in ('widget.html', 'disclosure.html', 'privacy.html', 'contact.html')]
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n')
@@ -356,7 +424,7 @@ def main():
     data = json.loads((ROOT / 'deals.json').read_text())
     log = update_log(data)
     for k in CATS: category(k, data, log)
-    guide(data, log); sales_guide(data, log); home(data); sitemap(data); feed(data)
-    print('Built', len(CATS), 'category pages, 2 guides, home list, sitemap, feed for', data['date'])
+    guide(data, log); sales_guide(data, log); january_guide(data, log); home(data); sitemap(data); feed(data)
+    print('Built', len(CATS), 'category pages, 3 guides, home list, sitemap, feed for', data['date'])
 
 if __name__ == '__main__': main()
