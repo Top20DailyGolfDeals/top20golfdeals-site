@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Animated vertical version of the daily carousel (1080x1920, 30 fps): a sample for DJ, not in the morning job yet.
+"""Animated vertical version of the daily carousel (1080x1920, 30 fps). DJ approved it 12/28/2026; the morning job posts it.
 
 Each of the 7 carousel slides (cover + six lists, made by make_slides.py) slides in over the day's golf scene.
 The website address stays on screen the whole time, and the last card shows it big, so viewers
 of Reels, TikTok and Shorts can find the site. Music comes from make_short.music (original).
 
-Usage: python3 tools/make_reel.py deals.json social/YYYY-MM-DD [preview_times|-] [instagram|tiktok|youtube|facebook]
+Usage: python3 tools/make_reel.py deals.json social/YYYY-MM-DD [preview_times|-] [instagram,tiktok,facebook,youtube]
 Writes social/YYYY-MM-DD/reel-<platform>.mp4 (the last screen says how to reach the link on that platform).
 """
 import html, json, math, pathlib, subprocess, sys
@@ -65,12 +65,26 @@ def paste(base, img, x, y):
         base[y0:y1, x0:x1] = img[y0 - y:y1 - y, x0 - x:x1 - x]
 
 
+def write_captions(out):
+    """reel-caption-<platform>.txt from make_slides' captions: 'watch' instead of 'swipe', and Facebook Reels
+    get the tracked link in the caption itself (Buffer can't add a first comment to a Reel)."""
+    out = pathlib.Path(out)
+    fix = lambda t: t.replace("(swipe for the top 5)", "(watch for the top 5)")
+    (out / "reel-caption-instagram.txt").write_text(fix((out / "caption.txt").read_text()))
+    (out / "reel-caption-tiktok.txt").write_text(fix((out / "caption-tiktok.txt").read_text()))
+    fb = fix((out / "caption-fb.txt").read_text())
+    url = "https://top20dailygolfdeals.com/?utm_source=facebook&utm_medium=daily&utm_campaign=reel-daily"
+    fb = "\n".join(f"Today's Top 20 golf deals: {url}" if l.startswith("Today's Top 20 golf deals:") else l for l in fb.split("\n"))
+    (out / "reel-caption-facebook.txt").write_text(fb)
+
+
 def render(deals_path, out_dir, preview_times=None, platform="instagram"):
     out = pathlib.Path(out_dir)
     data = json.loads(pathlib.Path(deals_path).read_text())
     tmp = out / "_reel"; tmp.mkdir(exist_ok=True)
     L = text_layers(data, tmp, platform)
-    slides = [cv2.resize(cv2.imread(str(out / f"{s}.png")), (SW, SH), interpolation=cv2.INTER_AREA) for s in SLIDES]
+    names = [("01-cover-video" if s == "01-cover" and (out / "01-cover-video.png").exists() else s) for s in SLIDES]
+    slides = [cv2.resize(cv2.imread(str(out / f"{s}.png")), (SW, SH), interpolation=cv2.INTER_AREA) for s in names]
     starts = [0.0] + [COVER + i * EACH for i in range(len(SLIDES) - 1)]
     outro_at = COVER + (len(SLIDES) - 1) * EACH
     dur = outro_at + OUTRO
@@ -140,5 +154,8 @@ def render(deals_path, out_dir, preview_times=None, platform="instagram"):
 
 if __name__ == "__main__":
     prev = [float(x) for x in sys.argv[3].split(",")] if len(sys.argv) > 3 and sys.argv[3] != "-" else None
-    plat = sys.argv[4] if len(sys.argv) > 4 else "instagram"
-    print("\n".join(render(sys.argv[1], sys.argv[2], prev, plat)))
+    plats = sys.argv[4].split(",") if len(sys.argv) > 4 else ["instagram"]
+    if not prev:
+        write_captions(sys.argv[2])
+    for plat in plats:
+        print("\n".join(render(sys.argv[1], sys.argv[2], prev, plat)))

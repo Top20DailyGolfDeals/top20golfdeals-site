@@ -126,6 +126,10 @@ def render(deals_path, out_dir):
             pg.set_content(page(body, logo, bg, theme))
             pg.wait_for_timeout(150)
             pg.screenshot(path=str(out / name))
+        # cover for the animated video (tools/make_reel.py): no "Swipe through" in a video
+        pg.set_content(page(slides[0][1].replace("The top 5 from each of our six lists. Swipe through.", "The top 5 from each of our six lists, one by one."), logo, bg, theme))
+        pg.wait_for_timeout(150)
+        pg.screenshot(path=str(out / "01-cover-video.png"))
         b.close()
     # SEO checklist (/mnt/project-files/growth/post-seo-checklist.md, DJ 12/22/2026): lead with the
     # search phrase, name real products, platform hashtag limits, specific alt text, no engagement bait.
