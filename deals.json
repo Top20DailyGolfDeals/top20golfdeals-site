@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-27",
- "date": "2026-12-27",
+ "updated": "2026-12-28",
+ "date": "2026-12-28",
  "lists": {
   "clubs": [
    {
@@ -32,15 +32,6 @@
    },
    {
     "store": "Golf Discount",
-    "name": "XXIO 12 Fairway Wood",
-    "type": "Fairway wood",
-    "now": 139.99,
-    "was": 399.99,
-    "url": "https://www.golfdiscount.com/products/xxio-12-fairway-wood",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Golf Discount",
     "name": "XXIO 12 Irons",
     "type": "Irons",
     "now": 399.99,
@@ -49,17 +40,26 @@
     "first_seen": "2026-12-27"
    },
    {
-    "store": "Golfio",
-    "name": "YONEX EZONE GT Hybrid - 18 Men",
-    "type": "Hybrid",
-    "now": 99.77,
-    "was": 269.99,
-    "url": "https://www.golfio.com/products/yonex-ezone-gt-hybrid-18-men",
-    "first_seen": "2026-12-27"
+    "store": "Puetz Golf",
+    "name": "Callaway G2 Rogue ST Max Fairway Wood",
+    "type": "Fairway wood",
+    "now": 129.99,
+    "was": 349.99,
+    "url": "https://www.puetzgolf.com/rogue-st-max-g2-fairway-rogue-st-max-g2-fairway",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Puetz Golf",
+    "name": "XXIO X Blade Putter",
+    "type": "Putter",
+    "now": 149.99,
+    "was": 399.99,
+    "url": "https://www.puetzgolf.com/xxio-x-blade-putter",
+    "first_seen": "2026-12-28"
    },
    {
     "store": "Golfio",
-    "name": "Callaway Great Big Bertha 23 Hybrid - 22 Women",
+    "name": "Callaway Great Big Bertha 23 Hybrid (Women's, 2022)",
     "type": "Hybrid",
     "now": 189.77,
     "was": 449.99,
@@ -67,13 +67,49 @@
     "first_seen": "2026-12-27"
    },
    {
+    "store": "Puetz Golf",
+    "name": "XXIO 12 Driver",
+    "type": "Driver",
+    "now": 299.99,
+    "was": 699.99,
+    "url": "https://www.puetzgolf.com/xxio-12-driver-99012",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Puetz Golf",
+    "name": "XXIO 12 Ladies Hybrid",
+    "type": "Hybrid",
+    "now": 129.99,
+    "was": 299.99,
+    "url": "https://www.puetzgolf.com/xxio-12-hybrid-wmns-xxio-12-hybrid-wmns",
+    "first_seen": "2026-12-28"
+   },
+   {
     "store": "Golfio",
-    "name": "TaylorMade Stealth Plus+ Fairway Wood - 22 Men",
+    "name": "TaylorMade Stealth Plus+ Fairway Wood (Men's, 2022)",
     "type": "Fairway wood",
     "now": 189.77,
     "was": 429.99,
     "url": "https://www.golfio.com/products/taylormade-stealth-plus-fairway-wood-22-men",
     "first_seen": "2026-12-27"
+   },
+   {
+    "store": "Golf Discount",
+    "name": "Cleveland Launcher XL2 Driver",
+    "type": "Driver",
+    "now": 199.95,
+    "was": 449.99,
+    "url": "https://www.golfdiscount.com/products/cleveland-launcher-xl2-driver-2024",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Golf Discount",
+    "name": "Cleveland Launcher XL2 Draw Driver",
+    "type": "Driver",
+    "now": 199.95,
+    "was": 449.99,
+    "url": "https://www.golfdiscount.com/products/cleveland-launcher-xl2-draw-driver-2024",
+    "first_seen": "2026-12-28"
    },
    {
     "store": "Fairway Jockey",
@@ -94,26 +130,8 @@
     "first_seen": "2026-12-27"
    },
    {
-    "store": "PGA TOUR Superstore",
-    "name": "Callaway ELYTE Max Fast women's Hybrid",
-    "type": "Hybrid",
-    "now": 149.98,
-    "was": 319.99,
-    "url": "https://www.pgatoursuperstore.com/elyte-max-fast-womens-hybrid/2000000050408.html",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "PGA TOUR Superstore",
-    "name": "Callaway ELYTE Women's Hybrid",
-    "type": "Hybrid",
-    "now": 149.98,
-    "was": 319.99,
-    "url": "https://www.pgatoursuperstore.com/elyte-womens-hybrid/2000000050405.html",
-    "first_seen": "2026-12-27"
-   },
-   {
     "store": "Golfio",
-    "name": "YONEX EZONE GT 2 Hybrid - 20 Men",
+    "name": "YONEX EZONE GT 2 Hybrid (Men's, 2020)",
     "type": "Hybrid",
     "now": 129.77,
     "was": 269.99,
@@ -122,7 +140,7 @@
    },
    {
     "store": "Golfio",
-    "name": "YONEX EZONE GT 2 Fairway Wood - 20 Men",
+    "name": "YONEX EZONE GT 2 Fairway Wood (Men's, 2020)",
     "type": "Fairway wood",
     "now": 149.77,
     "was": 309.99,
@@ -148,43 +166,79 @@
     "first_seen": "2026-12-27"
    },
    {
-    "store": "Golf Discount",
-    "name": "Cleveland HiBore XL Lite Driver",
-    "type": "Driver",
-    "now": 199.95,
-    "was": 399.99,
-    "url": "https://www.golfdiscount.com/products/cleveland-hibore-xl-lite-driver-2024",
-    "first_seen": "2026-12-27"
+    "store": "Golfio",
+    "name": "Callaway Paradym X Hybrid (Men's, 2023)",
+    "type": "Hybrid",
+    "now": 149.77,
+    "was": 299.99,
+    "url": "https://www.golfio.com/products/callaway-paradym-x-hybrid-23-men",
+    "first_seen": "2026-12-28"
    },
    {
-    "store": "PGA TOUR Superstore",
-    "name": "Callaway ELYTE Triple Diamond Fairway Wood",
-    "type": "Fairway wood",
-    "now": 199.98,
-    "was": 399.99,
-    "url": "https://www.pgatoursuperstore.com/elyte-triple-diamond-fairway-wood/2000000050400.html",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Golf Discount",
-    "name": "Cobra LTDx Combo Irons",
-    "type": "Irons",
-    "now": 549.99,
-    "was": 1099.99,
-    "url": "https://www.golfdiscount.com/products/cobra-ltdx-combo-irons",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Fairway Jockey",
-    "name": "Odyssey Ai-ONE Square 2 Square Max 1 Custom Putter",
+    "store": "Worldwide Golf Shops",
+    "name": "TaylorMade TP Reserve TR-B29 Putter",
     "type": "Putter",
     "now": 199.99,
     "was": 399.99,
-    "url": "https://fairwayjockey.com/products/odyssey-ai-one-square-2-square-max-1-custom-putter",
-    "first_seen": "2026-12-27"
+    "url": "https://www.worldwidegolfshops.com/taylormade-tp-reserve-tr-b29-putter-320003680/p",
+    "first_seen": "2026-12-28"
    }
   ],
   "apparel": [
+   {
+    "store": "Golfopia",
+    "name": "Lero Golf Major Moment Dress",
+    "type": "Layer",
+    "now": 10.0,
+    "was": 119.0,
+    "url": "https://golfopia.com/products/lero-golf-major-moment-dress",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Golfopia",
+    "name": "Tail Activewear Mulligan 21\" Shorts (Chalk)",
+    "type": "Shorts",
+    "now": 10.0,
+    "was": 98.0,
+    "url": "https://golfopia.com/products/tail-activewear-mulligan-21-shorts-2",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Golfopia",
+    "name": "Lero Golf Tournament Fit Quarter Zip",
+    "type": "Layer",
+    "now": 10.0,
+    "was": 98.0,
+    "url": "https://golfopia.com/products/lero-golf-tournament-fit-quarter-zip",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Golfopia",
+    "name": "Lero Golf Bogey Breaker Polo",
+    "type": "Polo",
+    "now": 10.0,
+    "was": 89.0,
+    "url": "https://golfopia.com/products/lero-golf-bogey-breaker-polo",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Golfopia",
+    "name": "Lero Golf Chip Shot Skort",
+    "type": "Shorts",
+    "now": 10.0,
+    "was": 89.0,
+    "url": "https://golfopia.com/products/lero-golf-chip-shot-skort",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Golfopia",
+    "name": "Lero Golf Eagle Eye Polo",
+    "type": "Polo",
+    "now": 10.0,
+    "was": 89.0,
+    "url": "https://golfopia.com/products/lero-golf-eagle-eye-top",
+    "first_seen": "2026-12-28"
+   },
    {
     "store": "Ozark Golf",
     "name": "The Weather Company TWC Men's Poly-Flex Full Zip Jacket",
@@ -250,6 +304,24 @@
    },
    {
     "store": "Saint Bernard",
+    "name": "Southern Tide Men's The Seaport Kinston Stripe Polo",
+    "type": "Polo",
+    "now": 23.9,
+    "was": 98.0,
+    "url": "https://www.saintbernard.com/products/southern-tide-mens-the-seaport-kinston-stripe-polo",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Saint Bernard",
+    "name": "Southern Tide Men's Island Fronds Jacquard Polo",
+    "type": "Polo",
+    "now": 28.9,
+    "was": 118.0,
+    "url": "https://www.saintbernard.com/products/southern-tide-mens-island-fronds-jacquard-polo",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Saint Bernard",
     "name": "Johnnie-O Men's Thatcher Polo",
     "type": "Polo",
     "now": 33.9,
@@ -259,52 +331,16 @@
    },
    {
     "store": "Saint Bernard",
-    "name": "Criquet Men's Brrr° Long Sleeve Range Polo",
+    "name": "KJUS Men's Lance Printed Polo",
     "type": "Polo",
     "now": 31.9,
-    "was": 128.0,
-    "url": "https://www.saintbernard.com/products/criquet-mens-brrr-long-sleeve-range-polo-2",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Saint Bernard",
-    "name": "Greyson Men's Coral Dreams Polo",
-    "type": "Polo",
-    "now": 29.9,
-    "was": 120.0,
-    "url": "https://www.saintbernard.com/products/greyson-mens-coral-dreams-polo-1",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Saint Bernard",
-    "name": "Criquet Men's Oxford Piqué Players Polo",
-    "type": "Polo",
-    "now": 25.9,
-    "was": 104.0,
-    "url": "https://www.saintbernard.com/products/criquet-mens-oxford-pique-players-polo",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Saint Bernard",
-    "name": "Criquet Men's Terrycloth Players Polo",
-    "type": "Polo",
-    "now": 25.9,
-    "was": 104.0,
-    "url": "https://www.saintbernard.com/products/criquet-mens-terrycloth-players-polo-1",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Golf Discount",
-    "name": "Adidas Go To Printed Polo",
-    "type": "Polo",
-    "now": 19.99,
-    "was": 79.99,
-    "url": "https://www.golfdiscount.com/products/adidas-2023-go-to-printed-polo",
-    "first_seen": "2026-12-27"
+    "was": 129.0,
+    "url": "https://www.saintbernard.com/products/kjus-mens-lance-printed-polo-2",
+    "first_seen": "2026-12-28"
    },
    {
     "store": "For the Love of Golf",
-    "name": "Kinona- Sleeveless \"Roll to the Hole\" Kelly Green Top",
+    "name": "Kinona Sleeveless \"Roll to the Hole\" Kelly Green Top",
     "type": "Polo",
     "now": 29.0,
     "was": 110.0,
@@ -328,42 +364,6 @@
     "was": 74.99,
     "url": "https://www.golfdiscount.com/products/adidas-ss24-go-to-minicrest-print-polo",
     "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Golf4Her",
-    "name": "Daily Sports Khaki Stream Line Bomber Jacket",
-    "type": "Outerwear",
-    "now": 49.99,
-    "was": 180.0,
-    "url": "https://golf4her.com/products/daily-sports-khaki-stream-line-bomber-jacket",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Greg Norman Collection",
-    "name": "Isabella Hoodie",
-    "type": "Layer",
-    "now": 22.99,
-    "was": 79.0,
-    "url": "https://gregnormancollection.com/products/isabella-hoodie",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Q. Contrary",
-    "name": "Alpha Wolf Tomahawk Crewneck Sweater - Jesper",
-    "type": "Layer",
-    "now": 135.0,
-    "was": 450.0,
-    "url": "https://qcontraryshop.com/products/alpha-wolf-tomahawk-crewneck-sweater-jesper-greyson-clothiers",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Golftini",
-    "name": "Black Sleeveless Zip Contrast Polo",
-    "type": "Polo",
-    "now": 30.0,
-    "was": 98.0,
-    "url": "https://www.golftiniwear.com/products/sleeveless-zip-contrast-polo",
-    "first_seen": "2026-12-27"
    }
   ],
   "shoes": [
@@ -377,17 +377,89 @@
     "first_seen": "2026-12-27"
    },
    {
+    "store": "Puetz Golf",
+    "name": "Skechers Women's GO GOLF Pro GF Golf Shoes (Black/Multi)",
+    "type": "Golf shoe",
+    "now": 29.99,
+    "was": 129.99,
+    "url": "https://www.puetzgolf.com/w-go-golf-gf-blackmulti-w-go-golf-gf-black-multi",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Duca del Cosma USA",
+    "name": "Duca del Cosma Delago Golf Shoe (Brown)",
+    "type": "Spikeless",
+    "now": 70.0,
+    "was": 259.0,
+    "url": "https://ducadelcosma.us/products/delago-brown-mens-golf-shoes",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Puetz Golf",
+    "name": "Skechers Arch Fit GO GOLF Max 2 Splash Ladies Golf Shoes (Gray/Purple)",
+    "type": "Golf shoe",
+    "now": 29.99,
+    "was": 109.99,
+    "url": "https://www.puetzgolf.com/w-go-golf-max-2-splash-grey-w-go-golf-max-2-splash-grey",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Duca del Cosma USA",
+    "name": "Duca del Cosma Belladonna Golf Shoe (Navy)",
+    "type": "Spikeless",
+    "now": 55.0,
+    "was": 199.0,
+    "url": "https://ducadelcosma.us/products/belladonna-navy",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Duca del Cosma USA",
+    "name": "Duca del Cosma Giordana Golf Shoe (White/Orchid/Lilac)",
+    "type": "Spikeless",
+    "now": 55.0,
+    "was": 199.0,
+    "url": "https://ducadelcosma.us/products/giordana-white-orchid-lilac",
+    "first_seen": "2026-12-28"
+   },
+   {
     "store": "Golf Discount",
     "name": "Puma PhantomCat Nitro Golf Shoes White/Black/Fluro Green",
-    "type": "Golf shoe",
+    "type": "Spiked",
     "now": 49.95,
     "was": 179.99,
     "url": "https://www.golfdiscount.com/products/puma-phantomcat-nitro-golf-shoes-whiteblackfluro-green-37893901",
     "first_seen": "2026-12-27"
    },
    {
+    "store": "Duca del Cosma USA",
+    "name": "Duca del Cosma Stanford Golf Shoe (Black)",
+    "type": "Spikeless",
+    "now": 70.0,
+    "was": 249.0,
+    "url": "https://ducadelcosma.us/products/stanford-black-mens-golf-shoes",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Duca del Cosma USA",
+    "name": "Duca del Cosma Dandy Golf Shoe (White)",
+    "type": "Spikeless",
+    "now": 70.0,
+    "was": 249.0,
+    "url": "https://ducadelcosma.us/products/dandy-white-mens-golf-shoes",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Duca del Cosma USA",
+    "name": "Duca del Cosma Davanti Golf Shoe (Green/Grey)",
+    "type": "Golf shoe",
+    "now": 70.0,
+    "was": 249.0,
+    "url": "https://ducadelcosma.us/products/davanti-green-grey",
+    "first_seen": "2026-12-28"
+   },
+   {
     "store": "Golf HQ",
-    "name": "FootJoy Women's Stratos Golf Shoes - Previous Season Style",
+    "name": "FootJoy Women's Stratos Golf Shoes (Previous Season Style)",
     "type": "Spikeless",
     "now": 59.95,
     "was": 199.95,
@@ -395,13 +467,13 @@
     "first_seen": "2026-12-26"
    },
    {
-    "store": "Golf Discount",
-    "name": "Puma Women's Laguna Fusion Slip-On Golf Shoes High Rise",
+    "store": "Puetz Golf",
+    "name": "FootJoy Women's Flex Golf Shoes (95766 Grey/White)",
     "type": "Golf shoe",
     "now": 29.99,
     "was": 99.99,
-    "url": "https://www.golfdiscount.com/products/puma-womens-laguna-fusion-slipon-golf-shoes-high-rise",
-    "first_seen": "2026-12-27"
+    "url": "https://www.puetzgolf.com/w-fj-flex-greywhite-95766-w-fj-flex-grey-white-95766",
+    "first_seen": "2026-12-28"
    },
    {
     "store": "Worldwide Golf Shops",
@@ -424,7 +496,7 @@
    {
     "store": "Golf Discount",
     "name": "FootJoy Women's Premiere Series Golf Shoes White/Leopard",
-    "type": "Golf shoe",
+    "type": "Spiked",
     "now": 59.95,
     "was": 189.99,
     "url": "https://www.golfdiscount.com/products/footjoy-womens-premiere-series-golf-shoes-whiteleopard-99041",
@@ -458,18 +530,9 @@
     "first_seen": "2026-12-27"
    },
    {
-    "store": "PGA TOUR Superstore",
-    "name": "adidas Gazelle Men's Spikeless Golf Shoes",
-    "type": "Spikeless",
-    "now": 39.96,
-    "was": 119.99,
-    "url": "https://www.pgatoursuperstore.com/gazelle-mens-spikeless-golf-shoes/2000000045014.html",
-    "first_seen": "2026-12-27"
-   },
-   {
     "store": "Golf Discount",
     "name": "Puma Women's Laguna Fusion Knit Golf Shoes Black/Quiet Shade",
-    "type": "Golf shoe",
+    "type": "Spikeless",
     "now": 29.99,
     "was": 89.99,
     "url": "https://www.golfdiscount.com/products/puma-womens-laguna-fusion-knit-golf-shoes-blackquiet-shade-37608202",
@@ -483,72 +546,18 @@
     "was": 169.99,
     "url": "https://golfhq.com/products/puma-ignite-articulate-golf-shoes",
     "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Golf Discount",
-    "name": "FootJoy Women's HyperFlex Golf Shoes Grey/Pink",
-    "type": "Golf shoe",
-    "now": 59.95,
-    "was": 169.99,
-    "url": "https://www.golfdiscount.com/products/footjoy-womens-hyperflex-golf-shoes-greypink-98168",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "TRUE linkswear",
-    "name": "TRUE Women's FS-Tour",
-    "type": "Golf shoe",
-    "now": 79.0,
-    "was": 219.0,
-    "url": "https://truelinkswear.com/products/true-womens-fs-tour",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "PGA TOUR Superstore",
-    "name": "New Balance 480 SL - Champions Collection - Men's Spikeless Golf Shoes",
-    "type": "Spikeless",
-    "now": 39.96,
-    "was": 109.99,
-    "url": "https://www.pgatoursuperstore.com/480-sl---champions-collection---mens-spikeless-golf-shoes/2000000056442.html",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Golf Discount",
-    "name": "FootJoy Women's ProLite Golf Shoes Grey/Lilac",
-    "type": "Golf shoe",
-    "now": 39.95,
-    "was": 109.99,
-    "url": "https://www.golfdiscount.com/products/footjoy-womens-prolite-golf-shoes-greylilac-98204",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Golf Country Online",
-    "name": "PUMA Men's Ignite Articulate Disc Golf Shoe - Quiet Shade - Golf/Black - 9.5M",
-    "type": "Golf shoe",
-    "now": 69.99,
-    "was": 179.99,
-    "url": "https://www.golfcountryonline.com/products/puma-mens-ignite-articulate-disc-golf-shoe-quiet-shade-golf-black",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Golfio",
-    "name": "FootJoy Premiere Series - Bel Air BOA Golf Shoes Previous Season Style White - 24 Women",
-    "type": "Golf shoe",
-    "now": 89.77,
-    "was": 229.99,
-    "url": "https://www.golfio.com/products/footjoy-premiere-series-bel-air-boa-golf-shoes-previous-season-style-white-24-women",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Austad's Golf",
-    "name": "FootJoy Women's Flex Heathered Golf Shoe - 95716",
-    "type": "Golf shoe",
-    "now": 39.99,
-    "was": 99.99,
-    "url": "https://austads.com/products/footjoy-women-s-flex-heathered-golf-shoe-95716",
-    "first_seen": "2026-12-27"
    }
   ],
   "accessories": [
+   {
+    "store": "Motocaddy USA",
+    "name": "Motocaddy PRO 5000 Laser Rangefinder",
+    "type": "Rangefinder",
+    "now": 99.0,
+    "was": 249.0,
+    "url": "https://www.motocaddy.us/pro-5000-laser-rangefinder",
+    "first_seen": "2026-12-28"
+   },
    {
     "store": "SkyTrak",
     "name": "SkyTrak Multi Surface Golf Practice Mat",
@@ -577,6 +586,15 @@
     "first_seen": "2026-12-27"
    },
    {
+    "store": "Cart Tek",
+    "name": "Kaemeasu KM-e600H Range Finder",
+    "type": "Rangefinder",
+    "now": 125.0,
+    "was": 289.0,
+    "url": "https://www.carttek.com/products/range-finder",
+    "first_seen": "2026-12-28"
+   },
+   {
     "store": "Worldwide Golf Shops",
     "name": "Srixon Tech Cabretta Golf Glove",
     "type": "Glove",
@@ -595,15 +613,6 @@
     "first_seen": "2026-12-27"
    },
    {
-    "store": "Golfio",
-    "name": "Voice Caddie CL2 Special Edition Laser Rangefinder with Slope",
-    "type": "Rangefinder",
-    "now": 199.77,
-    "was": 399.99,
-    "url": "https://www.golfio.com/products/voice-caddie-cl2-special-edition-laser-rangefinder",
-    "first_seen": "2026-12-27"
-   },
-   {
     "store": "Golf Discount",
     "name": "MGI Sureshot Pinloc 6000iPSM Golf Laser Rangefinder",
     "type": "Rangefinder",
@@ -613,13 +622,31 @@
     "first_seen": "2026-12-27"
    },
    {
+    "store": "Pins & Aces",
+    "name": "Pins & Aces Coca-Cola Bottle (Ball Marker)",
+    "type": "Ball marker",
+    "now": 7.48,
+    "was": 14.95,
+    "url": "https://pinsandaces.com/products/coca-cola-bottle-ball-marker",
+    "first_seen": "2026-12-28"
+   },
+   {
     "store": "PAYNTR Golf",
-    "name": "X Glove 001 Regular - RH",
+    "name": "PAYNTR X Glove 001 (RH)",
     "type": "Glove",
     "now": 14.5,
     "was": 29.0,
     "url": "https://payntrgolf.com/products/x-glove-001-regular-rh",
     "first_seen": "2026-12-27"
+   },
+   {
+    "store": "Puetz Golf",
+    "name": "Blue Tees Playmaker+ GPS Watch",
+    "type": "GPS",
+    "now": 99.99,
+    "was": 199.99,
+    "url": "https://www.puetzgolf.com/playmakerplus-watch-playmakerplus-watch",
+    "first_seen": "2026-12-28"
    },
    {
     "store": "Golf Discount",
@@ -631,6 +658,15 @@
     "first_seen": "2026-12-27"
    },
    {
+    "store": "Pins & Aces",
+    "name": "Pins & Aces Coca-Cola Bear (Ball Marker)",
+    "type": "Ball marker",
+    "now": 7.48,
+    "was": 14.95,
+    "url": "https://pinsandaces.com/products/coca-cola-bear-ball-marker",
+    "first_seen": "2026-12-28"
+   },
+   {
     "store": "Golfio",
     "name": "Voice Caddie SL2 Active Hybrid Laser Rangefinder",
     "type": "Rangefinder",
@@ -640,13 +676,13 @@
     "first_seen": "2026-12-27"
    },
    {
-    "store": "Cart Tek",
-    "name": "Umbrella Holder",
-    "type": "Umbrella",
-    "now": 15.0,
-    "was": 29.0,
-    "url": "https://www.carttek.com/products/grx-umbrella-holder",
-    "first_seen": "2026-12-27"
+    "store": "Pins & Aces",
+    "name": "Pins & Aces Alignment Sticks (Set of 2) (Black)",
+    "type": "Practice gear",
+    "now": 29.95,
+    "was": 59.95,
+    "url": "https://pinsandaces.com/products/pins-alignment-sticks-black",
+    "first_seen": "2026-12-28"
    },
    {
     "store": "Golf Discount",
@@ -658,18 +694,18 @@
     "first_seen": "2026-12-27"
    },
    {
-    "store": "Golf4Her",
-    "name": "Just4Golf Waffle Towels",
-    "type": "Towel",
-    "now": 15.5,
-    "was": 29.0,
-    "url": "https://golf4her.com/products/just4golf-waffle-towel-navy-red",
-    "first_seen": "2026-12-27"
+    "store": "Golfopia",
+    "name": "Cobra Women's Pur Tour Golf Glove (Left Hand)",
+    "type": "Glove",
+    "now": 16.99,
+    "was": 32.0,
+    "url": "https://golfopia.com/products/cobra-womens-pur-tour-golf-glove-left-hand",
+    "first_seen": "2026-12-28"
    },
    {
     "store": "Golf Discount",
     "name": "Bridgestone e12 Soft Practice Bagged Golf Balls",
-    "type": "Practice gear",
+    "type": "Golf balls",
     "now": 10.99,
     "was": 19.99,
     "url": "https://www.golfdiscount.com/products/bridgestone-e12-soft-practice-bagged-golf-balls-2024",
@@ -685,49 +721,13 @@
     "first_seen": "2026-12-24"
    },
    {
-    "store": "Worldwide Golf Shops",
-    "name": "Bridgestone Women's Lady Glove",
-    "type": "Glove",
-    "now": 7.99,
-    "was": 13.99,
-    "url": "https://www.worldwidegolfshops.com/bridgestone-womens-lady-glove-10130989/p",
-    "first_seen": "2026-12-26"
-   },
-   {
-    "store": "Worldwide Golf Shops",
-    "name": "Pure2Improve XL Hitting Mat",
+    "store": "SkyTrak",
+    "name": "SkyTrak ST MAX Launch Monitor",
     "type": "Practice gear",
-    "now": 104.99,
-    "was": 179.99,
-    "url": "https://www.worldwidegolfshops.com/pure2improve-xl-hitting-mat-600002863/p",
-    "first_seen": "2026-12-26"
-   },
-   {
-    "store": "Golf Discount",
-    "name": "Bushnell Wingman 2 GPS Speaker",
-    "type": "GPS",
-    "now": 99.99,
-    "was": 169.99,
-    "url": "https://www.golfdiscount.com/products/bushnell-wingman-2-gps-speaker",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Cart Tek",
-    "name": "Deluxe Umbrella Holder Extension",
-    "type": "Umbrella",
-    "now": 29.0,
-    "was": 49.0,
-    "url": "https://www.carttek.com/products/umbrella-holder-extension",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Golfio",
-    "name": "Bridgestone Tour B XS Mindset Golf Balls (Prior Generation)",
-    "type": "Golf balls",
-    "now": 29.77,
-    "was": 49.99,
-    "url": "https://www.golfio.com/products/bridgestone-tour-b-xs-mindset-golf-balls-prior-generation",
-    "first_seen": "2026-12-27"
+    "now": 1695.0,
+    "was": 2995.0,
+    "url": "https://www.skytrakgolf.com/products/stmax",
+    "first_seen": "2026-12-28"
    }
   ],
   "bags": [
@@ -741,6 +741,15 @@
     "first_seen": "2026-12-24"
    },
    {
+    "store": "Founders Club",
+    "name": "Founders Club Golf Travel Bag with Wheels",
+    "type": "Travel",
+    "now": 99.95,
+    "was": 199.95,
+    "url": "https://foundersclub.com/products/new-travel-cover-coming-soon",
+    "first_seen": "2026-12-28"
+   },
+   {
     "store": "Worldwide Golf Shops",
     "name": "Pinseeker Tour X Premier Stand Bag",
     "type": "Stand",
@@ -751,12 +760,21 @@
    },
    {
     "store": "Pins & Aces",
-    "name": "Sunday Golf Bag",
+    "name": "Pins & Aces Sunday Golf Bag",
     "type": "Carry",
     "now": 79.96,
     "was": 149.95,
     "url": "https://pinsandaces.com/products/sunday-golf-bag",
     "first_seen": "2026-12-27"
+   },
+   {
+    "store": "Founders Club",
+    "name": "Founders Club Franklin Golf Cart Bag",
+    "type": "Cart",
+    "now": 129.95,
+    "was": 219.95,
+    "url": "https://foundersclub.com/products/founders-club-deluxe-cart-bag",
+    "first_seen": "2026-12-28"
    },
    {
     "store": "Golf Discount",
@@ -777,6 +795,15 @@
     "first_seen": "2026-12-27"
    },
    {
+    "store": "Puetz Golf",
+    "name": "XXIO X143 Lightweight Women's Cart Bag",
+    "type": "Cart",
+    "now": 199.99,
+    "was": 319.99,
+    "url": "https://www.puetzgolf.com/xxio-x143-lightweight-women-s-cart-bag-2022",
+    "first_seen": "2026-12-28"
+   },
+   {
     "store": "Golf Discount",
     "name": "Ping 2025 Traverse Cart Bag",
     "type": "Cart",
@@ -784,6 +811,15 @@
     "was": 284.99,
     "url": "https://www.golfdiscount.com/products/ping-2025-traverse-cart-bag",
     "first_seen": "2026-12-27"
+   },
+   {
+    "store": "Motocaddy USA",
+    "name": "Motocaddy Flightsafe Travel Cover",
+    "type": "Travel",
+    "now": 179.0,
+    "was": 279.0,
+    "url": "https://www.motocaddy.us/flightsafe-cover",
+    "first_seen": "2026-12-28"
    },
    {
     "store": "Golf Discount",
@@ -804,22 +840,13 @@
     "first_seen": "2026-12-27"
    },
    {
-    "store": "Golf Discount",
-    "name": "Ogio 2025 Woode Cart Bag",
-    "type": "Cart",
-    "now": 199.99,
-    "was": 299.99,
-    "url": "https://www.golfdiscount.com/products/ogio-2025-woode-cart-bag",
-    "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Golf Discount",
-    "name": "Callaway 2024 Fairway 14 Stand Bag",
+    "store": "Puetz Golf",
+    "name": "Sun Mountain Matchplay 4-Way Stand Bag",
     "type": "Stand",
-    "now": 199.99,
-    "was": 299.99,
-    "url": "https://www.golfdiscount.com/products/callaway-2024-fairway-14-stand-bag",
-    "first_seen": "2026-12-27"
+    "now": 279.99,
+    "was": 414.99,
+    "url": "https://www.puetzgolf.com/26-matchplay-4-way-stand-26-matchplay-4-way-stand",
+    "first_seen": "2026-12-28"
    },
    {
     "store": "Founders Club",
@@ -832,7 +859,7 @@
    },
    {
     "store": "Founders Club",
-    "name": "Founders 2 in 1 Short Game Golf Cart Bag with Removable Short Game Bag",
+    "name": "Founders Club 2-in-1 Short Game Golf Cart Bag with Removable Short Game Bag",
     "type": "Cart",
     "now": 159.0,
     "was": 229.95,
@@ -841,7 +868,7 @@
    },
    {
     "store": "Cobra Golf",
-    "name": "Ultralight Pro Stand Golf Bag",
+    "name": "Cobra Ultralight Pro Stand Golf Bag",
     "type": "Stand",
     "now": 179.99,
     "was": 259.99,
@@ -849,17 +876,8 @@
     "first_seen": "2026-12-27"
    },
    {
-    "store": "Golf Discount",
-    "name": "Sun Mountain H2NO Lite Cart Bag",
-    "type": "Cart",
-    "now": 249.99,
-    "was": 359.99,
-    "url": "https://www.golfdiscount.com/products/sun-mountain-2024-h2no-lite-cart-bag",
-    "first_seen": "2026-12-27"
-   },
-   {
     "store": "Golfio",
-    "name": "TaylorMade FlexTech Carry Premium Stand Bag (Prior Generation) - 24",
+    "name": "TaylorMade FlexTech Carry Premium Stand Bag (Prior Generation)",
     "type": "Stand",
     "now": 249.77,
     "was": 349.99,
@@ -867,8 +885,17 @@
     "first_seen": "2026-12-27"
    },
    {
+    "store": "Ghost Golf",
+    "name": "Ghost Golf AWOL Golf Travel Bag",
+    "type": "Travel",
+    "now": 250.0,
+    "was": 350.0,
+    "url": "https://ghostgolf.com/products/awol-golf-travel-bag",
+    "first_seen": "2026-12-28"
+   },
+   {
     "store": "Pins & Aces",
-    "name": "Player Preferred Golf Bag - Coca-Cola",
+    "name": "Pins & Aces Player Preferred™ Golf Bag (Coca-Cola)",
     "type": "Stand",
     "now": 249.95,
     "was": 349.95,
@@ -877,30 +904,12 @@
    },
    {
     "store": "Cobra Golf",
-    "name": "Ultralight Pro Cart Golf Bag",
+    "name": "Cobra Ultralight Pro Cart Golf Bag",
     "type": "Cart",
     "now": 199.99,
     "was": 279.99,
     "url": "https://www.cobragolf.com/products/ultralight-pro-cart-golf-bag",
     "first_seen": "2026-12-27"
-   },
-   {
-    "store": "Founders Club",
-    "name": "Women's Founders Club 3rd Generation Premium Organizer 14 Way Golf Cart Bag - Purple",
-    "type": "Cart",
-    "now": 199.95,
-    "was": 279.95,
-    "url": "https://foundersclub.com/products/womens-founders-club-premium-14-way-cart-bag-purple",
-    "first_seen": "2026-12-26"
-   },
-   {
-    "store": "Worldwide Golf Shops",
-    "name": "TaylorMade FlexTech Stand Bag",
-    "type": "Stand",
-    "now": 199.99,
-    "was": 279.99,
-    "url": "https://www.worldwidegolfshops.com/taylormade-flextech-stand-bag-10503754/p",
-    "first_seen": "2026-12-25"
    }
   ],
   "carts": [
@@ -915,7 +924,7 @@
    },
    {
     "store": "Motocaddy USA",
-    "name": "Motocaddy QB2 Push Trolley",
+    "name": "Motocaddy QB2 Push Cart",
     "type": "Push",
     "now": 199.0,
     "was": 369.0,
@@ -924,7 +933,7 @@
    },
    {
     "store": "NAVEE",
-    "name": "NAVEE Birdie 3 Remote Electric Golf Cart",
+    "name": "NAVEE Birdie 3 Remote Electric Golf Push Cart",
     "type": "Electric",
     "now": 899.99,
     "was": 1399.99,
@@ -934,33 +943,42 @@
    {
     "store": "Alphard Golf",
     "name": "Alphard Cybercart Push+",
-    "type": "Push",
+    "type": "Electric",
     "now": 199.0,
     "was": 299.0,
     "url": "https://alphardgolf.com/products/cybercart-push",
     "first_seen": "2026-12-25"
    },
    {
-    "store": "Big Horn Golfer",
-    "name": "Motocaddy M5 GPS DHC Electric Cart (2026)",
+    "store": "Cart Tek",
+    "name": "Cart Tek Yellowstone Remote Electric Cart",
     "type": "Electric",
-    "now": 1199.0,
-    "was": 1499.0,
-    "url": "https://bighorngolfer.com/products/motocaddy-m5-gps-dhc-electric-golf-push-cart",
-    "first_seen": "2026-12-27"
+    "now": 1049.0,
+    "was": 1299.0,
+    "url": "https://www.carttek.com/products/yellowstone",
+    "first_seen": "2026-12-28"
    },
    {
-    "store": "Big Horn Golfer",
-    "name": "Motocaddy M7 GPS Remote Electric Cart (2026)",
+    "store": "Cart Tek",
+    "name": "Cart Tek FORMULA Remote Electric Cart",
     "type": "Electric",
-    "now": 1699.0,
-    "was": 2099.0,
-    "url": "https://bighorngolfer.com/products/motocaddy-m7-gps-remote-control-electric-push-cart",
-    "first_seen": "2026-12-25"
+    "now": 1399.0,
+    "was": 1649.0,
+    "url": "https://www.carttek.com/products/formula-remote",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Cart Tek",
+    "name": "Cart Tek 1500 V3 Remote Electric Cart",
+    "type": "Electric",
+    "now": 1445.0,
+    "was": 1695.0,
+    "url": "https://www.carttek.com/products/1500-v3",
+    "first_seen": "2026-12-28"
    },
    {
     "store": "Axglo",
-    "name": "Axglo e3 Remote Electric Push Cart",
+    "name": "Axglo e3 Remote (Electric Golf Push Cart)",
     "type": "Electric",
     "now": 1299.99,
     "was": 1499.99,
@@ -969,7 +987,7 @@
    },
    {
     "store": "Axglo",
-    "name": "Axglo e5 Follow Electric Push Cart (Grey)",
+    "name": "Axglo e5 Follow (Electric Golf Push Cart)",
     "type": "Electric",
     "now": 1999.99,
     "was": 2299.99,
@@ -977,13 +995,76 @@
     "first_seen": "2026-12-27"
    },
    {
+    "store": "Golf Discount",
+    "name": "BagBoy Nitron Push Cart",
+    "type": "Push",
+    "now": 279.95,
+    "was": 319.95,
+    "url": "https://www.golfdiscount.com/products/bagboy-nitron-push-cart-on-sale",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Alphard Golf",
+    "name": "Alphard Cybercart + Sidekick (Auto Follow Caddy)",
+    "type": "Electric",
+    "now": 1597.0,
+    "was": 1800.0,
+    "url": "https://alphardgolf.com/products/cybercart-sidekick",
+    "first_seen": "2026-12-28"
+   },
+   {
     "store": "Caddytek",
-    "name": "Caddytek CaddyLite EZ Tour Push Cart",
+    "name": "Caddytek CaddyLite EZ Tour Golf Push Cart with Hand Brake",
     "type": "Push",
     "now": 239.0,
     "was": 269.0,
     "url": "https://caddytek.com/products/caddytek-caddylite-ez-tour",
     "first_seen": "2026-12-27"
+   },
+   {
+    "store": "Cart Tek",
+    "name": "Cart Tek FORMULA Pursuit Follow Electric Cart",
+    "type": "Electric",
+    "now": 2049.0,
+    "was": 2299.0,
+    "url": "https://www.carttek.com/products/formula-pursuit",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Axglo",
+    "name": "Axglo V3 Golf Push Cart",
+    "type": "Push",
+    "now": 209.99,
+    "was": 229.99,
+    "url": "https://www.axglo.com/products/axglo-v3-golf-push-cart",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Bag Boy",
+    "name": "Bag Boy Volt Electric Golf Push Cart",
+    "type": "Electric",
+    "now": 1395.95,
+    "was": 1495.95,
+    "url": "https://bagboy.com/products/bag-boy-volt-electric-cart",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Golf Discount",
+    "name": "BagBoy Nitron LTD Push Cart",
+    "type": "Push",
+    "now": 319.95,
+    "was": 339.99,
+    "url": "https://www.golfdiscount.com/products/bagboy-nitron-le-autoopen-push-cart",
+    "first_seen": "2026-12-28"
+   },
+   {
+    "store": "Alphard Golf",
+    "name": "Alphard Cybercart",
+    "type": "Electric",
+    "now": 1379.0,
+    "was": 1450.0,
+    "url": "https://alphardgolf.com/products/cybercart",
+    "first_seen": "2026-12-28"
    }
   ]
  }
