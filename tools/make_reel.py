@@ -36,6 +36,7 @@ def text_layers(data, tmp, platform):
 <div style="position:absolute;left:0;right:0;top:{SY + SH + 34}px;text-align:center">
 <div style="display:inline-block;background:{pop};color:#fff;border-radius:999px;padding:18px 44px;font:800 52px A">top20dailygolfdeals.com</div>
 <div style="color:#fff;font:700 34px I;margin-top:18px">Today's Top 20 Golf Deals · {html.escape(date)} · #ad</div></div>""",
+        "story": f"""<div style="position:absolute;left:0;right:0;top:1560px;text-align:center;color:#fff;font:800 50px A">Tap the Link Below for<br>All of Today's Deals &#8595;</div>""",
         "outro": f"""<div style="position:absolute;left:40px;right:40px;top:330px;padding:70px 40px;border-radius:40px;background:rgba(10,25,20,.78);text-align:center;color:#fff">
 <img src="{logo}" style="width:300px;height:300px">
 <div style="font:800 60px/1.08 A;margin-top:26px">The Full Top 20 Lists<br>Are on Our Website</div>
@@ -132,7 +133,9 @@ def render(deals_path, out_dir, preview_times=None, platform="instagram"):
 
     if preview_times == "story":  # still 1080x1920 picture for the Instagram Story (cover + address)
         p = out / "story.jpg"
-        cv2.imwrite(str(p), frame(1.5), [cv2.IMWRITE_JPEG_QUALITY, 92])
+        f = frame(1.5).astype(np.float32)
+        make_short.over(f, L["story"])
+        cv2.imwrite(str(p), np.clip(f, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
         return [str(p)]
     if preview_times:
         ps = []
