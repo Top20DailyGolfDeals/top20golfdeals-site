@@ -5,7 +5,7 @@ Each of the 7 carousel slides (cover + six lists, made by make_slides.py) slides
 The website address stays on screen the whole time, and the last card shows it big, so viewers
 of Reels, TikTok and Shorts can find the site. Music comes from make_short.music (original).
 
-Usage: python3 tools/make_reel.py deals.json social/YYYY-MM-DD [preview_times|-] [instagram,tiktok,facebook,youtube]
+Usage: python3 tools/make_reel.py deals.json social/YYYY-MM-DD [preview_times|-|story] [instagram,tiktok,facebook,youtube]
 Writes social/YYYY-MM-DD/reel-<platform>.mp4 (the last screen says how to reach the link on that platform).
 """
 import html, json, math, pathlib, subprocess, sys
@@ -130,6 +130,10 @@ def render(deals_path, out_dir, preview_times=None, platform="instagram"):
             f = cv2.addWeighted(f, 1 - a, outro_u8, a, 0)
         return f
 
+    if preview_times == "story":  # still 1080x1920 picture for the Instagram Story (cover + address)
+        p = out / "story.jpg"
+        cv2.imwrite(str(p), frame(1.5), [cv2.IMWRITE_JPEG_QUALITY, 92])
+        return [str(p)]
     if preview_times:
         ps = []
         for tt in preview_times:
@@ -153,7 +157,8 @@ def render(deals_path, out_dir, preview_times=None, platform="instagram"):
 
 
 if __name__ == "__main__":
-    prev = [float(x) for x in sys.argv[3].split(",")] if len(sys.argv) > 3 and sys.argv[3] != "-" else None
+    a3 = sys.argv[3] if len(sys.argv) > 3 else "-"
+    prev = "story" if a3 == "story" else ([float(x) for x in a3.split(",")] if a3 != "-" else None)
     plats = sys.argv[4].split(",") if len(sys.argv) > 4 else ["instagram"]
     if not prev:
         write_captions(sys.argv[2])
