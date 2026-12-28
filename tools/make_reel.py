@@ -37,11 +37,12 @@ def text_layers(data, tmp, platform):
 <div style="display:inline-block;background:{pop};color:#fff;border-radius:999px;padding:18px 44px;font:800 52px A">top20dailygolfdeals.com</div>
 <div style="color:#fff;font:700 34px I;margin-top:18px">Today's Top 20 Golf Deals · {html.escape(date)} · #ad</div></div>""",
         "story": f"""<div style="position:absolute;left:0;right:0;top:1560px;text-align:center;color:#fff;font:800 50px A">Tap the Link Below for<br>All of Today's Deals &#8595;</div>""",
-        "outro": f"""<div style="position:absolute;left:40px;right:40px;top:330px;padding:70px 40px;border-radius:40px;background:rgba(10,25,20,.78);text-align:center;color:#fff">
-<img src="{logo}" style="width:300px;height:300px">
+        "outro": f"""<div style="position:absolute;left:40px;right:40px;top:250px;padding:44px 40px;border-radius:40px;background:rgba(10,25,20,.78);text-align:center;color:#fff">
+<img src="{logo}" style="width:230px;height:230px">
 <div style="font:800 60px/1.08 A;margin-top:26px">The Full Top 20 Lists<br>Are on Our Website</div>
 <div style="display:inline-block;margin-top:40px;background:{pop};border-radius:26px;padding:26px 30px;font:800 70px A">top20dailygolfdeals.com</div>
 <div style="font:800 54px A;margin-top:34px;color:{ac}">{html.escape(END[platform])}</div>
+<div style="font:800 44px A;margin-top:24px">Follow for Tomorrow's Top 20<br>at 8 AM Eastern</div>
 <div style="font:500 30px I;margin-top:30px;color:#d5e5da">Updated every morning at 8:00 AM ET<br>#ad · We may earn a commission from links.<br>Prices change fast; check the store before you buy.</div></div>""",
     }
     out = {}

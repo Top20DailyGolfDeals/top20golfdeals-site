@@ -118,6 +118,9 @@ def render(deals_path, out_dir):
                      f'</div><div class="st">{html.escape(d["store"])}' + (f' · {html.escape(tc(d["type"]))}' if d.get("type") else "") + '</div></div>')
         body = (f'<div class="top"><img src="{logo}" alt=""><div><small>Top 5 of Today\'s Top 20</small><h1>{html.escape(title)}</h1></div>{hv_top}</div>'
                 f'<div class="rows">{rows}</div><div class="foot"><span>All Today&#39;s Deals: {SITE}</span><span>#ad · {html.escape(date)}</span></div>')
+        if i == len(LISTS) + 1:  # last slide: follow line (follower plan, 12/28/2026)
+            body += (f'<div style="position:absolute;left:44px;right:44px;bottom:92px;background:{theme["pop"]};color:#fff;border-radius:18px;'
+                     f'padding:12px 20px;text-align:center;font:800 32px A">Follow for Tomorrow&#39;s Top 20 at 8 AM Eastern</div>')
         slides.append((f"{i:02d}-{key}.png", body))
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -144,6 +147,7 @@ def render(deals_path, out_dir):
         body.append(f"\u2022 {title}: {d['name']}, {money(d['now'])}" + (f" ({off}% Off)" if off > 0 else "") + f" at {d['store']}")
     body += ["", "Shopping for a golfer this week? Which of these would you grab first?", "",
              f"Today's Top 20 golf deals: https://{SITE} (or tap the link in our bio), updated every morning",
+             "Follow for tomorrow's Top 20 at 8 AM Eastern.",  # follower plan (DJ chose "Start all three", 12/28/2026)
              "Prices change fast; check the store before you buy.", "",
              "#ad We may earn a commission from links, at no cost to you."]
     # Instagram/TikTok: 5 hashtags max (#ad counts). Facebook: 1-3.
@@ -175,7 +179,7 @@ def render(deals_path, out_dir):
     for key, title, d in tops:
         if off_of(d) > 0:
             xs.append(f"{title}: {off_of(d)}% off")
-    tail = ["", f"All Today's Deals: {url}", "#ad #golfdeals"]
+    tail = ["", f"All Today's Deals: {url}", "Follow for tomorrow's Top 20 at 8 AM Eastern.", "#ad #golfdeals"]
 
     def xlen(lines):
         t = "\n".join(lines)
