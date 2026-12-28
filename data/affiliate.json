@@ -4,7 +4,10 @@
   "Amazon": "{raw_url}?tag=top20golfdeal-20",
   "Pinemeadow Golf": "https://www.dpbolvw.net/click-101966064-15733297?url={url}",
   "PUMA Golf": "https://www.anrdoezrs.net/links/101966064/type/dlg/{raw_url}",
-  "Cobra Golf": "https://www.anrdoezrs.net/links/101966064/type/dlg/{raw_url}"
+  "Cobra Golf": "https://www.anrdoezrs.net/links/101966064/type/dlg/{raw_url}",
+  "SkyTrak": "https://www.awin1.com/cread.php?awinmid=57029&awinaffid=3195383&ued={url}",
+  "Steadfast Golf": "https://www.awin1.com/cread.php?awinmid=60391&awinaffid=3195383&ued={url}",
+  "WOSPORTS": "https://www.awin1.com/cread.php?awinmid=121458&awinaffid=3195383&ued={url}"
  },
  "_amazon": "Amazon product URLs must be stored as https://www.amazon.com/dp/ASIN (no query) so the tag appends cleanly. Never put Amazon links in emails.",
  "_pinemeadow": "CJ deep link in the exact format from CJ's link tool (DJ, 12/22/2026). 15733297 is Pinemeadow's own link ID: don't reuse it for other CJ stores."
