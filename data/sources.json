@@ -216,9 +216,12 @@
     ],
     "carts": [
      "https://www.puetzgolf.com/closeout/sale-carts"
+    ],
+    "mixed": [
+     "https://www.puetzgolf.com/year-end-blowout-sale"
     ]
    },
-   "note": "Skip any item that shows only one price. 228 items; page 1 read. Skip single irons. Skip any item that shows only one price. Also lists two electric carts; file those under carts. Skip any item that shows only one price. Same reader also lists /closeout/sale-clubs, sale-golf-bags, sale-carts, sale-accessories and sale-golf-balls; those are being checked. Skip any item that shows only one price. The MGI carts show no regular price."
+   "note": "Skip any item that shows only one price. 228 items; page 1 read. Skip single irons. Skip any item that shows only one price. Also lists two electric carts; file those under carts. Skip any item that shows only one price. Same reader also lists /closeout/sale-clubs, sale-golf-bags, sale-carts, sale-accessories and sale-golf-balls; those are being checked. Skip any item that shows only one price. The MGI carts show no regular price. Year-end blowout page added 12/29 (prices not pre-checked; confirm each on its product page)."
   },
   {
    "store": "Golf4Her",
@@ -243,7 +246,7 @@
      "https://www.saintbernard.com/collections/mens-polos-sale?page=2"
     ]
    },
-   "note": "Golf polos only; it is a general clothing store. General clothing store. Keep only golf polos; the product page breadcrumb shows Golf > Polos."
+   "note": "Golf polos only; it is a general clothing store. General clothing store. Keep only golf polos; the product page breadcrumb shows Golf > Polos. Greyson Saranac Polo sold out (12/29); skip it."
   },
   {
    "store": "FootJoy",
@@ -901,6 +904,39 @@
     ]
    },
    "note": "Rangefinders 10-20% off. PlayBetter has the Captain Air at the same price: list it once."
+  },
+  {
+   "store": "Super E-Caddy",
+   "status": "ready",
+   "pages": {
+    "carts": [
+     "https://www.superecaddy.com/collections/all/products.json?limit=20&page=1",
+     "https://www.superecaddy.com/collections/all/products.json?limit=20&page=2"
+    ]
+   },
+   "note": "Maker, product feed. Black remote cart shows no regular price: use white, red or pink. MotoGolf sells the same Pro cart: list it once, from the maker. Not on the network allowlist yet: use WebFetch."
+  },
+  {
+   "store": "All Kids Golf Clubs",
+   "status": "ready",
+   "pages": {
+    "mixed": [
+     "https://allkidsgolfclubs.com/collections/closeout-golf-deals",
+     "https://allkidsgolfclubs.com/collections/black-friday-golf-deals"
+    ]
+   },
+   "note": "Junior items: put the age range in the name (e.g. 'Ages 5-8'). Several pages, no product feed. Skip used clubs. Sunday Golf junior clubs are single clubs, not sets. Black Friday page overlaps closeouts. Not on the allowlist yet: use WebFetch."
+  },
+  {
+   "store": "U.S. Kids Golf",
+   "status": "ready",
+   "pages": {
+    "clubs": [
+     "https://www.uskidsgolf.com/collections/outlet/products.json?limit=30&page=1",
+     "https://www.uskidsgolf.com/collections/outlet/products.json?limit=30&page=2"
+    ]
+   },
+   "note": "Use ONLY items tagged New in the feed; most of the outlet is used. Single clubs; the model number is the player's height in inches. Name the hand if only one is left. Not on the allowlist yet: use WebFetch."
   }
  ]
 }
