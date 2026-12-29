@@ -162,7 +162,7 @@ def render(deals_path, out_dir):
     # on some unpaid Pages, so Facebook gets the clickable link as the first comment (fb-first-comment.txt).
     fburl = f"https://{SITE}/?utm_source=facebook&utm_medium=daily&utm_campaign=base-daily"
     fbbody = [l for l in body if not l.startswith("Today's Top 20 golf deals: https://")]
-    (out / "caption-fb.txt").write_text("\n".join([f"Today's Top 20 golf deals: {fburl}", lead] + fbbody + ["", "#golfdeals"]))
+    (out / "caption-fb.txt").write_text("\n".join([f"Today's Top 20 golf deals: {SITE}, link in the first comment", lead] + fbbody + ["", "#golfdeals"]))
     (out / "fb-first-comment.txt").write_text(f"All of today's Top 20 golf deals: {fburl}")
     # Alt text per slide, naming the top deals
     alts = {"01-cover.png": (f"Hi-Vis, our yellow golf ball mascot, next to the Top 20 Daily Golf Deals logo: golf deals for {date}"
