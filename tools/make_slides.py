@@ -151,15 +151,18 @@ def render(deals_path, out_dir):
              "Prices change fast; check the store before you buy.", "",
              "#ad We may earn a commission from links, at no cost to you."]
     # Instagram/TikTok: 5 hashtags max (#ad counts). Facebook: 1-3.
-    (out / "caption.txt").write_text("\n".join([lead] + body + ["", "#golfdeals #golf #golfgear #golfgifts"]))
+    # DJ (12/29/2026): the first caption line of every post is the way to the link. Instagram auto-replies
+    # to a DEALS comment with the site link, so its first line says so; elsewhere the address comes first.
+    DEALS = "Comment DEALS and we'll message you the link."
+    (out / "caption.txt").write_text("\n".join([DEALS, lead] + body + ["", "#golfdeals #golf #golfgear #golfgifts"]))
     # TikTok: our account has no working link anywhere (DJ, 12/27/2026), so tell people to type the address
-    ttbody = [f"Today's Top 20 golf deals: type {SITE} into your browser" if l.startswith("Today's Top 20 golf deals: https://") else l for l in body]
-    (out / "caption-tiktok.txt").write_text("\n".join([lead] + ttbody + ["", "#golfdeals #golf #golfgear #golfgifts"]))
+    ttbody = [l for l in body if not l.startswith("Today's Top 20 golf deals: https://")]
+    (out / "caption-tiktok.txt").write_text("\n".join([f"Today's Top 20 golf deals: type {SITE} into your browser", lead] + ttbody + ["", "#golfdeals #golf #golfgear #golfgifts"]))
     # DJ (12/25/2026): a link to the website in every post that can carry one. Meta limits link posts
     # on some unpaid Pages, so Facebook gets the clickable link as the first comment (fb-first-comment.txt).
-    fbbody = [f"Today's Top 20 golf deals: https://{SITE} (or tap the link in the first comment), updated every morning" if l.startswith("Today's Top 20 golf deals: https://") else l for l in body]
-    (out / "caption-fb.txt").write_text("\n".join([lead] + fbbody + ["", "#golfdeals"]))
     fburl = f"https://{SITE}/?utm_source=facebook&utm_medium=daily&utm_campaign=base-daily"
+    fbbody = [l for l in body if not l.startswith("Today's Top 20 golf deals: https://")]
+    (out / "caption-fb.txt").write_text("\n".join([f"Today's Top 20 golf deals: {fburl}", lead] + fbbody + ["", "#golfdeals"]))
     (out / "fb-first-comment.txt").write_text(f"All of today's Top 20 golf deals: {fburl}")
     # Alt text per slide, naming the top deals
     alts = {"01-cover.png": (f"Hi-Vis, our yellow golf ball mascot, next to the Top 20 Daily Golf Deals logo: golf deals for {date}"
@@ -175,16 +178,16 @@ def render(deals_path, out_dir):
     (out / "alt.json").write_text(json.dumps(alts, indent=1))
     # X: phrase inside the sentence, 2 hashtags max (#ad + #golfdeals), tracked link (counted as 23 characters; cap 280)
     url = f"https://{SITE}/?utm_source=x&utm_medium=daily&utm_campaign=base-daily"
-    xs = [f"Golf deals for {date}:", ""]
+    xs = [f"All Today's Deals: {url}", f"Golf deals for {date}:", ""]
     for key, title, d in tops:
         if off_of(d) > 0:
             xs.append(f"{title}: {off_of(d)}% off")
-    tail = ["", f"All Today's Deals: {url}", "Follow for tomorrow's Top 20 at 8 AM Eastern.", "#ad #golfdeals"]
+    tail = ["", "Follow for tomorrow's Top 20 at 8 AM Eastern.", "#ad #golfdeals"]
 
     def xlen(lines):
         t = "\n".join(lines)
         return len(t) - len(url) + 23  # X counts any link as 23
-    while len(xs) > 2 and xlen(xs + tail) > 280:
+    while len(xs) > 3 and xlen(xs + tail) > 280:
         xs.pop()
     (out / "caption-x.txt").write_text("\n".join(xs + tail))
     # Deals Short text for each platform, plus the video title (Buffer shows "Untitled Video" otherwise)

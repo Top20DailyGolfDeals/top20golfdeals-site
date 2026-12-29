@@ -72,10 +72,7 @@ def write_captions(out):
     get the tracked link in the caption itself (Buffer can't add a first comment to a Reel)."""
     out = pathlib.Path(out)
     fix = lambda t: t.replace("(swipe for the top 5)", "(watch for the top 5)")
-    # Instagram auto-replies to a DEALS comment with the site link (DJ set it up 12/29/2026); Instagram only.
-    ig = fix((out / "caption.txt").read_text()).split("\n")
-    ig.insert(1, "Comment DEALS and we'll message you the link.")
-    (out / "reel-caption-instagram.txt").write_text("\n".join(ig))
+    (out / "reel-caption-instagram.txt").write_text(fix((out / "caption.txt").read_text()))  # first line: Comment DEALS
     (out / "reel-caption-tiktok.txt").write_text(fix((out / "caption-tiktok.txt").read_text()))
     fb = fix((out / "caption-fb.txt").read_text())
     url = "https://top20dailygolfdeals.com/?utm_source=facebook&utm_medium=daily&utm_campaign=reel-daily"
