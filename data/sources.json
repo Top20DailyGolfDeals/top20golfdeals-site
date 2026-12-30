@@ -970,6 +970,19 @@
     ]
    },
    "note": "Shopify: the page's color/size buttons carry a hidden 'Variant sold out or unavailable' label even when in stock; judge stock ONLY by variant 'available' in products.json, never by that label. Closeout FootJoy, adidas and Puma shoes (previous seasons). Few sizes left: name them. Skip Puma Proadapt Delta Mid (its $220 regular price looks high) and SKONI. Curl first, else WebFetch."
+  },
+  {
+   "store": "Good Good Golf",
+   "status": "ready",
+   "added": "2026-12-30",
+   "pages": {
+    "apparel": [
+     "https://goodgoodgolf.com/collections/clubhouse-sale/products.json?limit=30&page=1",
+     "https://goodgoodgolf.com/collections/clubhouse-sale/products.json?limit=30&page=2",
+     "https://goodgoodgolf.com/collections/clubhouse-sale/products.json?limit=30&page=3"
+    ]
+   },
+   "note": "Shopify feed (DJ asked to include it, 12/30/2026). Clothing 40-79% off; compare price = compare_at_price. Judge stock ONLY by variant 'available' in the feed, never by a hidden 'sold out' label on the page. Most polos have one or two sizes left: name the sizes in the deal name. Skip mystery bundles/boxes. Curl first, else WebFetch."
   }
  ]
 }
