@@ -7,7 +7,7 @@ import base64, io, json, pathlib, sys
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 import kit
 
-HOOK, EACH, H = 2.8, 3.6, 820   # seconds, seconds, photo band height (last screen: "end_secs" in video.json, else 4.6)
+HOOK, EACH, H = 2.8, 3.6, 820   # seconds, seconds, photo band height (video.json can set hook_secs, each_secs and end_secs, else 2.8, 3.6 and 4.6)
 
 
 def uri(im, q=92):
@@ -43,23 +43,24 @@ function draw(t){const k=t<HOOK?-1:Math.min(N,Math.floor((t-HOOK)/EACH+1e-6));
  show($('hk'),k<0);if(k<0){const j=Math.min(N-1,Math.floor(t/(HOOK/N)));C.forEach((c,i)=>{show(q('#hb',i),i==j);pan(q('#hi',i),c,(t%(HOOK/N))/(HOOK/N))});$('ht').style.transform=`scale(${1+.035*Math.exp(-(t%(HOOK/N))*9)})`;}
  C.forEach((c,i)=>{const u=t-T(i),on=k==i;show(q('#s',i),on);q('#pb',i).style.width=100*cl(u/EACH)+'%';if(!on)return;pan(q('#im',i),c,u/EACH);
   q('#bd',i).style.transform=`translateX(${1080*Math.pow(1-cl(u/.26),3)}px)`;const from=i?+C[i-1].b:+C[0].b+2,y=Math.round(mix(from,+c.b,ez(u/.42)));q('#bg',i).textContent=isNaN(y)?c.b:y;
-  q('#bg',i).style.transform=`scale(${1+.12*Math.max(0,1-Math.abs(u-.45)/.14)})`;q('#bg',i).style.transformOrigin='0 60%';slide(q('#nm',i),u,.3);slide(q('#ln',i),u,.55);slide(q('#nt',i),u,1.3)});
+  q('#bg',i).style.transform=`scale(${1+.12*Math.max(0,1-Math.abs(u-.45)/.14)})`;q('#bg',i).style.transformOrigin='0 60%';slide(q('#nm',i),u,.3);slide(q('#ln',i),u,Math.min(.55,EACH*.17));slide(q('#nt',i),u,Math.min(1.3,EACH*.3))});
  show($('en'),k==N);show($('bar'),k<N);show($('pg'),k<N);if(k==N){const u=t-E;slide($('q'),u,-.1);slide($('es'),u,1.7);const p=back((u-.35)/.3);$('pl').style.opacity=u>.35?1:0;$('pl').style.transform=`scale(${(.7+.3*p)*(1+.025*Math.max(0,Math.sin((u-.9)*6)))})`;slide($('tp'),u,.9);C.forEach((c,i)=>{const e=q('#th',i),p=back((u+.05-i*.06)/.3);e.style.transform=`scale(${.6+.4*p})`})}}
 """
 
 
 def build(d, o):
-    v = json.loads((d / "video.json").read_text()); C = v["clubs"]; END = v.get("end_secs", 4.6); pics = [pictures(d / c["photo"], v.get("back")) for c in C]
+    global HOOK, EACH
+    v = json.loads((d / "video.json").read_text()); HOOK, EACH = v.get("hook_secs", HOOK), v.get("each_secs", EACH); C = v["clubs"]; END = v.get("end_secs", 4.6); pics = [pictures(d / c["photo"], c.get("back", v.get("back"))) for c in C]
     ep = f'<div class="ep">{v["series"]}</div>' if "series" in v else ""          # numbered series, shown on the first screen
     fo = f'<div class="fo">{v["follow"]}</div>' if "follow" in v else ""          # what a follower gets, on the last screen
     img = lambda i, id_: f'<img id="{id_}{i}" src="{pics[i][0]}">'
     body = f'<div id="bar"><img src="{kit.LOGO()}">top20dailygolfdeals.com</div><div id="pg">' + "".join(f'<i><b id="pb{i}"></b></i>' for i in range(len(C))) + '</div>'
     body += '<div class="sc" id="hk">' + "".join(f'<div class="sc" id="hb{i}"><img class="bk" src="{p[1]}"><div class="band" style="top:300px;height:{H}px">{img(i, "hi")}</div></div>' for i, p in enumerate(pics))
     body += '<div style="position:absolute;left:0;right:0;top:760px;height:640px;background:linear-gradient(transparent,rgba(5,10,8,.92) 38%,rgba(5,10,8,.92) 70%,transparent)"></div>'
-    body += f'<div id="ht" class="hk" style="transform-origin:0 50%">{"<br>".join(v["hook"])}</div><div class="hs">{v["hook_sub"]}</div>{ep}</div>'
+    body += f'<div id="ht" class="hk" style="transform-origin:0 50%;font-size:{v.get("hook_px", 136)}px">{"<br>".join(v["hook"])}</div><div class="hs">{v["hook_sub"]}</div>{ep}</div>'
     for i, c in enumerate(C):
         body += (f'<div class="sc" id="s{i}"><img class="bk" src="{pics[i][1]}"><div class="band" id="bd{i}">{img(i, "im")}<div style="position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(transparent,rgba(0,0,0,.7))"></div></div>'
-                 f'<div class="cr">Photo: {c["credit"]}</div><div class="big" id="bg{i}">{c["big"]}</div><div class="nm" id="nm{i}">{c["name"]}</div><div class="ln" id="ln{i}">{c["line"]}</div><div class="nt" id="nt{i}">{c["note"]}</div></div>')
+                 f'{'<div class="cr">Photo: ' + c["credit"] + '</div>' if c.get("credit") else ''}<div class="big" id="bg{i}" style="font-size:{min(250, round(1500 / max(6, len(c["big"]))))}px;line-height:250px">{c["big"]}</div><div class="nm" id="nm{i}">{c["name"]}</div><div class="ln" id="ln{i}">{c["line"]}</div><div class="nt" id="nt{i}">{c["note"]}</div></div>')
     cell = [(0, 190, 536, 360), (544, 190, 536, 360), (0, 558, 354, 260), (362, 558, 356, 260), (726, 558, 354, 260)]
     th = "".join(f'<div class="th" id="th{i}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background-image:url({pics[i][0]});background-position:{C[i]["focus"][0] * 100}% {C[i]["focus"][1] * 100}%"></div>' for i, (x, y, w, h) in enumerate(cell[:len(C)]))
     dur = HOOK + EACH * len(C) + END; o.mkdir(parents=True, exist_ok=True)
