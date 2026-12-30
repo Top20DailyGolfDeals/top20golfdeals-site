@@ -107,3 +107,17 @@
 ### DJ to-do
 - Still open: decide whether to drop X from the 8:00 AM carousel (0-2 impressions a day for a week, 0 clicks); posting less there costs nothing.
 - Keep sharing the morning carousel to your Instagram Story with the link sticker (two Story link-sticker reminders went out on 12/28); the Instagram feed carousel still reaches only 2-6 people.
+
+## 12/29/2026
+- Sources used: repo data only for history (report scores source: neither reachable; no data/growth/history.csv or reports/, /mnt/project-files/growth/ not mounted, no strategy plan or SEO checklist). No site-click (utm) numbers; Buffer: Facebook 4 link clicks and X 0 in 7 days.
+- Measured (Buffer, 125 sent posts since 12/22, metrics age rule applied; all-channel 28d = 118 posts, 171 reactions, 15 comments incl. our own). 7d: TikTok 7,294 views; YouTube 2,315; Facebook 1,865 impressions; Instagram 1,550 views; X 18 impressions from 22 posts. Best: TikTok "What clubs do tour pros use?" 1,591 views (6b2db1b03b7750b7ea559d84); "5 old drivers" TikTok photo post 1,173 in a day. TikTok carousels: 12/25 716, 12/27 635, 12/26 123, 12/28 176. Most 12/29 morning posts were read too early or under 8 h old.
+- Seen in Buffer: the 12/28 Instagram carousel caption shows a wrong web address (www.top20golfdailygolfdeals.com; correct is top20dailygolfdeals.com). The 12/29 Instagram carousel and daily Reel show 2 and 5 comments; Buffer doesn't say who wrote them.
+- Caption change by another thread on 12/29 (DJ's request per the code): line 1 is now "Comment DEALS..." on Instagram and the site address elsewhere, so the search phrase "Golf deals for MM/DD/YYYY" moves to line 2. Worth comparing Instagram views and comments, and TikTok views, over the next 7 days against 12/22-12/29.
+- Plan for 12/30/2026: opening "What's on Sale for Golfers Before the New Year? Clubs, Shoes and Bags"; 08:00; TikTok tags swap #golftok for #golf; others unchanged.
+- Research: TGL next 01/03/2027 1 PM ET (The Bay vs New York, ESPN) and 01/05 9 PM ET (ESPN2) (golf.com, 12/27/2026). Ping G450, Callaway Quantum 2 and Cobra SVT drivers tied to January 2027, days not confirmed (pinhighsupply tracker). Instagram suppresses recycled content in recommendations (ContentStudio, updated 12/11/2026). "Comment a word" automation: no formal penalty found; Meta says third-party comment/DM tools are acceptable, volume may not add reach (Fast Company, 12/11/2026). TikTok photo posts: short on-slide text, consistent look (ContentStudio, updated 12/03/2026).
+- SEO suggestion: "year-end golf sale" through 12/31; from 01/01/2027 "January golf sales" and "golf deals today". When 2027 drivers are announced, "last year's drivers on sale" is the phrase that connects them to the deals list.
+- Sources: golf.com/news/tgl-back-how-to-watch-tiger-woods-season-3-opener/; pinhighsupply.com/pages/2027-release-tracker; contentstudio.io/blog/instagram-algorithm; fastcompany.com/91646353/how-comment-commandeered-your-instagram-feed; contentstudio.io/blog/tiktok-carousels
+
+### DJ to-do
+- Fix the web address in the 12/28/2026 Instagram carousel caption: it reads www.top20golfdailygolfdeals.com and should read top20dailygolfdeals.com (edit it in the Instagram app).
+- Decide whether to stop the morning image carousel on Facebook and X: it got 0-2 impressions a day on 12/25-12/28, and Facebook now also gets a video of the same list; posting less there costs nothing.
