@@ -57,7 +57,7 @@ def build(d, o):
     body = f'<div id="bar"><img src="{kit.LOGO()}">top20dailygolfdeals.com</div><div id="pg">' + "".join(f'<i><b id="pb{i}"></b></i>' for i in range(len(C))) + '</div>'
     body += '<div class="sc" id="hk">' + "".join(f'<div class="sc" id="hb{i}"><img class="bk" src="{p[1]}"><div class="band" style="top:300px;height:{H}px">{img(i, "hi")}</div></div>' for i, p in enumerate(pics))
     body += '<div style="position:absolute;left:0;right:0;top:760px;height:640px;background:linear-gradient(transparent,rgba(5,10,8,.92) 38%,rgba(5,10,8,.92) 70%,transparent)"></div>'
-    body += f'<div id="ht" class="hk" style="transform-origin:0 50%;font-size:{v.get("hook_px", 136)}px">{"<br>".join(v["hook"])}</div><div class="hs">{v["hook_sub"]}</div>{ep}</div>'
+    body += f'<div id="ht" class="hk" style="transform-origin:0 50%;font-size:{v.get("hook_px", 136)}px">{"<br>".join(v["hook"])}</div><div class="hs" style="top:{960 + v.get("hook_px", 136) * len(v["hook"]) + 32}px">{v["hook_sub"]}</div>{ep}</div>'
     for i, c in enumerate(C):
         body += (f'<div class="sc" id="s{i}"><img class="bk" src="{pics[i][1]}"><div class="band" id="bd{i}">{img(i, "im")}<div style="position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(transparent,rgba(0,0,0,.7))"></div></div>'
                  f'{'<div class="cr">Photo: ' + c["credit"] + '</div>' if c.get("credit") else ''}<div class="big" id="bg{i}" style="font-size:{min(250, round(1500 / max(6, len(c["big"]))))}px;line-height:250px">{c["big"]}</div><div class="nm" id="nm{i}">{c["name"]}</div><div class="ln" id="ln{i}">{c["line"]}</div><div class="nt" id="nt{i}">{c["note"]}</div></div>')
