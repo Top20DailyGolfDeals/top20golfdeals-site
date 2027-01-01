@@ -121,3 +121,16 @@
 ### DJ to-do
 - Fix the web address in the 12/28/2026 Instagram carousel caption: it reads www.top20golfdailygolfdeals.com and should read top20dailygolfdeals.com (edit it in the Instagram app).
 - Decide whether to stop the morning image carousel on Facebook and X: it got 0-2 impressions a day on 12/25-12/28, and Facebook now also gets a video of the same list; posting less there costs nothing.
+
+## 12/31/2026
+- Sources used: Buffer and repo data only (no history.csv or reports/ in the repo; /mnt/project-files/growth/ not mounted; no strategy plan or SEO checklist). No site-click (utm) numbers; Buffer link clicks in 7 days: Facebook 2, X 0. No entry or plan from a 12/30 run is in the repo.
+- Measured (156 sent posts since 12/22, metrics age rule applied). 7d: TikTok 6,107 views; YouTube 1,465; Instagram 944; Facebook 773 impressions; X 9. Best: TikTok "5 old drivers" 1,380. TikTok carousels 12/25 719, 12/27 641, 12/30 283 (still counting). YouTube's recent videos are at 58-66 views against 1,000+ on 12/22-12/25: watch, too early to name a cause.
+- Timing: the 12/31 carousel and daily video went out about 7:00-7:20 PM ET (queued 6:43 PM), not 8:00 AM; not yet measurable. That carousel had no opening line, as the plan on file was dated 12/30.
+- Plan for 01/01/2027: "January golf sales" opening; 08:00; hashtags unchanged.
+- Research: TGL Bay vs New York Sunday 01/03/2027 (pgatour.com headline; time in the 12/29 entry). Only Cobra (SVT) has confirmed a January 2027 driver launch; Ping G450 and Callaway Quantum 2 are unconfirmed (thecasualgolfer.com, 12/25/2026). TikTok photo posts: short readable on-slide text, consistent look (contentstudio.io, updated 12/30/2026).
+- SEO suggestion: "January golf sales" and "golf deals today" in January; "last year's drivers on sale" once 2027 drivers are announced.
+- Sources: thecasualgolfer.com/golf-club-release-dates/; contentstudio.io/blog/tiktok-carousels; golfmonthly.com/buying-advice/january-golf-sales-year; pgatour.com/article/news/tgl/2026/12/31/how-to-watch-tgl-match-3-espn-the-bay-golf-club-new-york-golf-club-wyndham-clark-rickie-fowler-cameron-young
+
+### DJ to-do
+- Pin the "What drivers do tour pros use?" TikTok photo post (1,380 views) to the top of the profile.
+- Reply to any TikTok comments from other people on the tour-club posts (Buffer shows counts, not who wrote them).
