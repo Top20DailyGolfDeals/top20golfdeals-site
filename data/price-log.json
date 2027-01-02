@@ -773,10 +773,12 @@
 "2027-01-01": 199.99
 },
 "https://www.golfballs.com/Golf-Balls/Mizuno-RB-Max-Golf-Balls/RB-Max-Golf-Balls-White.htm": {
-"2027-01-01": 19.99
+"2027-01-01": 19.99,
+"2027-01-02": 19.99
 },
 "https://www.golfballs.com/Golf-Balls/Mizuno-RB-Max-Yellow-Golf-Balls/RB-Max-Yellow-Golf-Balls-Yellow.htm": {
-"2027-01-01": 19.99
+"2027-01-01": 19.99,
+"2027-01-02": 19.99
 },
 "https://www.golfcountryonline.com/products/puma-mens-ignite-articulate-disc-golf-shoe-quiet-shade-golf-black": {
 "2026-12-24": 69.99,
@@ -1429,31 +1431,40 @@
 "2026-12-29": 99.77
 },
 "https://www.golflocker.com/FootJoy-Flex-XP-Spikeless-Golf-Shoes": {
-"2027-01-01": 49.95
+"2027-01-01": 49.95,
+"2027-01-02": 49.95
 },
 "https://www.golflocker.com/FootJoy-StaSof-Womens-Golf-Gloves-Prior-Generation": {
-"2027-01-01": 14.95
+"2027-01-01": 14.95,
+"2027-01-02": 14.95
 },
 "https://www.golflocker.com/FootJoy-WeatherSof-Womens-Golf-Gloves-Prior-Generation": {
-"2027-01-01": 6.95
+"2027-01-01": 6.95,
+"2027-01-02": 6.95
 },
 "https://www.golflocker.com/FootJoy-Womens-Lightweight-Track-Golf-Jackets": {
-"2027-01-01": 19.95
+"2027-01-01": 19.95,
+"2027-01-02": 19.95
 },
 "https://www.golflocker.com/FootJoy-Womens-Pocket-Trim-Knit-Golf-Skorts": {
-"2027-01-01": 14.95
+"2027-01-01": 14.95,
+"2027-01-02": 14.95
 },
 "https://www.golflocker.com/Nike-Ace-Summerlite-Womens-Spikeless-Golf-Shoes": {
-"2027-01-01": 39.95
+"2027-01-01": 39.95,
+"2027-01-02": 39.95
 },
 "https://www.golflocker.com/Puma-ProAdapt-Alphacat-Spikeless-Golf-Shoes": {
-"2027-01-01": 49.95
+"2027-01-01": 49.95,
+"2027-01-02": 49.95
 },
 "https://www.golflocker.com/TravisMathew-Womens-Pearly-Shells-Casual-Shorts": {
-"2027-01-01": 19.95
+"2027-01-01": 19.95,
+"2027-01-02": 19.95
 },
 "https://www.golflocker.com/golf-gloves/footjoy-stasof-golf-gloves": {
-"2027-01-01": 14.95
+"2027-01-01": 14.95,
+"2027-01-02": 14.95
 },
 "https://www.golftiniwear.com/collections/sale/products/celebration-skort": {
 "2026-12-26": 60.0
@@ -1490,17 +1501,24 @@
 "2027-01-01": 299.99
 },
 "https://www.mortongolfsales.com/adidas-womens-performance-polo-special-offer/": {
-"2026-12-31": 39.99
+"2026-12-31": 39.99,
+"2027-01-02": 39.99
 },
 "https://www.mortongolfsales.com/ai-navigator-gps/": {
-"2027-01-01": 1895.0
+"2027-01-01": 1895.0,
+"2027-01-02": 1895.0
 },
 "https://www.mortongolfsales.com/blue-tees-series-3-max-plus-laser-rangefinder/": {
-"2026-12-31": 199.99
+"2026-12-31": 199.99,
+"2027-01-02": 199.99
 },
 "https://www.mortongolfsales.com/bushnell-a1-slope-laser-rangefinder/": {
 "2026-12-31": 249.99,
-"2027-01-01": 249.99
+"2027-01-01": 249.99,
+"2027-01-02": 249.99
+},
+"https://www.mortongolfsales.com/bushnell-phantom-3-slope-handheld-gps/": {
+"2027-01-02": 139.99
 },
 "https://www.mortongolfsales.com/bushnell-prox3-link-golf-laser-rangefinder/": {
 "2026-12-31": 499.99,
@@ -1513,13 +1531,16 @@
 "2027-01-01": 399.99
 },
 "https://www.mortongolfsales.com/ping-golf-womens-g-le2-driver/": {
-"2026-12-31": 199.99
+"2026-12-31": 199.99,
+"2027-01-02": 199.99
 },
 "https://www.mortongolfsales.com/ping-golf-womens-g-le2-hybrids/": {
-"2026-12-31": 99.99
+"2026-12-31": 99.99,
+"2027-01-02": 99.99
 },
 "https://www.mortongolfsales.com/ping-golf-womens-g-le2-putters-anser/": {
-"2026-12-31": 119.99
+"2026-12-31": 119.99,
+"2027-01-02": 119.99
 },
 "https://www.mortongolfsales.com/titleist-gt1-dr/": {
 "2027-01-01": 449.99
@@ -1532,13 +1553,15 @@
 "2026-12-28": 179.0,
 "2026-12-29": 179.0,
 "2026-12-31": 179,
-"2027-01-01": 179
+"2027-01-01": 179,
+"2027-01-02": 179
 },
 "https://www.motocaddy.us/pro-5000-laser-rangefinder": {
 "2026-12-25": 99.0,
 "2026-12-28": 99.0,
 "2026-12-29": 99.0,
-"2027-01-01": 99
+"2027-01-01": 99,
+"2027-01-02": 99
 },
 "https://www.motocaddy.us/qb2-push-trolley": {
 "2026-12-25": 199.0,
@@ -1546,7 +1569,8 @@
 "2026-12-28": 199.0,
 "2026-12-29": 199.0,
 "2026-12-31": 199,
-"2027-01-01": 199
+"2027-01-01": 199,
+"2027-01-02": 199
 },
 "https://www.motogolf.com/products/motocaddy-m1-lithium-electric-golf-caddy": {
 "2026-12-25": 899.0
@@ -1699,6 +1723,9 @@
 "https://www.puetzgolf.com/catalog/product/view/id/114804/s/xxio-prime-12-driver/category/1497/": {
 "2026-12-29": 499.99
 },
+"https://www.puetzgolf.com/catalog/product/view/id/136153/s/rapsodo-mlm2pro-launch-monitor/category/171/": {
+"2027-01-02": 549.99
+},
 "https://www.puetzgolf.com/closeout/sale-accessories/blue-tees-series-4-ultra-rangefinder-series-4-ultra-rangefinder": {
 "2026-12-22": 199.99
 },
@@ -1708,10 +1735,12 @@
 "https://www.puetzgolf.com/closeout/sale-accessories/bushnell-wingman-2-gps-golf-speaker-156496": {
 "2026-12-22": 99.99,
 "2026-12-31": 99.99,
-"2027-01-01": 99.99
+"2027-01-01": 99.99,
+"2027-01-02": 99.99
 },
 "https://www.puetzgolf.com/closeout/sale-accessories/cybercart-electric-cart-cybercart-electric-cart": {
-"2026-12-31": 1379.0
+"2026-12-31": 1379.0,
+"2027-01-02": 1379.0
 },
 "https://www.puetzgolf.com/closeout/sale-accessories/footjoy-slightly-blemished-stasof-women-s-golf-glove-various": {
 "2026-12-31": 11.99,
@@ -1724,11 +1753,15 @@
 "2026-12-31": 99.99,
 "2027-01-01": 99.99
 },
+"https://www.puetzgolf.com/closeout/sale-accessories/w-sport-glove-233-6-pack-w-sport-glove-233-6-pack": {
+"2027-01-02": 126.99
+},
 "https://www.puetzgolf.com/closeout/sale-apparel/18-greens-junior-solid-sweatshirt": {
 "2027-01-01": 19.99
 },
 "https://www.puetzgolf.com/closeout/sale-apparel/puma-101-evo-pant-puma-101-evo-pant": {
-"2027-01-01": 49.86
+"2027-01-01": 49.86,
+"2027-01-02": 49.86
 },
 "https://www.puetzgolf.com/closeout/sale-apparel/sale-mens/sale-polos-shirts/gn-co-solid-polo-gn-c-o-solid-polo": {
 "2026-12-31": 34.95
@@ -1737,29 +1770,36 @@
 "2026-12-31": 59.99
 },
 "https://www.puetzgolf.com/closeout/sale-apparel/san-soleil-co-print-ls-mock-san-soleil-c-o-print-l-s-mock": {
-"2027-01-01": 39.99
+"2027-01-01": 39.99,
+"2027-01-02": 39.99
 },
 "https://www.puetzgolf.com/closeout/sale-clubs/rogue-st-max-g2-fairway-rogue-st-max-g2-fairway": {
 "2026-12-30": 129.99,
 "2027-01-01": 129.99
+},
+"https://www.puetzgolf.com/closeout/sale-clubs/xxio-12-driver-99012": {
+"2027-01-02": 299.99
 },
 "https://www.puetzgolf.com/closeout/sale-clubs/xxio-12-fairway-wood": {
 "2026-12-31": 169.99
 },
 "https://www.puetzgolf.com/closeout/sale-clubs/xxio-12-ladies-fairway-wood": {
 "2026-12-31": 169.99,
-"2027-01-01": 169.99
+"2027-01-01": 169.99,
+"2027-01-02": 169.99
 },
 "https://www.puetzgolf.com/closeout/sale-clubs/xxio-x-blade-putter": {
 "2026-12-29": 149.99,
 "2026-12-31": 149.99,
-"2027-01-01": 149.99
+"2027-01-01": 149.99,
+"2027-01-02": 149.99
 },
 "https://www.puetzgolf.com/closeout/sale-golf-bags/26-matchplay-4-way-stand-26-matchplay-4-way-stand": {
 "2026-12-26": 279.99,
 "2026-12-30": 279.99,
 "2026-12-31": 279.99,
-"2027-01-01": 279.99
+"2027-01-01": 279.99,
+"2027-01-02": 279.99
 },
 "https://www.puetzgolf.com/closeout/sale-golf-bags/anyday-7-way-stand-bag-anyday-7-way-stand-bag": {
 "2026-12-22": 314.99
@@ -1771,13 +1811,15 @@
 "2026-12-22": 149.99,
 "2026-12-29": 149.99,
 "2026-12-31": 149.99,
-"2027-01-01": 149.99
+"2027-01-01": 149.99,
+"2027-01-02": 149.99
 },
 "https://www.puetzgolf.com/closeout/sale-golf-bags/xxio-x143-lightweight-women-s-cart-bag-2022": {
 "2026-12-22": 199.99,
 "2026-12-30": 199.99,
 "2026-12-31": 199.99,
-"2027-01-01": 199.99
+"2027-01-01": 199.99,
+"2027-01-02": 199.99
 },
 "https://www.puetzgolf.com/closeout/sale-golf-shoes/puma-avant-whtashblue-puma-avant-wht-ash-blue": {
 "2026-12-26": 64.99
@@ -1786,7 +1828,8 @@
 "2026-12-22": 29.99,
 "2026-12-30": 29.99,
 "2026-12-31": 29.99,
-"2027-01-01": 29.99
+"2027-01-01": 29.99,
+"2027-01-02": 29.99
 },
 "https://www.puetzgolf.com/closeout/sale-golf-shoes/w-fj-flex-greywhite-95766-w-fj-flex-grey-white-95766": {
 "2026-12-22": 29.99,
@@ -1799,14 +1842,16 @@
 "2026-12-22": 29.99,
 "2026-12-29": 29.99,
 "2026-12-31": 29.99,
-"2027-01-01": 29.99
+"2027-01-01": 29.99,
+"2027-01-02": 29.99
 },
 "https://www.puetzgolf.com/closeout/sale-golf-shoes/w-go-golf-max-2-splash-grey-w-go-golf-max-2-splash-grey": {
 "2026-12-22": 29.99,
 "2026-12-29": 29.99,
 "2026-12-30": 29.99,
 "2026-12-31": 29.99,
-"2027-01-01": 29.99
+"2027-01-01": 29.99,
+"2027-01-02": 29.99
 },
 "https://www.puetzgolf.com/closeout/sale-golf-shoes/w-premiere-whtleopard-99042-w-premiere-whtleopard-99042": {
 "2026-12-22": 89.86,
@@ -1840,7 +1885,8 @@
 "2026-12-28": 199.99
 },
 "https://www.puetzgolf.com/year-end-blowout-sale/nike-ace-10-women-s-shorts": {
-"2026-12-31": 34.99
+"2026-12-31": 34.99,
+"2027-01-02": 34.99
 },
 "https://www.pumagolf.com/products/fusion-crush-sport-wide-golf-shoes": {
 "2026-12-26": 49.99
@@ -1938,6 +1984,9 @@
 "https://www.tgw.com/p/adidas-mens-mc-z-traxion-sl-golf-shoes/-/YT0xMDExNjAz": {
 "2026-12-23": 89.99
 },
+"https://www.tgw.com/p/adidas-mens-originals-samba-golf-shoes/-/YT0xMDExODI1": {
+"2027-01-02": 69.99
+},
 "https://www.tgw.com/p/adidas-mens-s2g-24-sl-golf-shoes/-/YT0zMDI2NTE4": {
 "2026-12-23": 42.99
 },
@@ -1976,14 +2025,26 @@
 "2026-12-23": 297.49
 },
 "https://www.tgw.com/p/cobra-mens-darkspeed-adapt-ls-driver/-/YT0xMDEyMDE4": {
-"2026-12-22": 299.0
+"2026-12-22": 299.0,
+"2027-01-02": 299.0
 },
 "https://www.tgw.com/p/cobra-mens-darkspeed-adapt-maxd-driver/-/YT0xMDEyMDE5": {
-"2026-12-22": 299.0
+"2026-12-22": 299.0,
+"2027-01-02": 299.0
 },
 "https://www.tgw.com/p/cobra-mens-darkspeed-adapt-maxk-driver/-/YT0xMDEyMDIz": {
 "2026-12-29": 299.0,
-"2026-12-31": 299.0
+"2026-12-31": 299.0,
+"2027-01-02": 299.0
+},
+"https://www.tgw.com/p/footjoy-mens-1-2-zip-golf-windshirt-previous-season-style/-/YT0xMDEzMTE4": {
+"2027-01-02": 42.5
+},
+"https://www.tgw.com/p/footjoy-mens-fj-fuel-golf-shoes-previous-season-style/-/YT0xMDExOTE3": {
+"2027-01-02": 79.95
+},
+"https://www.tgw.com/p/footjoy-mens-hydro-tour-golf-rain-jacket/-/YT0xMDEyNTcz": {
+"2027-01-02": 162.5
 },
 "https://www.tgw.com/p/footjoy-mens-thermoseries-hybrid-golf-jacket-previous-season-style/-/YT0xMDEyNjE4": {
 "2027-01-01": 92.5
@@ -2003,11 +2064,13 @@
 },
 "https://www.tgw.com/p/footjoy-womens-sleeveless-print-golf-shirt-previous-season-style/-/YT0zMDI2ODU5": {
 "2026-12-31": 40.0,
-"2027-01-01": 40.0
+"2027-01-01": 40.0,
+"2027-01-02": 40.0
 },
 "https://www.tgw.com/p/footjoy-womens-traditions-golf-shoes-previous-season-style/-/YT0xMDA2NTM5": {
 "2026-12-31": 79.95,
-"2027-01-01": 79.95
+"2027-01-01": 79.95,
+"2027-01-02": 79.95
 },
 "https://www.tgw.com/p/footjoy-womens-traditions-golf-shoes-previous-season-style/-/YT0zMDI2NTkx": {
 "2026-12-23": 59.99
@@ -2090,15 +2153,23 @@
 "2026-12-31": 189.99
 },
 "https://www.tgw.com/p/sun-mountain-2026-eclipse-45-vlo-golf-stand-bag/-/YT0zMDI2ODQ5": {
-"2027-01-01": 209.95
+"2027-01-01": 209.95,
+"2027-01-02": 209.95
 },
 "https://www.tgw.com/p/taylormade-2025-cart-lite-golf-cart-bag/-/YT0xMDEwMzcz": {
 "2026-12-22": 195.49,
 "2026-12-23": 195.49,
 "2026-12-31": 195.49
 },
+"https://www.tgw.com/p/taylormade-2026-tp5-golf-ball/-/YT0xMDEzMzU2": {
+"2027-01-02": 49.99
+},
+"https://www.tgw.com/p/taylormade-2026-tp5-pix-golf-ball/-/YT0xMDEzMzU0": {
+"2027-01-02": 49.99
+},
 "https://www.tgw.com/p/taylormade-2026-tp5x-performance-stripe-6-ball-pack-golf-balls/-/YT0zMDI2ODMy": {
-"2027-01-01": 24.99
+"2027-01-01": 24.99,
+"2027-01-02": 24.99
 },
 "https://www.tgw.com/p/taylormade-2026-tp5x-personalized-logo-white-golf-ball/-/YT0xMDEzNjQ2": {
 "2027-01-01": 49.99
@@ -2125,6 +2196,9 @@
 "2026-12-29": 89.99,
 "2026-12-30": 89.99
 },
+"https://www.worldwidegolfshops.com/antigua-womens-cinch-skort-100003376/p": {
+"2027-01-02": 11.99
+},
 "https://www.worldwidegolfshops.com/asics-mens-gel-course-glide-spikeless-golf-shoes-10147435/p": {
 "2026-12-21": 59.99
 },
@@ -2146,11 +2220,20 @@
 "https://www.worldwidegolfshops.com/ben-hogan-womens-colorblock-waist-length-sleeveless-polo-10548727/p": {
 "2026-12-31": 19.59
 },
+"https://www.worldwidegolfshops.com/ben-hogan-womens-leaf-print-sleeveless-1-2-zip-mock-neck-top-10532963/p": {
+"2027-01-02": 6.29
+},
 "https://www.worldwidegolfshops.com/ben-hogan-womens-textured-sleeveless-1-4-zip-polo-10548724/p": {
 "2026-12-31": 18.19
 },
+"https://www.worldwidegolfshops.com/ben-hogan-womens-ventilation-solid-sleeveless-polo-800007540/p": {
+"2027-01-02": 4.89
+},
 "https://www.worldwidegolfshops.com/bennington-quiet-organizer-14-lite-cart-bag-10142333/p": {
 "2026-12-21": 259.99
+},
+"https://www.worldwidegolfshops.com/bennington-trolley-cart-bag-10142331/p": {
+"2027-01-02": 179.99
 },
 "https://www.worldwidegolfshops.com/bennington-womens-players-lite-cart-bag-100011903/p": {
 "2026-12-21": 179.99
@@ -2159,6 +2242,9 @@
 "2026-12-21": 7.99,
 "2026-12-26": 7.99,
 "2026-12-27": 7.99
+},
+"https://www.worldwidegolfshops.com/callaway-apex-iron-set-500001109/p": {
+"2027-01-02": 614.99
 },
 "https://www.worldwidegolfshops.com/callaway-chase-14-cart-bag-10542005/p": {
 "2026-12-21": 189.99
@@ -2173,7 +2259,11 @@
 "2026-12-21": 229.99
 },
 "https://www.worldwidegolfshops.com/callaway-great-big-bertha-fairway-320000814/p": {
-"2027-01-01": 229.99
+"2027-01-01": 229.99,
+"2027-01-02": 230.99
+},
+"https://www.worldwidegolfshops.com/callaway-great-big-bertha-hybrid-320000816/p": {
+"2027-01-02": 149.99
 },
 "https://www.worldwidegolfshops.com/callaway-mens-fairway-14-stand-bag-10542007/p": {
 "2026-12-21": 249.99
@@ -2198,7 +2288,8 @@
 },
 "https://www.worldwidegolfshops.com/clicgear-model-4-0-push-cart-600000660/p": {
 "2026-12-31": 269.99,
-"2027-01-01": 269.99
+"2027-01-01": 269.99,
+"2027-01-02": 269.99
 },
 "https://www.worldwidegolfshops.com/cobra-womens-darkspeed-hybrid-10503645/p": {
 "2027-01-01": 129.99
@@ -2243,13 +2334,15 @@
 "2026-12-26": 110.95
 },
 "https://www.worldwidegolfshops.com/footjoy-womens-leisure-slip_on-spikeless-golf-shoes-100011139/p": {
-"2027-01-01": 19.99
+"2027-01-01": 19.99,
+"2027-01-02": 19.99
 },
 "https://www.worldwidegolfshops.com/footjoy-womens-open-v-neck-polo-10548673/p": {
 "2026-12-21": 53.95
 },
 "https://www.worldwidegolfshops.com/footjoy-womens-pro-sl-spikeless-golf-shoes-300000197/p": {
-"2027-01-01": 39.99
+"2027-01-01": 39.99,
+"2027-01-02": 39.99
 },
 "https://www.worldwidegolfshops.com/footjoy-womens-ribbed-collar-hoodie-10548659/p": {
 "2026-12-26": 74.95
@@ -2262,7 +2355,8 @@
 "2026-12-26": 42.95
 },
 "https://www.worldwidegolfshops.com/footjoy-womens-sport-retro-women-spikeless-golf-shoes-200000651/p": {
-"2027-01-01": 29.99
+"2027-01-01": 29.99,
+"2027-01-02": 29.99
 },
 "https://www.worldwidegolfshops.com/footjoy-womens-stripe-polo-10548670/p": {
 "2026-12-21": 53.95
@@ -2274,6 +2368,9 @@
 "2026-12-21": 11.99,
 "2026-12-26": 11.99
 },
+"https://www.worldwidegolfshops.com/haas-jordan-olympia-umbrella-200001466/p": {
+"2027-01-02": 7.99
+},
 "https://www.worldwidegolfshops.com/haas-jordan-valentina-umbrella-200001465/p": {
 "2026-12-21": 7.99,
 "2026-12-22": 7.99,
@@ -2284,16 +2381,19 @@
 "2026-12-28": 7.99,
 "2026-12-29": 7.99,
 "2026-12-30": 7.99,
-"2026-12-31": 7.99
+"2026-12-31": 7.99,
+"2027-01-02": 7.99
 },
 "https://www.worldwidegolfshops.com/ibkul-mens-solid-popcorn-stitch-hoodie-10516668/p": {
 "2026-12-26": 64.99
 },
 "https://www.worldwidegolfshops.com/jef-world-of-golf-easy-fold-push-cart-10133413/p": {
-"2027-01-01": 199.99
+"2027-01-01": 199.99,
+"2027-01-02": 199.99
 },
 "https://www.worldwidegolfshops.com/jef-world-of-golf-ez-fold-360-push-cart-200000939/p": {
-"2027-01-01": 199.99
+"2027-01-01": 199.99,
+"2027-01-02": 199.99
 },
 "https://www.worldwidegolfshops.com/leupold-gx-3c-rangefinder-600002129/p": {
 "2027-01-01": 199.99
@@ -2437,6 +2537,9 @@
 "https://www.worldwidegolfshops.com/srixon-womens-cabretta-golf-glove-500001947/p": {
 "2026-12-26": 14.99
 },
+"https://www.worldwidegolfshops.com/st--andrews-zippered-cover-golf-travel-bag-200001286/p": {
+"2027-01-02": 49.99
+},
 "https://www.worldwidegolfshops.com/straight-down-mens-challenger-golf-shoes-10550012/p": {
 "2026-12-27": 69.99,
 "2026-12-28": 69.99,
@@ -2478,7 +2581,8 @@
 "2026-12-28": 103.99,
 "2026-12-29": 103.99,
 "2026-12-30": 103.99,
-"2026-12-31": 103.99
+"2026-12-31": 103.99,
+"2027-01-02": 103.99
 },
 "https://www.worldwidegolfshops.com/sun-mountain-c130-cart-bag-10521527/p": {
 "2026-12-21": 259.99
@@ -2546,10 +2650,14 @@
 "2026-12-21": 14.99,
 "2026-12-26": 14.99
 },
+"https://www.worldwidegolfshops.com/zero-restriction-mens-windstopper-rain-gloves-pair-10146415/p": {
+"2027-01-02": 29.99
+},
 "https://www.wwgolf.com/callaway-cargo-cart-golf-bag-2025-white-orchid-petal-closeout/": {
 "2026-12-24": 229.99,
 "2026-12-26": 229.99,
-"2026-12-31": 229.99
+"2026-12-31": 229.99,
+"2027-01-02": 229.99
 },
 "https://www.wwgolf.com/callaway-hyperlite-zero-stand-bag-no-logo-closeout/": {
 "2026-12-24": 179.99,
@@ -2567,11 +2675,13 @@
 },
 "https://www.wwgolf.com/mizuno-pro-t-1-denim-copper-wedge/": {
 "2026-12-31": 129.99,
-"2027-01-01": 129.99
+"2027-01-01": 129.99,
+"2027-01-02": 129.99
 },
 "https://www.wwgolf.com/mizuno-t-3-black-ion-wedge/": {
 "2026-12-31": 129.99,
-"2027-01-01": 129.99
+"2027-01-01": 129.99,
+"2027-01-02": 129.99
 },
 "https://www.wwgolf.com/ogio-fuse-stand-bag-2025-closeout/": {
 "2026-12-24": 169.99,
@@ -2581,12 +2691,14 @@
 "https://www.wwgolf.com/ogio-woode-cart-golf-bag/": {
 "2026-12-24": 179.99,
 "2026-12-26": 179.99,
-"2026-12-31": 179.99
+"2026-12-31": 179.99,
+"2027-01-02": 179.99
 },
 "https://www.wwgolf.com/ogio-woode-hybrid-stand-golf-bag/": {
 "2026-12-24": 179.99,
 "2026-12-26": 179.99,
 "2026-12-31": 179.99,
-"2027-01-01": 179.99
+"2027-01-01": 179.99,
+"2027-01-02": 179.99
 }
 }
