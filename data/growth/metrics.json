@@ -1,52 +1,52 @@
 {
  "summary": {
-  "as_of": "2026-12-31T22:45:00-05:00",
-  "source": "Buffer list_posts(status=sent, dueAt from 12/17, includeMetrics; 156 posts, two pages) + get_aggregated_post_metrics per channel 7d and all-channel 28d (first sent post 12/22, so 28d = all history)",
+  "as_of": "2027-01-01T22:45:00-05:00",
+  "source": "Buffer list_posts(status=sent, dueAt from 12/19, includeMetrics; 164 posts, two pages) + get_aggregated_post_metrics per channel 7d and all-channel 28d (first sent post 12/22, so 28d = all history)",
   "note": "Metrics age rule applied: metricsUpdatedAt <1h after sentAt = 'not available'. Views = views (Instagram/TikTok/YouTube) or impressions (Facebook/X). Format: carousel = 8:00 AM 'Golf deals for' image post; short = 'Golf deals for' video (stopped from 12/24); other_* = other threads. Facebook carousel comments from 12/26 exclude our own first comment (comments_total_incl_ours keeps Buffer's raw number). Story-sticker reminders (other_story) are not scored. 12/29 on: reel_daily = the daily video version of the deals list. Instagram comment counts may include DEALS keyword comments; Buffer does not say who wrote them.",
   "aggregated_by_channel_7d": {
-   "window": "2026-12-25T03:44Z to 2027-01-01T03:44Z",
+   "window": "2026-12-26T03:45Z to 2027-01-02T03:45Z",
    "instagram": {
-    "posts": 21,
-    "views": 944,
-    "reach": 787,
-    "reactions": 10,
-    "comments": 7,
+    "posts": 24,
+    "views": 1187,
+    "reach": 1000,
+    "reactions": 12,
+    "comments": 8,
     "shares": 0,
     "saves": 0,
     "follows": 0,
-    "engagement_rate_pct": 2.16,
-    "avg_watch_sec": 6.87
+    "engagement_rate_pct": 2,
+    "avg_watch_sec": 5.92
    },
    "facebook": {
     "posts": 17,
-    "impressions": 773,
-    "reach": 723,
+    "impressions": 717,
+    "reach": 660,
     "reactions": 1,
-    "comments_raw": 7,
+    "comments_raw": 8,
     "shares": 0,
-    "clicks": 2,
-    "engagement_rate_pct": 1.03
+    "clicks": 5,
+    "engagement_rate_pct": 1.67
    },
    "tiktok": {
-    "posts": 13,
-    "views": 6107,
-    "reach": 4690,
-    "reactions": 75,
+    "posts": 14,
+    "views": 5768,
+    "reach": 4829,
+    "reactions": 58,
     "comments": 3,
     "shares": 2,
-    "engagement_rate_pct": 1.31,
-    "avg_watch_sec": 6.68
+    "engagement_rate_pct": 1.09,
+    "avg_watch_sec": 6.3
    },
    "youtube": {
-    "posts": 6,
-    "views": 1465,
-    "reactions": 2,
+    "posts": 5,
+    "views": 478,
+    "reactions": 0,
     "comments": 0,
-    "engagement_rate_pct": 0.14
+    "engagement_rate_pct": 0
    },
    "x": {
-    "posts": 12,
-    "impressions": 9,
+    "posts": 11,
+    "impressions": 8,
     "reactions": 0,
     "comments": 0,
     "reposts": 0,
@@ -56,18 +56,18 @@
   },
   "last_24h": {
    "instagram": {
-    "posts": 5,
-    "posts_with_metrics": 1,
+    "posts": 2,
+    "posts_with_metrics": 2,
     "views_or_impressions": 15,
-    "reach": 12,
-    "reactions": 0,
-    "comments_from_others": 0,
+    "reach": 8,
+    "reactions": 1,
+    "comments_from_others": 1,
     "shares": 0,
     "saves": 0,
     "clicks": 0
    },
    "facebook": {
-    "posts": 3,
+    "posts": 2,
     "posts_with_metrics": 0,
     "views_or_impressions": 0,
     "reach": 0,
@@ -78,7 +78,7 @@
     "clicks": 0
    },
    "tiktok": {
-    "posts": 3,
+    "posts": 2,
     "posts_with_metrics": 0,
     "views_or_impressions": 0,
     "reach": 0,
@@ -89,7 +89,7 @@
     "clicks": 0
    },
    "youtube": {
-    "posts": 1,
+    "posts": 0,
     "posts_with_metrics": 0,
     "views_or_impressions": 0,
     "reach": 0,
@@ -114,11 +114,11 @@
   "last_7d": {
    "instagram": {
     "posts": 24,
-    "posts_with_metrics": 20,
-    "views_or_impressions": 938,
-    "reach": 786,
-    "reactions": 10,
-    "comments_from_others": 7,
+    "posts_with_metrics": 24,
+    "views_or_impressions": 1187,
+    "reach": 1000,
+    "reactions": 12,
+    "comments_from_others": 8,
     "shares": 0,
     "saves": 0,
     "clicks": 0
@@ -126,40 +126,40 @@
    "facebook": {
     "posts": 17,
     "posts_with_metrics": 14,
-    "views_or_impressions": 773,
-    "reach": 723,
+    "views_or_impressions": 717,
+    "reach": 660,
     "reactions": 1,
     "comments_from_others": 2,
     "shares": 0,
     "saves": 0,
-    "clicks": 2
+    "clicks": 5
    },
    "tiktok": {
     "posts": 16,
-    "posts_with_metrics": 13,
-    "views_or_impressions": 6107,
-    "reach": 4690,
-    "reactions": 75,
+    "posts_with_metrics": 14,
+    "views_or_impressions": 5768,
+    "reach": 4829,
+    "reactions": 58,
     "comments_from_others": 3,
     "shares": 2,
     "saves": 0,
     "clicks": 0
    },
    "youtube": {
-    "posts": 6,
+    "posts": 5,
     "posts_with_metrics": 5,
-    "views_or_impressions": 1465,
+    "views_or_impressions": 478,
     "reach": 0,
-    "reactions": 2,
+    "reactions": 0,
     "comments_from_others": 0,
     "shares": 0,
     "saves": 0,
     "clicks": 0
    },
    "x": {
-    "posts": 12,
-    "posts_with_metrics": 11,
-    "views_or_impressions": 9,
+    "posts": 11,
+    "posts_with_metrics": 10,
+    "views_or_impressions": 8,
     "reach": 0,
     "reactions": 0,
     "comments_from_others": 0,
@@ -173,26 +173,26 @@
    "channel": "tiktok",
    "date": "2026-12-28",
    "format": "other_image",
-   "views": 1380,
+   "views": 1403,
    "first_line": "What drivers do tour pros use? Not always new ones. 5 old drivers that won on the PGA Tour"
   },
   "worst_post": {
-   "id": "6b2fae101190b2fe8403563a",
-   "channel": "x",
-   "date": "2026-12-26",
+   "id": "6b339b5d7e0aa6b99b237e61",
+   "channel": "facebook",
+   "date": "2026-12-29",
    "format": "carousel",
    "views": 0,
-   "first_line": "Golf deals for 12/26/2026:"
+   "first_line": "Golf deals for 12/29/2026: the biggest markdowns on golf clubs, clothing, shoes, accessori"
   },
   "format_by_channel": {
    "facebook/carousel": {
-    "n": 9,
+    "n": 10,
     "avg_views": 4.4,
-    "median": 2
+    "median": 2.0
    },
    "facebook/other_image": {
     "n": 4,
-    "avg_views": 8.0,
+    "avg_views": 8.2,
     "median": 8.5
    },
    "facebook/other_text": {
@@ -201,14 +201,14 @@
     "median": 97
    },
    "facebook/other_video": {
-    "n": 12,
-    "avg_views": 193.7,
-    "median": 226.5
+    "n": 13,
+    "avg_views": 191.0,
+    "median": 225
    },
    "facebook/reel_daily": {
-    "n": 2,
-    "avg_views": 81.5,
-    "median": 81.5
+    "n": 3,
+    "avg_views": 57.0,
+    "median": 21
    },
    "facebook/short": {
     "n": 2,
@@ -216,24 +216,24 @@
     "median": 88.0
    },
    "instagram/carousel": {
-    "n": 9,
-    "avg_views": 15.2,
-    "median": 16
+    "n": 11,
+    "avg_views": 13.9,
+    "median": 15
    },
    "instagram/other_image": {
     "n": 6,
-    "avg_views": 39.5,
+    "avg_views": 39.7,
     "median": 40.0
    },
    "instagram/other_video": {
-    "n": 18,
-    "avg_views": 84.9,
-    "median": 83.0
+    "n": 20,
+    "avg_views": 94.5,
+    "median": 103.0
    },
    "instagram/reel_daily": {
-    "n": 2,
-    "avg_views": 17.5,
-    "median": 17.5
+    "n": 4,
+    "avg_views": 12.5,
+    "median": 8.5
    },
    "instagram/short": {
     "n": 2,
@@ -241,34 +241,34 @@
     "median": 8.5
    },
    "tiktok/carousel": {
-    "n": 7,
-    "avg_views": 267.0,
-    "median": 125
+    "n": 8,
+    "avg_views": 245.4,
+    "median": 113.5
    },
    "tiktok/other_image": {
     "n": 5,
-    "avg_views": 1083.6,
-    "median": 1303
+    "avg_views": 1101.4,
+    "median": 1338
    },
    "tiktok/other_video": {
-    "n": 10,
-    "avg_views": 64.6,
-    "median": 48.5
+    "n": 11,
+    "avg_views": 81.4,
+    "median": 94
    },
    "tiktok/reel_daily": {
-    "n": 2,
-    "avg_views": 104.5,
-    "median": 104.5
+    "n": 3,
+    "avg_views": 102.7,
+    "median": 99
    },
    "tiktok/short": {
     "n": 2,
-    "avg_views": 80.0,
-    "median": 80.0
+    "avg_views": 80.5,
+    "median": 80.5
    },
    "x/carousel": {
-    "n": 9,
-    "avg_views": 0.7,
-    "median": 0
+    "n": 10,
+    "avg_views": 0.8,
+    "median": 0.5
    },
    "x/other_image": {
     "n": 6,
@@ -291,9 +291,9 @@
     "median": 0.5
    },
    "youtube/other_video": {
-    "n": 8,
-    "avg_views": 638.1,
-    "median": 649.0
+    "n": 9,
+    "avg_views": 577.1,
+    "median": 255
    },
    "youtube/short": {
     "n": 1,
@@ -302,174 +302,6 @@
    }
   },
   "carousel_history": [
-   {
-    "date": "2026-12-22",
-    "channel": "x",
-    "posted": "08:00",
-    "views": 0,
-    "clicks": 0
-   },
-   {
-    "date": "2026-12-22",
-    "channel": "facebook",
-    "posted": "08:00",
-    "views": 25,
-    "clicks": 1
-   },
-   {
-    "date": "2026-12-22",
-    "channel": "instagram",
-    "posted": "08:01",
-    "views": 2,
-    "clicks": null
-   },
-   {
-    "date": "2026-12-22",
-    "channel": "tiktok",
-    "posted": "08:02",
-    "views": 102,
-    "clicks": null
-   },
-   {
-    "date": "2026-12-23",
-    "channel": "x",
-    "posted": "08:00",
-    "views": "not available",
-    "clicks": null
-   },
-   {
-    "date": "2026-12-23",
-    "channel": "facebook",
-    "posted": "08:00",
-    "views": "not available",
-    "clicks": null
-   },
-   {
-    "date": "2026-12-23",
-    "channel": "tiktok",
-    "posted": "08:02",
-    "views": "not available",
-    "clicks": null
-   },
-   {
-    "date": "2026-12-23",
-    "channel": "instagram",
-    "posted": "08:02",
-    "views": "not available",
-    "clicks": null
-   },
-   {
-    "date": "2026-12-23",
-    "channel": "x",
-    "posted": "11:15",
-    "views": 0,
-    "clicks": 0
-   },
-   {
-    "date": "2026-12-23",
-    "channel": "facebook",
-    "posted": "11:15",
-    "views": 7,
-    "clicks": 0
-   },
-   {
-    "date": "2026-12-23",
-    "channel": "instagram",
-    "posted": "11:16",
-    "views": 15,
-    "clicks": null
-   },
-   {
-    "date": "2026-12-23",
-    "channel": "tiktok",
-    "posted": "11:17",
-    "views": 98,
-    "clicks": null
-   },
-   {
-    "date": "2026-12-24",
-    "channel": "x",
-    "posted": "08:00",
-    "views": 2,
-    "clicks": 0
-   },
-   {
-    "date": "2026-12-24",
-    "channel": "facebook",
-    "posted": "08:00",
-    "views": 1,
-    "clicks": 0
-   },
-   {
-    "date": "2026-12-24",
-    "channel": "tiktok",
-    "posted": "08:01",
-    "views": 4,
-    "clicks": null
-   },
-   {
-    "date": "2026-12-24",
-    "channel": "instagram",
-    "posted": "08:04",
-    "views": 26,
-    "clicks": null
-   },
-   {
-    "date": "2026-12-25",
-    "channel": "x",
-    "posted": "08:00",
-    "views": 1,
-    "clicks": 0
-   },
-   {
-    "date": "2026-12-25",
-    "channel": "facebook",
-    "posted": "08:00",
-    "views": 2,
-    "clicks": 0
-   },
-   {
-    "date": "2026-12-25",
-    "channel": "instagram",
-    "posted": "08:01",
-    "views": 19,
-    "clicks": null
-   },
-   {
-    "date": "2026-12-25",
-    "channel": "tiktok",
-    "posted": "08:01",
-    "views": 719,
-    "clicks": null
-   },
-   {
-    "date": "2026-12-26",
-    "channel": "x",
-    "posted": "08:00",
-    "views": 0,
-    "clicks": 0
-   },
-   {
-    "date": "2026-12-26",
-    "channel": "facebook",
-    "posted": "08:00",
-    "views": 2,
-    "clicks": 0
-   },
-   {
-    "date": "2026-12-26",
-    "channel": "instagram",
-    "posted": "08:01",
-    "views": 20,
-    "clicks": null
-   },
-   {
-    "date": "2026-12-26",
-    "channel": "tiktok",
-    "posted": "08:01",
-    "views": 125,
-    "clicks": null
-   },
    {
     "date": "2026-12-27",
     "channel": "x",
@@ -565,14 +397,14 @@
     "date": "2026-12-30",
     "channel": "facebook",
     "posted": "08:01",
-    "views": 0,
-    "clicks": 0
+    "views": 4,
+    "clicks": 2
    },
    {
     "date": "2026-12-30",
     "channel": "tiktok",
     "posted": "08:02",
-    "views": 283,
+    "views": 289,
     "clicks": null
    },
    {
@@ -586,33 +418,61 @@
     "date": "2026-12-31",
     "channel": "x",
     "posted": "19:00",
-    "views": "not available",
-    "clicks": null
+    "views": 2,
+    "clicks": 0
    },
    {
     "date": "2026-12-31",
     "channel": "facebook",
     "posted": "19:00",
-    "views": "not available",
-    "clicks": null
+    "views": 0,
+    "clicks": 0
    },
    {
     "date": "2026-12-31",
     "channel": "tiktok",
     "posted": "19:02",
-    "views": "not available",
+    "views": 96,
     "clicks": null
    },
    {
     "date": "2026-12-31",
     "channel": "instagram",
     "posted": "19:03",
+    "views": 5,
+    "clicks": null
+   },
+   {
+    "date": "2027-01-01",
+    "channel": "x",
+    "posted": "08:00",
     "views": "not available",
+    "clicks": null
+   },
+   {
+    "date": "2027-01-01",
+    "channel": "facebook",
+    "posted": "08:00",
+    "views": "not available",
+    "clicks": null
+   },
+   {
+    "date": "2027-01-01",
+    "channel": "tiktok",
+    "posted": "08:01",
+    "views": "not available",
+    "clicks": null
+   },
+   {
+    "date": "2027-01-01",
+    "channel": "instagram",
+    "posted": "08:02",
+    "views": 11,
     "clicks": null
    }
   ],
   "best_times_by_hour_et": {
-   "note": "Carousels are scheduled at 08:00; the 12/31 one went out at 19:00 ET. One late send is not enough to compare times."
+   "note": "Carousels have nearly all gone at 08:00 (one late send, 12/31), and other formats have too few posts per hour, so no time comparison yet."
   },
   "top_posts": [
    {
@@ -620,7 +480,7 @@
     "channel": "tiktok",
     "date": "2026-12-28",
     "format": "other_image",
-    "views": 1380,
+    "views": 1403,
     "first_line": "What drivers do tour pros use? Not always new ones. 5 old drivers that won on the PGA Tour"
    },
    {
@@ -628,24 +488,8 @@
     "channel": "tiktok",
     "date": "2026-12-26",
     "format": "other_image",
-    "views": 1303,
+    "views": 1338,
     "first_line": "New golf clubs for 2027: what they cost and when you can buy them. Tour Edge Exotics reach"
-   },
-   {
-    "id": "6b2c331b2880381f1911731d",
-    "channel": "youtube",
-    "date": "2026-12-25",
-    "format": "other_video",
-    "views": 1074,
-    "first_line": "Golfers on Christmas morning: new golf balls at 7:01 AM, one little swing at 7:02 AM. Hi-V"
-   },
-   {
-    "id": "6b2e552120526577bb5149c4",
-    "channel": "tiktok",
-    "date": "2026-12-25",
-    "format": "carousel",
-    "views": 719,
-    "first_line": "Golf deals for 12/25/2026: the biggest markdowns on golf clubs, clothing, shoes, accessori"
    },
    {
     "id": "6b30f8d77ef1858d8510fd82",
@@ -660,18 +504,26 @@
     "channel": "tiktok",
     "date": "2026-12-30",
     "format": "other_image",
-    "views": 535,
+    "views": 585,
     "first_line": "What putters do tour pros use? One model won 11 times on the PGA Tour in 2026. Which one w"
+   },
+   {
+    "id": "6b3138073e18cd5004c07a49",
+    "channel": "tiktok",
+    "date": "2026-12-27",
+    "format": "other_image",
+    "views": 463,
+    "first_line": "New NBA putters from L.A.B. Golf cost $1,500 each, and the plain version is $499. Eight te"
    }
   ],
-  "posts_recorded": 156,
-  "posts_with_metrics": 133,
+  "posts_recorded": 164,
+  "posts_with_metrics": 147,
   "site_clicks": "not available: no report files (history.csv / reports/) reachable",
   "aggregated_all_channels_28d": {
-   "posts": 143,
-   "reactions": 184,
-   "comments": 18,
-   "engagement_rate_pct": 1.12
+   "posts": 154,
+   "reactions": 194,
+   "comments_raw": 20,
+   "engagement_rate_pct": 1.13
   },
   "tiktok_carousel_by_hashtags": {
    "#ad #golf #golftok #golfdeals #golfgifts": {
@@ -687,8 +539,8 @@
     "median": 125
    },
    "#ad #golfdeals #golfclubs #golfgear #golftok": {
-    "n": 1,
-    "median": 180
+    "n": 2,
+    "median": 135.5
    }
   }
  },
@@ -718,7 +570,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.689Z",
    "sent_at": "2026-12-22T13:00:08.865Z"
   },
   {
@@ -746,7 +598,7 @@
     "shares": 0,
     "clicks": 1
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.711Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.479Z",
    "sent_at": "2026-12-22T13:00:42.065Z"
   },
   {
@@ -778,7 +630,7 @@
     "follows": 0,
     "reach": 2
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.216Z",
+   "metrics_updated_at": "2027-01-01T07:46:25.276Z",
    "sent_at": "2026-12-22T13:01:11.018Z"
   },
   {
@@ -807,10 +659,10 @@
     "views": 102,
     "shares": 1,
     "reach": 97,
-    "totalTimeWatched": 13.57,
-    "averageTimeWatched": 7.75
+    "totalTimeWatched": 13.07,
+    "averageTimeWatched": 7.47
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-22T13:02:36.057Z"
   },
   {
@@ -856,7 +708,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.689Z",
    "sent_at": "2026-12-22T15:30:42.497Z"
   },
   {
@@ -881,7 +733,7 @@
     "shares": 0,
     "clicks": 2
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.711Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.479Z",
    "sent_at": "2026-12-22T15:31:07.850Z"
   },
   {
@@ -908,7 +760,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.689Z",
    "sent_at": "2026-12-22T17:30:46.507Z"
   },
   {
@@ -936,7 +788,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.711Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.479Z",
    "sent_at": "2026-12-22T17:31:24.151Z"
   },
   {
@@ -965,10 +817,10 @@
     "views": 70,
     "shares": 0,
     "reach": 70,
-    "totalTimeWatched": 2.28,
-    "averageTimeWatched": 1.85
+    "totalTimeWatched": 2.12,
+    "averageTimeWatched": 1.72
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-22T17:31:33.372Z"
   },
   {
@@ -1001,7 +853,7 @@
     "averageTimeWatched": 1.46,
     "reach": 8
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.218Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.318Z",
    "sent_at": "2026-12-22T17:31:53.124Z"
   },
   {
@@ -1025,9 +877,9 @@
     "reactions": 6,
     "comments": 0,
     "engagementRate": 0.48,
-    "views": 1241
+    "views": 1242
    },
-   "metrics_updated_at": "2026-12-31T11:40:11.395Z",
+   "metrics_updated_at": "2027-01-01T18:19:05.335Z",
    "sent_at": "2026-12-22T20:29:29.474Z"
   },
   {
@@ -1053,7 +905,7 @@
     "engagementRate": 0.39,
     "views": 1270
    },
-   "metrics_updated_at": "2026-12-31T11:40:11.395Z",
+   "metrics_updated_at": "2027-01-01T18:19:05.335Z",
    "sent_at": "2026-12-22T22:30:51.110Z"
   },
   {
@@ -1079,7 +931,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-22T22:30:51.570Z"
   },
   {
@@ -1107,7 +959,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.711Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.479Z",
    "sent_at": "2026-12-22T22:30:55.861Z"
   },
   {
@@ -1136,10 +988,10 @@
     "views": 111,
     "shares": 0,
     "reach": 106,
-    "totalTimeWatched": 5.25,
-    "averageTimeWatched": 2.72
+    "totalTimeWatched": 5.02,
+    "averageTimeWatched": 2.59
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-22T22:31:28.894Z"
   },
   {
@@ -1172,7 +1024,7 @@
     "averageTimeWatched": 4.93,
     "reach": 99
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.174Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.336Z",
    "sent_at": "2026-12-22T22:31:37.323Z"
   },
   {
@@ -1199,7 +1051,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-23T01:01:25.668Z"
   },
   {
@@ -1227,7 +1079,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.711Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.479Z",
    "sent_at": "2026-12-23T01:01:46.665Z"
   },
   {
@@ -1256,10 +1108,10 @@
     "views": 137,
     "shares": 0,
     "reach": 124,
-    "totalTimeWatched": 7.95,
-    "averageTimeWatched": 3.36
+    "totalTimeWatched": 7.62,
+    "averageTimeWatched": 3.22
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-23T01:03:07.357Z"
   },
   {
@@ -1292,7 +1144,7 @@
     "averageTimeWatched": 5.02,
     "reach": 16
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.155Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.322Z",
    "sent_at": "2026-12-23T01:03:32.316Z"
   },
   {
@@ -1405,7 +1257,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-23T14:02:31.900Z"
   },
   {
@@ -1433,7 +1285,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.711Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.479Z",
    "sent_at": "2026-12-23T14:02:55.623Z"
   },
   {
@@ -1465,7 +1317,7 @@
     "totalTimeWatched": 6.13,
     "averageTimeWatched": 3.48
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-23T14:04:52.591Z"
   },
   {
@@ -1498,7 +1350,7 @@
     "averageTimeWatched": 3.82,
     "reach": 15
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.177Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.374Z",
    "sent_at": "2026-12-23T14:08:33.328Z"
   },
   {
@@ -1524,7 +1376,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-23T15:30:58.442Z"
   },
   {
@@ -1578,13 +1430,13 @@
     "reactions": 9,
     "comments": 0,
     "engagementRate": 1.37,
-    "views": 655,
+    "views": 656,
     "shares": 0,
     "reach": 599,
     "totalTimeWatched": 102.37,
     "averageTimeWatched": 8.77
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-23T15:32:43.937Z"
   },
   {
@@ -1616,7 +1468,7 @@
     "follows": 0,
     "reach": 10
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.175Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.364Z",
    "sent_at": "2026-12-23T15:34:00.337Z"
   },
   {
@@ -1643,7 +1495,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-23T16:15:33.593Z"
   },
   {
@@ -1671,7 +1523,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.711Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.479Z",
    "sent_at": "2026-12-23T16:15:58.199Z"
   },
   {
@@ -1703,7 +1555,7 @@
     "follows": 0,
     "reach": 6
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.161Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.393Z",
    "sent_at": "2026-12-23T16:16:37.105Z"
   },
   {
@@ -1735,7 +1587,7 @@
     "totalTimeWatched": 4.73,
     "averageTimeWatched": 2.76
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-23T16:17:18.361Z"
   },
   {
@@ -1767,7 +1619,7 @@
     "averageTimeWatched": 9.03,
     "reach": 135
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.170Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.317Z",
    "sent_at": "2026-12-23T17:04:32.843Z"
   },
   {
@@ -1793,7 +1645,7 @@
     "engagementRate": 0,
     "views": 98
    },
-   "metrics_updated_at": "2026-12-31T11:40:11.395Z",
+   "metrics_updated_at": "2027-01-01T18:19:05.335Z",
    "sent_at": "2026-12-23T17:04:53.166Z"
   },
   {
@@ -1820,7 +1672,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-23T19:31:15.224Z"
   },
   {
@@ -1848,7 +1700,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.711Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.479Z",
    "sent_at": "2026-12-23T19:31:25.181Z"
   },
   {
@@ -1881,7 +1733,7 @@
     "averageTimeWatched": 2.75,
     "reach": 11
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.166Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.307Z",
    "sent_at": "2026-12-23T19:33:03.135Z"
   },
   {
@@ -1907,13 +1759,13 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "views": 90,
+    "views": 91,
     "shares": 0,
     "reach": 88,
     "totalTimeWatched": 3.37,
     "averageTimeWatched": 2.08
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-23T19:33:03.871Z"
   },
   {
@@ -1937,9 +1789,9 @@
     "reactions": 7,
     "comments": 0,
     "engagementRate": 0.65,
-    "views": 1073
+    "views": 1074
    },
-   "metrics_updated_at": "2026-12-31T11:40:11.395Z",
+   "metrics_updated_at": "2027-01-01T18:19:05.335Z",
    "sent_at": "2026-12-23T20:40:08.742Z"
   },
   {
@@ -1966,7 +1818,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-23T20:45:27.153Z"
   },
   {
@@ -1994,7 +1846,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.711Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-23T20:45:43.980Z"
   },
   {
@@ -2019,15 +1871,15 @@
    "metrics": {
     "reactions": 3,
     "comments": 0,
-    "engagementRate": 1.83,
-    "views": 171,
+    "engagementRate": 1.82,
+    "views": 172,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 20.7,
-    "averageTimeWatched": 7.57,
-    "reach": 164
+    "totalTimeWatched": 20.72,
+    "averageTimeWatched": 7.53,
+    "reach": 165
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.236Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.302Z",
    "sent_at": "2026-12-23T20:46:39.521Z"
   },
   {
@@ -2059,7 +1911,7 @@
     "totalTimeWatched": 0,
     "averageTimeWatched": 0
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-23T20:47:03.433Z"
   },
   {
@@ -2085,7 +1937,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-23T22:30:44.040Z"
   },
   {
@@ -2113,7 +1965,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.711Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-23T22:30:49.283Z"
   },
   {
@@ -2145,7 +1997,7 @@
     "totalTimeWatched": 0,
     "averageTimeWatched": 0.42
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-23T22:31:29.984Z"
   },
   {
@@ -2178,7 +2030,7 @@
     "averageTimeWatched": 8.16,
     "reach": 119
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.234Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.376Z",
    "sent_at": "2026-12-23T22:32:42.838Z"
   },
   {
@@ -2205,7 +2057,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-24T00:20:06.076Z"
   },
   {
@@ -2233,7 +2085,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.711Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-24T00:20:12.268Z"
   },
   {
@@ -2265,7 +2117,7 @@
     "totalTimeWatched": 0.02,
     "averageTimeWatched": 0.53
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-24T00:20:42.502Z"
   },
   {
@@ -2298,7 +2150,7 @@
     "averageTimeWatched": 4.05,
     "reach": 24
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.235Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.287Z",
    "sent_at": "2026-12-24T00:22:59.503Z"
   },
   {
@@ -2325,7 +2177,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-24T01:02:10.955Z"
   },
   {
@@ -2353,7 +2205,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.711Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-24T01:02:26.317Z"
   },
   {
@@ -2385,7 +2237,7 @@
     "totalTimeWatched": 0.03,
     "averageTimeWatched": 1.48
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-24T01:02:53.531Z"
   },
   {
@@ -2418,7 +2270,7 @@
     "averageTimeWatched": 2.61,
     "reach": 18
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.179Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.457Z",
    "sent_at": "2026-12-24T01:05:53.146Z"
   },
   {
@@ -2445,7 +2297,7 @@
     "impressions": 3,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-24T02:15:15.015Z"
   },
   {
@@ -2473,7 +2325,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.711Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-24T02:15:23.830Z"
   },
   {
@@ -2506,7 +2358,7 @@
     "averageTimeWatched": 6.3,
     "reach": 113
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.171Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.333Z",
    "sent_at": "2026-12-24T02:15:37.486Z"
   },
   {
@@ -2538,7 +2390,7 @@
     "totalTimeWatched": 0.03,
     "averageTimeWatched": 0.88
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-24T02:15:51.664Z"
   },
   {
@@ -2565,7 +2417,7 @@
     "impressions": 2,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-24T13:00:37.884Z"
   },
   {
@@ -2593,7 +2445,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.711Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-24T13:00:52.424Z"
   },
   {
@@ -2625,7 +2477,7 @@
     "totalTimeWatched": 1.13,
     "averageTimeWatched": 11.49
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-24T13:01:52.673Z"
   },
   {
@@ -2657,7 +2509,7 @@
     "follows": 0,
     "reach": 15
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.268Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.459Z",
    "sent_at": "2026-12-24T13:04:09.748Z"
   },
   {
@@ -2684,7 +2536,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-24T22:30:58.598Z"
   },
   {
@@ -2706,13 +2558,13 @@
    "metrics": {
     "reactions": 2,
     "comments": 0,
-    "engagementRate": 1.11,
-    "impressions": 271,
-    "reach": 251,
+    "engagementRate": 1.1,
+    "impressions": 272,
+    "reach": 252,
     "shares": 0,
     "clicks": 1
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-24T22:31:04.957Z"
   },
   {
@@ -2745,7 +2597,7 @@
     "averageTimeWatched": 5.33,
     "reach": 95
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.153Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.260Z",
    "sent_at": "2026-12-24T22:32:26.071Z"
   },
   {
@@ -2777,7 +2629,7 @@
     "totalTimeWatched": 4.77,
     "averageTimeWatched": 2.35
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-24T22:32:37.500Z"
   },
   {
@@ -2805,7 +2657,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-24T23:59:13.071Z"
   },
   {
@@ -2832,7 +2684,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-24T23:59:13.614Z"
   },
   {
@@ -2857,14 +2709,14 @@
    "metrics": {
     "reactions": 3,
     "comments": 0,
-    "engagementRate": 13.64,
-    "views": 51,
+    "engagementRate": 13.04,
+    "views": 52,
     "shares": 0,
     "saves": 0,
     "follows": 0,
-    "reach": 22
+    "reach": 23
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.232Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.283Z",
    "sent_at": "2026-12-24T23:59:31.976Z"
   },
   {
@@ -2889,14 +2741,14 @@
    "metrics": {
     "reactions": 20,
     "comments": 0,
-    "engagementRate": 1.3,
-    "views": 1619,
+    "engagementRate": 1.28,
+    "views": 1647,
     "shares": 1,
-    "reach": 1477,
-    "totalTimeWatched": 335.58,
+    "reach": 1493,
+    "totalTimeWatched": 337.52,
     "averageTimeWatched": 11.65
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-25T00:00:35.779Z"
   },
   {
@@ -2923,7 +2775,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-25T13:00:24.629Z"
   },
   {
@@ -2951,7 +2803,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-25T13:00:36.697Z"
   },
   {
@@ -2983,7 +2835,7 @@
     "follows": 0,
     "reach": 9
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.168Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.300Z",
    "sent_at": "2026-12-25T13:01:23.673Z"
   },
   {
@@ -3008,14 +2860,14 @@
    "metrics": {
     "reactions": 18,
     "comments": 0,
-    "engagementRate": 2.5,
-    "views": 719,
+    "engagementRate": 2.49,
+    "views": 722,
     "shares": 0,
-    "reach": 648,
-    "totalTimeWatched": 102.1,
-    "averageTimeWatched": 7.92
+    "reach": 655,
+    "totalTimeWatched": 102.48,
+    "averageTimeWatched": 7.91
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-25T13:01:36.098Z"
   },
   {
@@ -3042,7 +2894,7 @@
     "impressions": 2,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-25T22:30:33.749Z"
   },
   {
@@ -3070,7 +2922,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-25T22:30:51.093Z"
   },
   {
@@ -3102,7 +2954,7 @@
     "totalTimeWatched": 9.7,
     "averageTimeWatched": 3.03
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-25T22:31:31.251Z"
   },
   {
@@ -3135,7 +2987,7 @@
     "averageTimeWatched": 5.47,
     "reach": 121
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.238Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.378Z",
    "sent_at": "2026-12-25T22:32:08.296Z"
   },
   {
@@ -3161,7 +3013,7 @@
     "engagementRate": 0.19,
     "views": 1074
    },
-   "metrics_updated_at": "2026-12-31T11:40:11.395Z",
+   "metrics_updated_at": "2027-01-01T18:19:05.335Z",
    "sent_at": "2026-12-25T22:38:01.784Z"
   },
   {
@@ -3188,7 +3040,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-26T13:00:11.299Z"
   },
   {
@@ -3217,7 +3069,7 @@
     "clicks": 0,
     "comments_total_incl_ours": 1
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-26T13:00:50.760Z"
   },
   {
@@ -3248,7 +3100,7 @@
     "follows": 0,
     "reach": 13
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.183Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.309Z",
    "sent_at": "2026-12-26T13:01:23.969Z"
   },
   {
@@ -3275,11 +3127,11 @@
     "engagementRate": 1.6,
     "views": 125,
     "shares": 0,
-    "reach": 116,
+    "reach": 118,
     "totalTimeWatched": 12.37,
     "averageTimeWatched": 5.54
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-26T13:01:24.980Z"
   },
   {
@@ -3306,7 +3158,7 @@
     "impressions": 2,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-26T17:03:29.272Z"
   },
   {
@@ -3328,13 +3180,13 @@
    "metrics": {
     "reactions": 0,
     "comments": 1,
-    "engagementRate": 23.08,
-    "impressions": 13,
-    "reach": 4,
+    "engagementRate": 21.43,
+    "impressions": 14,
+    "reach": 5,
     "shares": 0,
     "clicks": 2
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-26T17:03:44.985Z"
   },
   {
@@ -3359,14 +3211,14 @@
    "metrics": {
     "reactions": 14,
     "comments": 1,
-    "engagementRate": 1.15,
-    "views": 1303,
+    "engagementRate": 1.12,
+    "views": 1338,
     "shares": 0,
-    "reach": 1170,
-    "totalTimeWatched": 281.93,
-    "averageTimeWatched": 12.26
+    "reach": 1205,
+    "totalTimeWatched": 288.82,
+    "averageTimeWatched": 12.21
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-26T17:05:57.689Z"
   },
   {
@@ -3398,7 +3250,7 @@
     "follows": 0,
     "reach": 22
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.185Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.389Z",
    "sent_at": "2026-12-26T17:14:37.491Z"
   },
   {
@@ -3425,7 +3277,7 @@
     "impressions": 2,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-27T13:00:07.266Z"
   },
   {
@@ -3454,7 +3306,7 @@
     "clicks": 0,
     "comments_total_incl_ours": 1
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-27T13:00:41.105Z"
   },
   {
@@ -3482,11 +3334,11 @@
     "engagementRate": 1.4,
     "views": 641,
     "shares": 0,
-    "reach": 566,
+    "reach": 569,
     "totalTimeWatched": 102.23,
     "averageTimeWatched": 9.01
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-27T13:01:08.648Z"
   },
   {
@@ -3518,7 +3370,7 @@
     "follows": 0,
     "reach": 10
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.180Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.285Z",
    "sent_at": "2026-12-27T13:01:28.694Z"
   },
   {
@@ -3545,7 +3397,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-27T17:00:06.379Z"
   },
   {
@@ -3573,7 +3425,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-27T17:00:35.873Z"
   },
   {
@@ -3599,13 +3451,13 @@
     "reactions": 4,
     "comments": 0,
     "engagementRate": 1.08,
-    "views": 461,
+    "views": 463,
     "shares": 1,
-    "reach": 427,
-    "totalTimeWatched": 41.87,
+    "reach": 443,
+    "totalTimeWatched": 42.05,
     "averageTimeWatched": 5.01
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-27T17:02:04.267Z"
   },
   {
@@ -3637,7 +3489,7 @@
     "follows": 0,
     "reach": 9
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.220Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.398Z",
    "sent_at": "2026-12-27T17:05:13.796Z"
   },
   {
@@ -3663,7 +3515,7 @@
     "engagementRate": 0,
     "views": 42
    },
-   "metrics_updated_at": "2026-12-31T11:40:11.395Z",
+   "metrics_updated_at": "2027-01-01T18:19:05.335Z",
    "sent_at": "2026-12-28T12:03:42.873Z"
   },
   {
@@ -3690,7 +3542,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-28T13:00:39.728Z"
   },
   {
@@ -3719,7 +3571,7 @@
     "clicks": 0,
     "comments_total_incl_ours": 1
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-28T13:00:55.040Z"
   },
   {
@@ -3751,7 +3603,7 @@
     "totalTimeWatched": 15.13,
     "averageTimeWatched": 4.83
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-28T13:02:16.354Z"
   },
   {
@@ -3783,7 +3635,7 @@
     "follows": 0,
     "reach": 7
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.213Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.311Z",
    "sent_at": "2026-12-28T13:05:27.847Z"
   },
   {
@@ -3810,7 +3662,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-28T15:30:24.414Z"
   },
   {
@@ -3834,9 +3686,9 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "views": 225
+    "views": 255
    },
-   "metrics_updated_at": "2026-12-31T11:40:11.395Z",
+   "metrics_updated_at": "2027-01-01T18:19:05.335Z",
    "sent_at": "2026-12-28T15:30:28.282Z"
   },
   {
@@ -3864,7 +3716,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-28T15:30:47.432Z"
   },
   {
@@ -3889,14 +3741,14 @@
    "metrics": {
     "reactions": 11,
     "comments": 2,
-    "engagementRate": 0.94,
-    "views": 1380,
+    "engagementRate": 0.93,
+    "views": 1403,
     "shares": 0,
-    "reach": 1245,
-    "totalTimeWatched": 271.6,
-    "averageTimeWatched": 11.03
+    "reach": 1302,
+    "totalTimeWatched": 277,
+    "averageTimeWatched": 11.07
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-28T15:32:19.871Z"
   },
   {
@@ -3929,7 +3781,7 @@
     "averageTimeWatched": 8.6,
     "reach": 275
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.167Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.381Z",
    "sent_at": "2026-12-28T15:32:46.609Z"
   },
   {
@@ -3973,7 +3825,7 @@
     "averageTimeWatched": 3.97,
     "reach": 15
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.156Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.297Z",
    "sent_at": "2026-12-28T19:00:29.000Z"
   },
   {
@@ -4017,7 +3869,7 @@
     "impressions": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-29T13:00:50.458Z"
   },
   {
@@ -4046,7 +3898,7 @@
     "clicks": 0,
     "comments_total_incl_ours": 1
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-29T13:01:28.209Z"
   },
   {
@@ -4074,11 +3926,11 @@
     "engagementRate": 0,
     "views": 91,
     "shares": 0,
-    "reach": 84,
+    "reach": 88,
     "totalTimeWatched": 4.02,
     "averageTimeWatched": 2.47
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-29T13:02:04.817Z"
   },
   {
@@ -4110,7 +3962,7 @@
     "follows": 0,
     "reach": 4
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.230Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.314Z",
    "sent_at": "2026-12-29T13:02:32.683Z"
   },
   {
@@ -4138,7 +3990,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-29T13:20:22.031Z"
   },
   {
@@ -4166,11 +4018,11 @@
     "engagementRate": 0.9,
     "views": 111,
     "shares": 0,
-    "reach": 100,
+    "reach": 103,
     "totalTimeWatched": 2.8,
     "averageTimeWatched": 1.5
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-29T13:20:53.520Z"
   },
   {
@@ -4203,7 +4055,7 @@
     "averageTimeWatched": 25.45,
     "reach": 16
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.224Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.320Z",
    "sent_at": "2026-12-29T13:21:07.921Z"
   },
   {
@@ -4267,9 +4119,9 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "views": 58
+    "views": 67
    },
-   "metrics_updated_at": "2026-12-31T11:40:11.395Z",
+   "metrics_updated_at": "2027-01-01T18:19:05.335Z",
    "sent_at": "2026-12-29T17:10:38.472Z"
   },
   {
@@ -4301,7 +4153,7 @@
     "averageTimeWatched": 3.81,
     "reach": 107
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.211Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.391Z",
    "sent_at": "2026-12-29T17:24:46.182Z"
   },
   {
@@ -4328,7 +4180,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-30T13:01:05.510Z"
   },
   {
@@ -4350,14 +4202,14 @@
    "metrics": {
     "reactions": 0,
     "comments": 0,
-    "engagementRate": 0,
-    "impressions": 0,
-    "reach": 0,
+    "engagementRate": 75,
+    "impressions": 4,
+    "reach": 1,
     "shares": 0,
-    "clicks": 0,
+    "clicks": 2,
     "comments_total_incl_ours": 1
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-30T13:01:25.737Z"
   },
   {
@@ -4382,14 +4234,14 @@
    "metrics": {
     "reactions": 4,
     "comments": 0,
-    "engagementRate": 1.77,
-    "views": 283,
+    "engagementRate": 1.73,
+    "views": 289,
     "shares": 1,
-    "reach": 0,
-    "totalTimeWatched": 45.95,
-    "averageTimeWatched": 9.19
+    "reach": 252,
+    "totalTimeWatched": 47.75,
+    "averageTimeWatched": 9.36
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-30T13:02:22.518Z"
   },
   {
@@ -4421,7 +4273,7 @@
     "follows": 0,
     "reach": 4
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.228Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.369Z",
    "sent_at": "2026-12-30T13:03:24.096Z"
   },
   {
@@ -4443,13 +4295,13 @@
    "metrics": {
     "reactions": 0,
     "comments": 0,
-    "engagementRate": 0,
-    "impressions": 16,
-    "reach": 12,
+    "engagementRate": 4.76,
+    "impressions": 21,
+    "reach": 16,
     "shares": 0,
-    "clicks": 0
+    "clicks": 1
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-30T13:20:23.020Z"
   },
   {
@@ -4474,14 +4326,14 @@
    "metrics": {
     "reactions": 1,
     "comments": 0,
-    "engagementRate": 1.02,
-    "views": 98,
+    "engagementRate": 1.01,
+    "views": 99,
     "shares": 0,
-    "reach": 0,
-    "totalTimeWatched": 8.73,
-    "averageTimeWatched": 5.09
+    "reach": 98,
+    "totalTimeWatched": 8.75,
+    "averageTimeWatched": 5.05
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-30T13:20:53.687Z"
   },
   {
@@ -4507,14 +4359,14 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "views": 6,
+    "views": 7,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 0.71,
-    "averageTimeWatched": 6.1,
-    "reach": 7
+    "totalTimeWatched": 0.77,
+    "averageTimeWatched": 5.77,
+    "reach": 8
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.222Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.295Z",
    "sent_at": "2026-12-30T13:21:16.903Z"
   },
   {
@@ -4603,7 +4455,7 @@
     "impressions": 1,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T10:29:10.582Z",
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2026-12-30T15:30:07.366Z"
   },
   {
@@ -4627,9 +4479,9 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "views": 66
+    "views": 91
    },
-   "metrics_updated_at": "2026-12-31T11:40:11.395Z",
+   "metrics_updated_at": "2027-01-01T18:19:05.335Z",
    "sent_at": "2026-12-30T15:30:09.240Z"
   },
   {
@@ -4652,12 +4504,12 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "impressions": 135,
-    "reach": 131,
+    "impressions": 140,
+    "reach": 135,
     "shares": 0,
     "clicks": 0
    },
-   "metrics_updated_at": "2026-12-31T08:50:28.710Z",
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-30T15:30:35.495Z"
   },
   {
@@ -4682,14 +4534,14 @@
    "metrics": {
     "reactions": 3,
     "comments": 0,
-    "engagementRate": 0.56,
-    "views": 535,
+    "engagementRate": 0.51,
+    "views": 585,
     "shares": 0,
-    "reach": 0,
-    "totalTimeWatched": 94.47,
-    "averageTimeWatched": 10
+    "reach": 480,
+    "totalTimeWatched": 102.1,
+    "averageTimeWatched": 9.93
    },
-   "metrics_updated_at": "2026-12-31T09:14:27.885Z",
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-30T15:31:56.199Z"
   },
   {
@@ -4722,7 +4574,7 @@
     "averageTimeWatched": 5.69,
     "reach": 55
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.145Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.294Z",
    "sent_at": "2026-12-30T15:32:39.903Z"
   },
   {
@@ -4748,14 +4600,14 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "views": 27,
+    "views": 29,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 0.91,
-    "averageTimeWatched": 2.09,
-    "reach": 26
+    "totalTimeWatched": 0.95,
+    "averageTimeWatched": 2.11,
+    "reach": 27
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.163Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.299Z",
    "sent_at": "2026-12-30T20:03:04.231Z"
   },
   {
@@ -4781,14 +4633,14 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "views": 7,
+    "views": 11,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 0.11,
-    "averageTimeWatched": 0.98,
-    "reach": 7
+    "totalTimeWatched": 0.18,
+    "averageTimeWatched": 1.08,
+    "reach": 10
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.160Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.371Z",
    "sent_at": "2026-12-31T01:02:42.030Z"
   },
   {
@@ -4808,8 +4660,13 @@
    "utm_source": "youtube",
    "utm_campaign": "reel-tour2027",
    "via": "buffer",
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-31T15:33:47.478Z",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 23
+   },
+   "metrics_updated_at": "2027-01-01T18:19:05.335Z",
    "sent_at": "2026-12-31T15:32:24.803Z"
   },
   {
@@ -4829,8 +4686,16 @@
    "utm_source": "facebook",
    "utm_campaign": "reel-tour2027",
    "via": "buffer",
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-31T15:34:08.617Z",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "impressions": 153,
+    "reach": 142,
+    "shares": 0,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2027-01-01T07:50:39.478Z",
    "sent_at": "2026-12-31T15:32:39.385Z"
   },
   {
@@ -4852,8 +4717,17 @@
    "utm_source": null,
    "utm_campaign": null,
    "via": "buffer",
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-28T23:23:49.622Z",
+   "metrics": {
+    "reactions": 7,
+    "comments": 0,
+    "engagementRate": 2.81,
+    "views": 249,
+    "shares": 0,
+    "reach": 0,
+    "totalTimeWatched": 34.83,
+    "averageTimeWatched": 7.98
+   },
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2026-12-31T15:33:04.939Z"
   },
   {
@@ -4876,17 +4750,17 @@
    "utm_campaign": null,
    "via": "buffer",
    "metrics": {
-    "reactions": 0,
+    "reactions": 1,
     "comments": 0,
-    "engagementRate": 0,
-    "views": 15,
+    "engagementRate": 0.54,
+    "views": 210,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 2.28,
-    "averageTimeWatched": 12.42,
-    "reach": 12
+    "totalTimeWatched": 22.74,
+    "averageTimeWatched": 7.46,
+    "reach": 184
    },
-   "metrics_updated_at": "2026-12-31T20:54:27.158Z",
+   "metrics_updated_at": "2027-01-01T20:58:59.396Z",
    "sent_at": "2026-12-31T15:35:00.306Z"
   },
   {
@@ -4908,8 +4782,18 @@
    "utm_source": null,
    "utm_campaign": null,
    "via": "buffer",
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-31T20:54:27.188Z",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 59,
+    "shares": 0,
+    "saves": 0,
+    "totalTimeWatched": 3.81,
+    "averageTimeWatched": 4.15,
+    "reach": 55
+   },
+   "metrics_updated_at": "2027-01-01T20:58:59.379Z",
    "sent_at": "2026-12-31T20:06:53.932Z"
   },
   {
@@ -4928,8 +4812,15 @@
    "utm_source": "x",
    "utm_campaign": "base-daily",
    "via": "buffer",
-   "metrics": "not available",
-   "metrics_updated_at": "2027-01-01T00:01:29.114Z",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "reposts": 0,
+    "impressions": 2,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2027-01-01T09:29:20.688Z",
    "sent_at": "2027-01-01T00:00:25.540Z"
   },
   {
@@ -4948,8 +4839,17 @@
    "utm_source": null,
    "utm_campaign": null,
    "via": "buffer",
-   "metrics": "not available",
-   "metrics_updated_at": "2027-01-01T00:02:15.063Z",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "impressions": 0,
+    "reach": 0,
+    "shares": 0,
+    "clicks": 0,
+    "comments_total_incl_ours": 1
+   },
+   "metrics_updated_at": "2027-01-01T07:50:39.477Z",
    "sent_at": "2027-01-01T00:00:48.492Z"
   },
   {
@@ -4971,8 +4871,17 @@
    "utm_source": null,
    "utm_campaign": null,
    "via": "buffer",
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-31T23:43:35.435Z",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 96,
+    "shares": 0,
+    "reach": 0,
+    "totalTimeWatched": 4.87,
+    "averageTimeWatched": 2.89
+   },
+   "metrics_updated_at": "2027-01-01T08:19:24.443Z",
    "sent_at": "2027-01-01T00:02:31.323Z"
   },
   {
@@ -4994,8 +4903,17 @@
    "utm_source": null,
    "utm_campaign": null,
    "via": "buffer",
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-31T23:43:34.360Z",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 5,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0,
+    "reach": 5
+   },
+   "metrics_updated_at": "2027-01-01T20:58:59.282Z",
    "sent_at": "2027-01-01T00:03:05.802Z"
   },
   {
@@ -5014,8 +4932,16 @@
    "utm_source": "facebook",
    "utm_campaign": "reel-daily",
    "via": "buffer",
-   "metrics": "not available",
-   "metrics_updated_at": "2027-01-01T00:21:37.567Z",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "impressions": 3,
+    "reach": 3,
+    "shares": 0,
+    "clicks": 0
+   },
+   "metrics_updated_at": "2027-01-01T07:50:39.477Z",
    "sent_at": "2027-01-01T00:20:10.666Z"
   },
   {
@@ -5037,8 +4963,17 @@
    "utm_source": null,
    "utm_campaign": null,
    "via": "buffer",
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-31T23:45:10.338Z",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 98,
+    "shares": 0,
+    "reach": 0,
+    "totalTimeWatched": 2.17,
+    "averageTimeWatched": 1.28
+   },
+   "metrics_updated_at": "2027-01-01T08:19:24.442Z",
    "sent_at": "2027-01-01T00:20:41.791Z"
   },
   {
@@ -5060,8 +4995,18 @@
    "utm_source": null,
    "utm_campaign": null,
    "via": "buffer",
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-31T23:45:09.497Z",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 10,
+    "shares": 0,
+    "saves": 0,
+    "totalTimeWatched": 0.19,
+    "averageTimeWatched": 1.3,
+    "reach": 10
+   },
+   "metrics_updated_at": "2027-01-01T20:58:59.367Z",
    "sent_at": "2027-01-01T00:20:58.440Z"
   },
   {
@@ -5100,9 +5045,214 @@
    "utm_source": null,
    "utm_campaign": null,
    "via": "buffer",
-   "metrics": "not available",
-   "metrics_updated_at": "2026-12-30T14:47:03.892Z",
+   "metrics": {
+    "reactions": 1,
+    "comments": 0,
+    "engagementRate": 1.12,
+    "views": 99,
+    "shares": 0,
+    "saves": 0,
+    "totalTimeWatched": 5.45,
+    "averageTimeWatched": 3.72,
+    "reach": 89
+   },
+   "metrics_updated_at": "2027-01-01T20:58:59.337Z",
    "sent_at": "2027-01-01T01:05:41.259Z"
+  },
+  {
+   "id": "6b37939057624d7ef7b5c401",
+   "date": "2027-01-01",
+   "channel": "instagram",
+   "format": "other_story",
+   "scheduled_time_et": "08:30",
+   "posted_time_et": "08:30",
+   "first_line": "Add the Link sticker with this link, then share: https://top20dailygolfdeals.com/?utm_source=instagram&utm_medium=story&utm_campaign=story-daily",
+   "video_title": null,
+   "hashtags": [],
+   "utm_source": "instagram",
+   "utm_campaign": "story-daily",
+   "via": "buffer",
+   "sent_at": "2027-01-01T13:30:21.977Z",
+   "metrics_updated_at": "2027-01-01T11:52:48.431Z",
+   "metrics": "not available"
+  },
+  {
+   "id": "6b379390bb0f54f22d6592e2",
+   "date": "2027-01-01",
+   "channel": "tiktok",
+   "format": "reel_daily",
+   "scheduled_time_et": "08:20",
+   "posted_time_et": "08:20",
+   "first_line": "Today's Top 20 golf deals: type top20dailygolfdeals.com into your browser",
+   "video_title": "Top 20 golf deals for 01/01/2027",
+   "hashtags": [
+    "#ad",
+    "#golfdeals",
+    "#golfclubs",
+    "#golfgear",
+    "#golf"
+   ],
+   "utm_source": null,
+   "utm_campaign": null,
+   "via": "buffer",
+   "sent_at": "2027-01-01T13:20:42.304Z",
+   "search_line": "Golf deals for 01/01/2027: the biggest markdowns on golf clubs, clothing, shoes, accessories, bags and carts.",
+   "metrics_updated_at": "2027-01-01T11:52:48.120Z",
+   "metrics": "not available"
+  },
+  {
+   "id": "6b37938fbb0f54f22d6592cb",
+   "date": "2027-01-01",
+   "channel": "instagram",
+   "format": "reel_daily",
+   "scheduled_time_et": "08:20",
+   "posted_time_et": "08:23",
+   "first_line": "Comment DEALS and we'll message you the link.",
+   "video_title": "Top 20 golf deals for 01/01/2027",
+   "hashtags": [
+    "#ad",
+    "#golfdeals",
+    "#golfclubs",
+    "#golfgear",
+    "#golf"
+   ],
+   "utm_source": null,
+   "utm_campaign": null,
+   "via": "buffer",
+   "sent_at": "2027-01-01T13:23:02.915Z",
+   "search_line": "Golf deals for 01/01/2027: the biggest markdowns on golf clubs, clothing, shoes, accessories, bags and carts.",
+   "metrics_updated_at": "2027-01-01T20:58:59.291Z",
+   "metrics": {
+    "reactions": 1,
+    "comments": 1,
+    "engagementRate": 50,
+    "views": 4,
+    "shares": 0,
+    "saves": 0,
+    "totalTimeWatched": 0.32,
+    "averageTimeWatched": 3.83,
+    "reach": 4
+   }
+  },
+  {
+   "id": "6b37938f392b2fb2d3a97d4a",
+   "date": "2027-01-01",
+   "channel": "facebook",
+   "format": "reel_daily",
+   "scheduled_time_et": "08:20",
+   "posted_time_et": "08:20",
+   "first_line": "Today's Top 20 golf deals: https://top20dailygolfdeals.com/?utm_source=facebook&utm_medium=daily&utm_campaign=reel-daily",
+   "video_title": "Top 20 golf deals for 01/01/2027",
+   "hashtags": [
+    "#ad",
+    "#golfdeals"
+   ],
+   "utm_source": "facebook",
+   "utm_campaign": "reel-daily",
+   "via": "buffer",
+   "sent_at": "2027-01-01T13:20:11.991Z",
+   "search_line": "Golf deals for 01/01/2027: the biggest markdowns on golf clubs, clothing, shoes, accessories, bags and carts.",
+   "metrics_updated_at": "2027-01-01T13:21:37.412Z",
+   "metrics": "not available"
+  },
+  {
+   "id": "6b3793307dc5efb27330f205",
+   "date": "2027-01-01",
+   "channel": "x",
+   "format": "carousel",
+   "scheduled_time_et": "08:00",
+   "posted_time_et": "08:00",
+   "first_line": "All Today's Deals: https://top20dailygolfdeals.com/?utm_source=x&utm_medium=daily&utm_campaign=base-daily",
+   "video_title": null,
+   "hashtags": [
+    "#ad",
+    "#golfdeals"
+   ],
+   "utm_source": "x",
+   "utm_campaign": "base-daily",
+   "via": "buffer",
+   "sent_at": "2027-01-01T13:00:26.786Z",
+   "search_line": "Golf deals for 01/01/2027:",
+   "metrics_updated_at": "2027-01-01T13:00:35.764Z",
+   "metrics": "not available"
+  },
+  {
+   "id": "6b3793305871fb99d5620e3d",
+   "date": "2027-01-01",
+   "channel": "tiktok",
+   "format": "carousel",
+   "scheduled_time_et": "08:00",
+   "posted_time_et": "08:01",
+   "first_line": "Today's Top 20 golf deals: type top20dailygolfdeals.com into your browser",
+   "video_title": null,
+   "hashtags": [
+    "#ad",
+    "#golfdeals",
+    "#golfclubs",
+    "#golfgear",
+    "#golf"
+   ],
+   "utm_source": null,
+   "utm_campaign": null,
+   "via": "buffer",
+   "sent_at": "2027-01-01T13:01:40.311Z",
+   "search_line": "Golf deals for 01/01/2027: the biggest markdowns on golf clubs, clothing, shoes, accessories, bags and carts.",
+   "metrics_updated_at": "2027-01-01T11:51:12.033Z",
+   "metrics": "not available"
+  },
+  {
+   "id": "6b37932fbb0f54f22d657153",
+   "date": "2027-01-01",
+   "channel": "facebook",
+   "format": "carousel",
+   "scheduled_time_et": "08:00",
+   "posted_time_et": "08:00",
+   "first_line": "Today's Top 20 golf deals: top20dailygolfdeals.com, link in the first comment",
+   "video_title": null,
+   "hashtags": [
+    "#ad",
+    "#golfdeals"
+   ],
+   "utm_source": null,
+   "utm_campaign": null,
+   "via": "buffer",
+   "sent_at": "2027-01-01T13:00:45.185Z",
+   "search_line": "Golf deals for 01/01/2027: the biggest markdowns on golf clubs, clothing, shoes, accessories, bags and carts.",
+   "metrics_updated_at": "2027-01-01T13:02:11.647Z",
+   "metrics": "not available"
+  },
+  {
+   "id": "6b3793125871fb99d562033c",
+   "date": "2027-01-01",
+   "channel": "instagram",
+   "format": "carousel",
+   "scheduled_time_et": "08:00",
+   "posted_time_et": "08:02",
+   "first_line": "Comment DEALS and we'll message you the link.",
+   "video_title": null,
+   "hashtags": [
+    "#ad",
+    "#golfdeals",
+    "#golfclubs",
+    "#golfgear",
+    "#golf"
+   ],
+   "utm_source": null,
+   "utm_campaign": null,
+   "via": "buffer",
+   "sent_at": "2027-01-01T13:02:06.456Z",
+   "search_line": "Golf deals for 01/01/2027: the biggest markdowns on golf clubs, clothing, shoes, accessories, bags and carts.",
+   "metrics_updated_at": "2027-01-01T20:58:59.292Z",
+   "metrics": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 11,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0,
+    "reach": 4
+   }
   }
  ]
 }

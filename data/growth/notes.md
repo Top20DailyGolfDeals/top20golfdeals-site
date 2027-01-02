@@ -134,3 +134,14 @@
 ### DJ to-do
 - Pin the "What drivers do tour pros use?" TikTok photo post (1,380 views) to the top of the profile.
 - Reply to any TikTok comments from other people on the tour-club posts (Buffer shows counts, not who wrote them).
+
+## 01/01/2027
+- Sources used: Buffer and repo data only (no history.csv or reports/ in the repo; /mnt/project-files/growth/ not mounted; no strategy plan or SEO checklist). No site-click (utm) numbers; Buffer link clicks in 7 days: Facebook 5, X 0.
+- Measured (164 sent posts, metrics age rule applied). 7d: TikTok 5,768 views; Instagram 1,187; Facebook 717 impressions; YouTube 478; X 8. Best: TikTok "What drivers do tour pros use?" 1,403. TikTok carousels 12/25 to 12/28 ran up to 719; 12/29 91, 12/30 289. Watch: line 1 became the site address on 12/29 (another thread, DJ's request), but the sample is too small to name it the cause.
+- Plan for 01/02/2027: "January golf sales" weekend opening; 08:00 and hashtags unchanged; suggested a search phrase as the TikTok title.
+- Research: TGL The Bay vs New York 01/03 1 PM ET (ESPN), then 01/05 9 PM ET (ESPN2); only Cobra SVT has a confirmed January 2027 driver launch (Golf Monthly, 12/17/2026); PGA Show 01/26-01/29/2027 in Orlando. Since 12/02, Instagram and Facebook require AI labels on photorealistic AI images to keep them recommended (Eksis).
+- Sources: golfmonthly.com/news/new-drivers-2027-what-we-know-and-who-is-using-them; hookedongolfblog.com/2026/11/08/tgl-schedule-2027; repost21.com/blog/tiktok-photo-carousels/; eksis.io/blog/social-media-updates-december-2026; pgashow.com/en-us/Media/Press-Releases/2027-pga-show-to-help-drive-golf-forward-with-new-event-enhancements-jan-26-29-in-orlando.html
+
+### DJ to-do
+- Check Instagram comments on the 12/29 and 01/01 posts: if another account wrote "DEALS" and has not had the link, send it (Buffer shows counts, not names).
+- Still open: decide whether to drop X from the 8:00 AM carousel (8 impressions and 0 clicks from 11 posts in 7 days).
